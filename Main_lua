@@ -1,6 +1,6 @@
 --[[
     ====================================================================
-      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V9.2)
+      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V9.3)
       Owner & Developer: Mohammed
       Roblox: @Hmodii33  |  TikTok: @im_zinger
       Discord: https://discord.gg/mVVx48aTKb
@@ -8,7 +8,7 @@
 ]]
 
 local Config = {
-    Title = "GOJO × SUKUNA  |  BLOX FRUITS V9.2",
+    Title = "GOJO × SUKUNA  |  BLOX FRUITS V9.3",
     ToggleKey = Enum.KeyCode.RightControl,
     SaveFileName = "GojoSukuna_BF_V92_Config.json",
     OwnerName = "Mohammed",
@@ -43,19 +43,25 @@ local Connections = {}
 local CachedChar, CachedHrp, CachedHum, CachedCharParts = nil, nil, nil, {}
 
 -- ====================================================================
--- ULTRA-LIGHTWEIGHT GRAPHICS & FFLAG CLEANUP (Zero Red Tint, Zero Lag)
+-- RED SCREEN FIX & GRAPHICS RESTORE (Clears Stuck FFlags & Red Tint)
 -- ====================================================================
-local DefaultFFlagFallbacks = {
+local CleanFFlagsReset = {
+    DebugForceFutureIsBrightPhase3 = "False",
+    DFFlagDebugRenderForceTechnologyVoxel = "False",
+    FFlagDebugSkyGray = "False",
+    DFFlagDebugPauseVoxelizer = "False",
+    FFlagRenderDebugCheckThreading2 = "False",
+    FFlagDebugGraphicsPreferVulkan = "False",
+    FFlagDebugGraphicsPreferOpenGL = "False",
+    FFlagDebugGraphicsPreferD3D11 = "True",
     TaskSchedulerTargetFps = "60",
     DFIntTaskSchedulerTargetFps = "60",
-    DebugForceFutureIsBrightPhase3 = "True",
     RenderLowQuality = "False",
     DisablePostFx = "False",
     FFlagEnableVSync = "True",
     DFIntTextureQualityOverride = "3",
     DFFlagTextureQualityOverrideEnabled = "False",
     FIntRenderShadowIntensity = "1",
-    DFFlagDebugPauseVoxelizer = "False",
     FFlagDisableParticleEmitters = "False",
     FFlagGlobalWindRendering = "True",
     FIntFRMMinGrassDistance = "100",
@@ -64,26 +70,9 @@ local DefaultFFlagFallbacks = {
     FFlagFixParticleAttachmentCulling = "False"
 }
 
-local DisabledParticlesCache = {}
-
-local function RestoreCachedParticles()
-    if next(DisabledParticlesCache) == nil then return end
-    task.spawn(function()
-        local c = 0
-        for obj, _ in pairs(DisabledParticlesCache) do
-            if obj and obj.Parent then
-                pcall(function() obj.Enabled = true end)
-            end
-            DisabledParticlesCache[obj] = nil
-            c = c + 1
-            if c % 500 == 0 then task.wait() end
-        end
-    end)
-end
-
-local function ForceRestoreNormalGraphics()
+local function FixRedScreenAndResetGraphics()
     if setfflag then
-        for flagName, defaultVal in pairs(DefaultFFlagFallbacks) do
+        for flagName, defaultVal in pairs(CleanFFlagsReset) do
             pcall(function() setfflag(flagName, tostring(defaultVal)) end)
         end
     end
@@ -95,24 +84,44 @@ local function ForceRestoreNormalGraphics()
         settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Automatic
     end)
     pcall(function()
+        Services.Lighting.Ambient = Color3.fromRGB(138, 138, 138)
+        Services.Lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 128)
+        Services.Lighting.ColorShift_Top = Color3.fromRGB(0, 0, 0)
+        Services.Lighting.ColorShift_Bottom = Color3.fromRGB(0, 0, 0)
+        Services.Lighting.FogColor = Color3.fromRGB(192, 192, 192)
         Services.Lighting.GlobalShadows = true
         Services.Lighting.ShadowSoftness = 0.2
         Services.Lighting.EnvironmentDiffuseScale = 1
         Services.Lighting.EnvironmentSpecularScale = 1
         Services.Lighting.FogEnd = 100000
-        for _, eff in ipairs(Services.Lighting:GetChildren()) do
-            if eff:IsA("PostEffect") then
-                eff.Enabled = true
+
+        for _, eff in ipairs(Services.Lighting:GetDescendants()) do
+            if eff:IsA("ColorCorrectionEffect") then
+                eff.TintColor = Color3.fromRGB(255, 255, 255)
+                eff.Saturation = 0
+                eff.Contrast = 0
+                eff.Brightness = 0
             elseif eff:IsA("Atmosphere") then
+                eff.Color = Color3.fromRGB(199, 199, 199)
+                eff.Decay = Color3.fromRGB(106, 112, 125)
                 eff.Density = 0.3
             end
         end
+
+        if workspace.CurrentCamera then
+            for _, camEff in ipairs(workspace.CurrentCamera:GetChildren()) do
+                if camEff:IsA("ColorCorrectionEffect") then
+                    camEff.TintColor = Color3.fromRGB(255, 255, 255)
+                    camEff.Saturation = 0
+                    camEff.Contrast = 0
+                    camEff.Brightness = 0
+                end
+            end
+        end
     end)
-    RestoreCachedParticles()
 end
 
--- Instant lightweight reset on launch (no heavy workspace scan!)
-ForceRestoreNormalGraphics()
+FixRedScreenAndResetGraphics()
 
 local SafeParent = (function()
     local ok, gui = pcall(function() return (gethui and gethui()) or game:GetService("CoreGui") end)
@@ -172,7 +181,7 @@ do
     HeaderBadge.Size, HeaderBadge.Position, HeaderBadge.BackgroundColor3, HeaderBadge.BackgroundTransparency, HeaderBadge.ZIndex, HeaderBadge.Parent = UDim2.new(0, 260, 0, 26), UDim2.new(0.5, -130, 0, 16), Color3.fromRGB(255, 255, 255), 0.08, 3, Card
     Corner(HeaderBadge, 13)
     local BadgeTxt = Instance.new("TextLabel")
-    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V9.2  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
+    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V9.3  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
 
     local TitleMain = Instance.new("TextLabel")
     TitleMain.Size, TitleMain.Position, TitleMain.BackgroundTransparency, TitleMain.Text, TitleMain.Font, TitleMain.TextSize, TitleMain.TextColor3, TitleMain.ZIndex, TitleMain.Parent = UDim2.new(1, -24, 0, 30), UDim2.new(0, 12, 0, 50), 1, "SELECT HUB LANGUAGE", Enum.Font.GothamBlack, 15.5, Color3.fromRGB(255, 255, 255), 3, Card
@@ -227,7 +236,7 @@ local function L(ar, en)
 end
 
 -- ====================================================================
--- Character Cache & Config System (FFlags NEVER Auto-Load)
+-- Character Cache & Config System (Auto-Loads Saved Config)
 -- ====================================================================
 local function RefreshCharacterCache(char)
     CachedChar, CachedCharParts = char, {}
@@ -282,8 +291,7 @@ local DefaultState = {
     AntiStun = false, WalkOnWater = false, NoClip = false, SpeedEnabled = false,
     WalkSpeed = 75, InfiniteJump = false,
     AutoStats = false, SelectedStat = "Melee", SelectedIsland = nil,
-    RemoveFog = false, WhiteScreen = false, AutoRejoin = true, AntiAFK = true,
-    FFlagSmoothFPS = false, FFlagLiteTextures = false, FFlagNoGrassCull = false, FFlagDisableParticles = false
+    RemoveFog = false, WhiteScreen = false, AutoRejoin = true, AntiAFK = true
 }
 
 local State = {}
@@ -293,9 +301,7 @@ local ConfigReady, HasSavedConfig, SaveQueued = false, false, false
 local ConfigControls = {}
 local TransientKeys = {
     SelectedBoss = true, SelectedPlayer = true, SelectedIsland = true,
-    Spectating = true, WhiteScreen = true, AutoRaid = true, RemoveFog = true,
-    FFlagSmoothFPS = true, FFlagLiteTextures = true, FFlagNoGrassCull = true,
-    FFlagDisableParticles = true
+    Spectating = true, WhiteScreen = true, AutoRaid = true
 }
 
 local function WriteConfigNow()
@@ -337,96 +343,8 @@ pcall(function()
             end
             HasSavedConfig = true
         end
-        WriteConfigNow()
     end
 end)
-
--- ====================================================================
--- Silky-Smooth Zero-Lag Fast Flags (FFlags) Engine
--- ====================================================================
-local OriginalFFlags = {}
-
-local function SafeSetFFlag(flagName, value)
-    if OriginalFFlags[flagName] == nil and getfflag then
-        local ok, cur = pcall(function() return getfflag(flagName) end)
-        if ok and cur ~= nil then
-            OriginalFFlags[flagName] = tostring(cur)
-        end
-    end
-    if setfflag then
-        pcall(function() setfflag(flagName, tostring(value)) end)
-    end
-end
-
-local function RestoreSingleFFlag(flagName)
-    local targetVal = OriginalFFlags[flagName] or DefaultFFlagFallbacks[flagName]
-    if targetVal ~= nil and setfflag then
-        pcall(function() setfflag(flagName, tostring(targetVal)) end)
-    end
-end
-
-local function ResetAllFFlags()
-    for flagName, _ in pairs(DefaultFFlagFallbacks) do
-        RestoreSingleFFlag(flagName)
-    end
-    for flagName, _ in pairs(OriginalFFlags) do
-        RestoreSingleFFlag(flagName)
-    end
-    ForceRestoreNormalGraphics()
-end
-
-local function ApplyFFlags()
-    -- Lock safe color/lighting flags so the screen NEVER turns red
-    SafeSetFFlag("DebugForceFutureIsBrightPhase3", "True")
-    SafeSetFFlag("DFFlagDebugPauseVoxelizer", "False")
-    SafeSetFFlag("RenderLowQuality", "False")
-    SafeSetFFlag("DisablePostFx", "False")
-
-    if State.FFlagSmoothFPS then
-        SafeSetFFlag("TaskSchedulerTargetFps", "240")
-        SafeSetFFlag("DFIntTaskSchedulerTargetFps", "240")
-        SafeSetFFlag("FFlagEnableVSync", "False")
-        if setfpscap then
-            pcall(function() setfpscap(240) end)
-        end
-    end
-
-    if State.FFlagLiteTextures then
-        SafeSetFFlag("DFIntTextureQualityOverride", "1")
-        SafeSetFFlag("DFFlagTextureQualityOverrideEnabled", "True")
-        SafeSetFFlag("FIntRenderShadowIntensity", "0")
-        pcall(function()
-            settings().Rendering.QualityLevel = Enum.QualityLevel.Level03
-            settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Level02
-            Services.Lighting.GlobalShadows = false
-            Services.Lighting.ShadowSoftness = 0
-        end)
-    end
-
-    if State.FFlagNoGrassCull then
-        SafeSetFFlag("FFlagGlobalWindRendering", "False")
-        SafeSetFFlag("FIntFRMMinGrassDistance", "0")
-        SafeSetFFlag("FIntFRMMaxGrassDistance", "0")
-        SafeSetFFlag("FIntRenderGrassDetailStrands", "0")
-        SafeSetFFlag("FFlagFixParticleAttachmentCulling", "True")
-    end
-
-    if State.FFlagDisableParticles then
-        SafeSetFFlag("FFlagDisableParticleEmitters", "True")
-        task.spawn(function()
-            local c = 0
-            for _, v in ipairs(workspace:GetDescendants()) do
-                if not State.FFlagDisableParticles then break end
-                if (v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") or v:IsA("Sparkles")) and v.Enabled then
-                    v.Enabled = false
-                    DisabledParticlesCache[v] = true
-                end
-                c = c + 1
-                if c % 1500 == 0 then task.wait() end
-            end
-        end)
-    end
-end
 
 -- ====================================================================
 -- Flight, Hover & Manual-Steer Boat Speed Engine
@@ -494,7 +412,7 @@ local function FlyToDestination(targetCF, onArrived)
 end
 
 -- ====================================================================
--- GOJO x SUKUNA MONOCHROME HUB V9.2
+-- GOJO x SUKUNA MONOCHROME HUB V9.3
 -- ====================================================================
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name, ScreenGui.ResetOnSpawn, ScreenGui.ZIndexBehavior, ScreenGui.Parent = "GojoSukuna_BF_Hub", false, Enum.ZIndexBehavior.Sibling, SafeParent
@@ -706,7 +624,6 @@ local function QuickScanWorkspaceItems()
     end)
 end
 
--- Initial one-time yield-based scan so startup has zero lag spike
 task.spawn(function()
     local count = 0
     for _, obj in ipairs(workspace:GetDescendants()) do
@@ -1092,17 +1009,16 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
 end
 
 -- ====================================================================
--- Tabs Creation
+-- Tabs Creation (Video Quality Tab Completely Removed)
 -- ====================================================================
 local HomePage     = UI.CreateTab("Home", L("الرئيسية", "Home"), "🏠", 1)
 local FarmingPage  = UI.CreateTab("Main Farm", L("التلفيل", "Main Farm"), "⚔️", 2)
 local SeaPage      = UI.CreateTab("Sea & Events", L("البحر والقارب", "Sea & Boat"), "🌊", 3)
 local BossRaidPage = UI.CreateTab("Boss & Raid", L("البوس والرايد", "Boss & Raid"), "👹", 4)
 local QuestsPage   = UI.CreateTab("Race & Quests", L("المهام السرية", "Secret Quests"), "🔥", 5)
-local QualityPage  = UI.CreateTab("Video Quality", L("جودة الفيديو", "Video Quality"), "🖥️", 6)
-local PvPPage      = UI.CreateTab("PvP & ESP", L("اللاعبين والهاكي", "PvP & ESP"), "☠️", 7)
-local SettingsPage = UI.CreateTab("Settings", L("الإعدادات", "Settings"), "⚙️", 8)
-local CreditsPage  = UI.CreateTab("Credits", L("الحقوق", "Credits"), "👑", 9)
+local PvPPage      = UI.CreateTab("PvP & ESP", L("اللاعبين والهاكي", "PvP & ESP"), "☠️", 6)
+local SettingsPage = UI.CreateTab("Settings", L("الإعدادات", "Settings"), "⚙️", 7)
+local CreditsPage  = UI.CreateTab("Credits", L("الحقوق", "Credits"), "👑", 8)
 
 -- ====================================================================
 -- Weapons, Race & Full Moon Helpers
@@ -2642,82 +2558,7 @@ task.spawn(function()
 end)
 
 -- ====================================================================
--- [ 6. VIDEO QUALITY & ZERO-LAG FAST FLAGS TAB ]
--- ====================================================================
-UI.Section(QualityPage, L("⚡ فاست فلاقات السلاسة ورفع الفريمات (Zero-Lag FFlags)", "⚡ Silky-Smooth Zero-Lag Fast Flags (FFlags)"))
-UI.InfoLabel(QualityPage, L("فلاغات خفيفة وسلسة بدون تقطيع شبكة أو ألوان حمراء (مطفأة افتراضياً)", "Lag-free FFlags with clean colors & 60Hz network (OFF by default)"), 28)
-
-local SetFFlagFPS = UI.Toggle(QualityPage, L("فريمات سلسة وثابتة بدون ضغط (Smooth 240 FPS Cap)", "FFlag: Silky-Smooth 240 FPS Unlock"), false, function(v)
-    if v then
-        ApplyFFlags()
-    else
-        RestoreSingleFFlag("TaskSchedulerTargetFps")
-        RestoreSingleFFlag("DFIntTaskSchedulerTargetFps")
-        RestoreSingleFFlag("FFlagEnableVSync")
-        if setfpscap then pcall(function() setfpscap(60) end) end
-    end
-end, "FFlagSmoothFPS")
-
-local SetFFlagTextures = UI.Toggle(QualityPage, L("تخفيف الخامات والظلال لرفع الفريمات (Lite Textures & No Shadows)", "FFlag: Lite Textures & Disable Shadows"), false, function(v)
-    if v then
-        ApplyFFlags()
-    else
-        RestoreSingleFFlag("DFIntTextureQualityOverride")
-        RestoreSingleFFlag("DFFlagTextureQualityOverrideEnabled")
-        RestoreSingleFFlag("FIntRenderShadowIntensity")
-        pcall(function()
-            settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
-            settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Automatic
-            Services.Lighting.GlobalShadows = true
-            Services.Lighting.ShadowSoftness = 0.2
-        end)
-    end
-end, "FFlagLiteTextures")
-
-local SetFFlagGrass = UI.Toggle(QualityPage, L("إزالة العشب والرياح لمنع التقطيع (Disable Grass & Wind)", "FFlag: Remove Grass & Wind Micro-Stutter"), false, function(v)
-    if v then
-        ApplyFFlags()
-    else
-        RestoreSingleFFlag("FFlagGlobalWindRendering")
-        RestoreSingleFFlag("FIntFRMMinGrassDistance")
-        RestoreSingleFFlag("FIntFRMMaxGrassDistance")
-        RestoreSingleFFlag("FIntRenderGrassDetailStrands")
-        RestoreSingleFFlag("FFlagFixParticleAttachmentCulling")
-    end
-end, "FFlagNoGrassCull")
-
-local SetFFlagParticles = UI.Toggle(QualityPage, L("تخفيف الجزيئات والدخان الثقيل (Disable Heavy Particles)", "FFlag: Disable Heavy Particles & Trails"), false, function(v)
-    if v then
-        ApplyFFlags()
-    else
-        RestoreSingleFFlag("FFlagDisableParticleEmitters")
-        RestoreCachedParticles()
-    end
-end, "FFlagDisableParticles")
-
-UI.Button(QualityPage, L("✨ إطفاء كل الفلاغات واستعادة الجودة الطبيعية 100%", "✨ Turn Off All FFlags & Restore Natural Quality"), function()
-    SetFFlagFPS(false)
-    SetFFlagTextures(false)
-    SetFFlagGrass(false)
-    SetFFlagParticles(false)
-    ResetAllFFlags()
-    SaveConfig(true)
-    Notify("Quality Restored", L("تم إطفاء جميع الفلاغات واستعادة الجودة الطبيعية بنجاح!", "All FFlags turned off & natural graphics restored!"), 4)
-end)
-
-UI.Section(QualityPage, L("🌫️ تحسينات الشاشة والضباب (Display Optimizations)", "🌫️ Display & Fog Optimizations"))
-UI.Toggle(QualityPage, L("إزالة الضباب لرؤية واضحة (Remove Fog)", "Remove Fog"), false, function(v)
-    pcall(function()
-        Services.Lighting.FogEnd = v and 100000 or 2500
-        for _, c in ipairs(Services.Lighting:GetChildren()) do if c:IsA("Atmosphere") then c.Density = v and 0 or 0.3 end end
-    end)
-end, "RemoveFog")
-UI.Toggle(QualityPage, L("تفعيل وضع توفير المعالج (White Screen AFK)", "CPU Saver (Disable 3D Render AFK)"), false, function(v)
-    pcall(function() Services.RunService:Set3dRenderingEnabled(not v) end)
-end, "WhiteScreen")
-
--- ====================================================================
--- [ 7. PVP, ESP, FRUITS & SKILLS TAB ]
+-- [ 6. PVP, ESP, FRUITS & SKILLS TAB ]
 -- ====================================================================
 local function ClearFruitESP()
     for obj, data in pairs(ActiveFruitESP) do
@@ -2900,7 +2741,7 @@ task.spawn(function()
 end)
 
 -- ====================================================================
--- [ 8. SETTINGS TAB ]
+-- [ 7. SETTINGS TAB (With Full Reset Everything at Bottom) ]
 -- ====================================================================
 UI.Section(SettingsPage, L("🛡️ إعدادات الطيران والحماية الآمنة", "🛡️ Safe Flight & Protection Settings"))
 UI.Slider(SettingsPage, L("سرعة الطيران الآمنة (Flight Speed)", "Safe Flight Speed"), 150, 360, 295, nil, "FlightSpeed")
@@ -2955,22 +2796,60 @@ UI.Section(SettingsPage, L("📊 التوزيع اليدوي للنقاط (Auto 
 UI.Dropdown(SettingsPage, L("اختر التطوير اليدوي", "Select Stat"), {"Melee", "Defense", "Sword", "Gun", "Blox Fruit"}, nil, "SelectedStat")
 UI.Toggle(SettingsPage, L("توزيع النقاط تلقائياً حسب اختيارك", "Auto Distribute Selected Stat"), false, nil, "AutoStats")
 
-UI.Section(SettingsPage, L("💾 الحفظ والاستقرار (Save & Recovery)", "💾 Save Config & Recovery"))
+UI.Section(SettingsPage, L("💾 الحفظ والاستقرار (Save & Reset Everything)", "💾 Save Config & Reset Everything"))
+UI.Toggle(SettingsPage, L("إزالة الضباب لرؤية واضحة (Remove Fog)", "Remove Fog"), false, function(v)
+    pcall(function()
+        Services.Lighting.FogEnd = v and 100000 or 2500
+        for _, c in ipairs(Services.Lighting:GetChildren()) do if c:IsA("Atmosphere") then c.Density = v and 0 or 0.3 end end
+    end)
+end, "RemoveFog")
+UI.Toggle(SettingsPage, L("تفعيل وضع توفير المعالج (White Screen AFK)", "CPU Saver (Disable 3D Render AFK)"), false, function(v)
+    pcall(function() Services.RunService:Set3dRenderingEnabled(not v) end)
+end, "WhiteScreen")
 UI.Toggle(SettingsPage, L("دخول تلقائي عند فصل السيرفر (Auto Rejoin)", "Auto Rejoin on Disconnect"), true, nil, "AutoRejoin")
 UI.Toggle(SettingsPage, L("منع الطرد بسبب الخمول (Anti-AFK)", "Anti-AFK Protection"), true, nil, "AntiAFK")
 UI.Button(SettingsPage, L("💾 حفظ الإعدادات الآن (Save Config)", "💾 Save Config Now"), function() SaveConfig(true) Notify("Saved!", L("تم حفظ جميع إعداداتك بنجاح!", "All settings saved!"), 2.5) end)
-UI.Button(SettingsPage, L("♻️ استعادة الإعدادات الافتراضية (Reset)", "♻️ Reset to Default Settings"), function()
-    for k, def in pairs(DefaultState) do
-        State[k] = def
-        if ConfigControls[k] then ConfigControls[k](def) end
+
+-- Last Button at the Very Bottom of Settings: Turns OFF EVERYTHING & Fixes Red Screen
+local ResetAllBtn = UI.Button(SettingsPage, L("♻️ ترجيع الإعدادات (Reset Everything)", "♻️ Reset Everything"), function()
+    for k, v in pairs(State) do
+        if type(v) == "boolean" then
+            State[k] = false
+            if ConfigControls[k] then ConfigControls[k](false) end
+        elseif DefaultState[k] ~= nil then
+            State[k] = DefaultState[k]
+            if ConfigControls[k] then ConfigControls[k](DefaultState[k]) end
+        end
     end
-    ResetAllFFlags()
+
+    IsMasteryFinishing = false
+    StopHoverAndTween()
+    CleanupBoatSpeed(ActiveBoostedSeat)
+    ActiveBoostedSeat = nil
+    ClearFruitESP()
+    ClearAllESP()
+
+    pcall(function() Services.RunService:Set3dRenderingEnabled(true) end)
+    pcall(function()
+        local _, _, hum = GetCharParts()
+        if hum then
+            hum.WalkSpeed = 16
+            workspace.CurrentCamera.CameraSubject = hum
+        end
+    end)
+
+    FixRedScreenAndResetGraphics()
     SaveConfig(true)
-    Notify("Reset!", L("تمت استعادة الإعدادات الافتراضية!", "Settings reset to defaults!"), 3)
+    Notify(
+        L("تم ترجيع الإعدادات!", "Reset Everything Complete!"),
+        L("تم إطفاء كل شيء في السكربت وإزالة اللون الأحمر!", "All features turned OFF & screen graphics restored!"),
+        5
+    )
 end)
+ResetAllBtn.BackgroundColor3 = Color3.fromRGB(35, 16, 18)
 
 -- ====================================================================
--- [ 9. CREDITS & DEVELOPER TAB ]
+-- [ 8. CREDITS & DEVELOPER TAB ]
 -- ====================================================================
 UI.Section(CreditsPage, L("👑 معلومات المطور والحقوق الرسمية", "👑 Official Developer & Owner Credits"))
 local DevCard = Instance.new("Frame")
@@ -3001,7 +2880,7 @@ UI.Button(CreditsPage, L("💬 نسخ رابط سيرفر الديسكورد (Di
 end)
 
 -- ====================================================================
--- Ultra-Optimized Physics Loop (Zero Frame Drops)
+-- Ultra-Optimized Physics Loop
 -- ====================================================================
 table.insert(Connections, Services.RunService.Stepped:Connect(function(_, dt)
     local char, hrp, hum = GetCharParts()
@@ -3169,11 +3048,11 @@ pcall(function()
     end)
 end)
 
--- Startup Animation (Clean graphics, zero lag)
+-- Startup Animation
 UI.SelectTab("Home")
 Services.TweenService:Create(MainFrame, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = DefaultSize}):Play()
 task.delay(0.4, function()
     ConfigReady = true
-    ForceRestoreNormalGraphics()
-    Notify("GOJO × SUKUNA V9.2", L("تم إزالة اللاق وإرجاع الجودة الطبيعية 100%!", "Lag removed & natural graphics restored!"), 4)
+    FixRedScreenAndResetGraphics()
+    Notify("GOJO × SUKUNA V9.3", L("تم تحميل الكونفيج وإزالة اللون الأحمر!", "Saved config loaded & red screen cleared!"), 4)
 end)
