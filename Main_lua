@@ -1,6 +1,6 @@
 --[[
     ====================================================================
-      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - FINAL V4.8)
+      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - FINAL V4.9)
       Owner & Developer: محمد (Mohammed)
       Roblox: @Hmodii33  |  TikTok: @im_zinger (زينجر)
       Discord: https://discord.gg/mVVx48aTKb
@@ -8,7 +8,7 @@
 ]]
 
 local Config = {
-    Title = "GOJO × SUKUNA  |  BLOX FRUITS V4.8",
+    Title = "GOJO × SUKUNA  |  BLOX FRUITS V4.9",
     ToggleKey = Enum.KeyCode.RightControl,
     SaveFileName = "GojoSukuna_BF_V48_Config.json",
     OwnerName = "محمد (Mohammed)",
@@ -194,7 +194,7 @@ local function FlyToDestination(targetCF, onArrived)
 end
 
 -- ====================================================================
--- واجهة GOJO × SUKUNA MONOCHROME HUB V4.8
+-- واجهة GOJO × SUKUNA MONOCHROME HUB V4.9
 -- ====================================================================
 local SafeParent = (function()
     local ok, gui = pcall(function() return (gethui and gethui()) or game:GetService("CoreGui") end)
@@ -558,7 +558,7 @@ local SettingsPage = UI.CreateTab("Settings", "⚙️", 7)
 local CreditsPage  = UI.CreateTab("Credits", "👑", 8)
 
 -- ====================================================================
--- دوال الأسلحة والريس والبحث
+-- دوال الأسلحة والريس والبحث وفحص الفل مون
 -- ====================================================================
 local IgnoredTools = {["pilot helmet"] = true, ["awakening"] = true, ["last resort"] = true, ["agility"] = true, ["water body"] = true, ["heavenly blood"] = true, ["energy core"] = true, ["heightened senses"] = true, ["fishing rod"] = true, ["basic rod"] = true, ["gold rod"] = true, ["shark rod"] = true, ["shell rod"] = true}
 local MeleeKeywords = {"combat", "dark step", "electric", "water kung fu", "dragon breath", "superhuman", "death step", "sharkman", "electric claw", "dragon talon", "godhuman", "sanguine"}
@@ -635,6 +635,48 @@ local function GetPlayerRace()
     return race
 end
 
+local MoonPhases = {
+    ["9709149431"] = {nights = 0, pct = "100%"},
+    ["9709149052"] = {nights = 1, pct = "75%"},
+    ["9709143733"] = {nights = 2, pct = "50%"},
+    ["9709150401"] = {nights = 3, pct = "25%"},
+    ["9709135895"] = {nights = 4, pct = "0%"},
+    ["9709139597"] = {nights = 5, pct = "25%"},
+    ["9709149680"] = {nights = 6, pct = "50%"},
+    ["9709150086"] = {nights = 7, pct = "75%"}
+}
+
+local function GetFullMoonStatus()
+    local clock = Services.Lighting.ClockTime
+    local isNight = (clock >= 18 or clock < 5)
+    local timeStr = string.format("%02d:%02d", math.floor(clock), math.floor((clock % 1) * 60))
+    local minsToNight = isNight and 0 or math.max(1, math.ceil(18 - clock))
+    local timeNote = isNight and ("🌙 ليل (" .. timeStr .. ")") or ("☀️ نهار (" .. timeStr .. " • ~" .. minsToNight .. "د لليل)")
+
+    local sky = Services.Lighting:FindFirstChildOfClass("Sky") or Services.Lighting:FindFirstChild("Sky")
+    local texId = sky and tostring(sky.MoonTextureId):match("%d+")
+    local info = texId and MoonPhases[texId]
+
+    if not info then
+        local fallback = isNight and "🌙 ليل (" .. timeStr .. ")" or "☀️ نهار (" .. timeStr .. ")"
+        return "🌕 الفل مون: جاري انتظار القمر...  |  " .. timeNote, fallback, false
+    end
+
+    if info.nights == 0 then
+        if isNight then
+            return "🌕 الفل مون: شغال الآن! (100%)  |  " .. timeNote, "🌕 فل مون الآن! (100%)", true
+        else
+            return "🌕 الفل مون: الليلة القادمة! (100% - باقي 0 ليلة)  |  " .. timeNote, "🌕 الفل مون الليلة! (100%)", false
+        end
+    elseif info.nights == 1 then
+        return "🌔 الفل مون: باقي ليلة واحدة فقط! (" .. info.pct .. ")  |  " .. timeNote, "🌔 باقي ليلة واحدة (" .. info.pct .. ")", false
+    elseif info.nights == 2 then
+        return "🌓 الفل مون: باقي ليلتين (" .. info.pct .. ")  |  " .. timeNote, "🌓 باقي ليلتين (" .. info.pct .. ")", false
+    else
+        return "🌒 الفل مون: باقي " .. tostring(info.nights) .. " ليالٍ (" .. info.pct .. ")  |  " .. timeNote, "🌒 باقي " .. tostring(info.nights) .. " ليالٍ (" .. info.pct .. ")", false
+    end
+end
+
 local function ServerHop(lowPlayersOnly)
     Notify("Server Hop", lowPlayersOnly and "جاري البحث عن سيرفر فاضي..." or "جاري الانتقال لسيرفر جديد...", 3)
     task.spawn(function()
@@ -681,6 +723,9 @@ DataLbl.Size, DataLbl.Position, DataLbl.BackgroundTransparency, DataLbl.Text, Da
 local PerfLbl = Instance.new("TextLabel")
 PerfLbl.Size, PerfLbl.Position, PerfLbl.BackgroundTransparency, PerfLbl.Text, PerfLbl.Font, PerfLbl.TextSize, PerfLbl.TextColor3, PerfLbl.TextXAlignment, PerfLbl.ZIndex, PerfLbl.Parent = UDim2.new(1, -78, 0, 16), UDim2.new(0, 72, 0, 50), 1, "FPS: 60 • Ping: 50ms", Enum.Font.Gotham, 10, Color3.fromRGB(175, 175, 185), Enum.TextXAlignment.Left, 11, ProfileCard
 
+UI.Section(HomePage, "🌕 حالة القمر والفل مون (Full Moon Tracker)")
+local FullMoonLbl = UI.InfoLabel(HomePage, "🌕 الفل مون: جاري فحص القمر...  |  الوقت: ...", 34)
+
 UI.Section(HomePage, "📡 رادار السيرفر الحي (Live Server Radar)")
 local RadarLbl1 = UI.InfoLabel(HomePage, "🏝️ ميراج: جاري الفحص...   |   🌋 البركان: جاري الفحص...")
 local RadarLbl2 = UI.InfoLabel(HomePage, "🦊 كيتسوني: جاري الفحص...  |   ❄️ البعد المتجمد: جاري الفحص...")
@@ -688,7 +733,7 @@ local RadarLbl3 = UI.InfoLabel(HomePage, "🌕 القمر: جاري الفحص..
 local RadarLbl4 = UI.InfoLabel(HomePage, "🍏 فواكه بالأرض: جاري الفحص... | 👥 لاعبي السيرفر: ...")
 
 task.spawn(function()
-    local last, frames = tick(), 0
+    local last, frames, FullMoonAlerted = tick(), 0, false
     table.insert(Connections, Services.RunService.RenderStepped:Connect(function()
         frames = frames + 1
         if tick() - last >= 1 then
@@ -703,14 +748,22 @@ task.spawn(function()
                     DataLbl.Text = "Lvl: " .. (d:FindFirstChild("Level") and d.Level.Value or 0) .. " / 2800  |  Beli: $" .. (d:FindFirstChild("Beli") and d.Beli.Value or 0) .. "  |  Frags: " .. (d:FindFirstChild("Fragments") and d.Fragments.Value or 0)
                 end
             end)
-            local isNight = (Services.Lighting.ClockTime >= 18 or Services.Lighting.ClockTime <= 6)
+            local fullMoonFullText, fullMoonShortText, isFullMoonNow = GetFullMoonStatus()
+            FullMoonLbl.Text = "   " .. fullMoonFullText
+            if isFullMoonNow and not FullMoonAlerted then
+                FullMoonAlerted = true
+                Notify("Full Moon!", "الفل مون شغال الآن في السيرفر (100%)!", 6)
+            elseif not isFullMoonNow then
+                FullMoonAlerted = false
+            end
+
             local fruitFound = "لا يوجد"
             for _, obj in ipairs(workspace:GetChildren()) do
                 if (obj:IsA("Tool") or obj:IsA("Model")) and obj.Name:lower():find("fruit", 1, true) then fruitFound = "✅ " .. obj.Name break end
             end
             RadarLbl1.Text = "   🏝️ ميراج: " .. (FindMirage() and "✅ موجودة!" or "❌ لا") .. "   |   🌋 البركان: " .. (FindPrehistoric() and "✅ موجود!" or "❌ لا")
             RadarLbl2.Text = "   🦊 كيتسوني: " .. (FindKitsune() and "✅ موجودة!" or "❌ لا") .. "  |   ❄️ المتجمد: " .. (FindFrozenDim() and "✅ موجود!" or "❌ لا")
-            RadarLbl3.Text = "   " .. (isNight and "🌕 ليل" or "☀️ نهار") .. "   |   🧬 الريس حقك: [ " .. GetPlayerRace() .. " ]"
+            RadarLbl3.Text = "   " .. fullMoonShortText .. "  |  🧬 الريس: [ " .. GetPlayerRace() .. " ]"
             RadarLbl4.Text = "   🍏 الفواكه: " .. fruitFound .. "  |  👥 اللاعبين: " .. tostring(#Services.Players:GetPlayers())
         end
     end))
@@ -2113,4 +2166,4 @@ end))
 ConfigReady = true
 UI.SelectTab("Home")
 Services.TweenService:Create(MainFrame, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = DefaultSize}):Play()
-Notify("GOJO × SUKUNA V4.8", "النسخة النهائية جاهزة للنشر — الرايد يخلص الجزيرة 5 ويوقف! (@Hmodii33)", 4)
+Notify("GOJO × SUKUNA V4.9", "تمت إضافة عدّاد ليالي الفل مون في الواجهة الرئيسية! (@Hmodii33)", 4)
