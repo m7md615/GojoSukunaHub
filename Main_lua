@@ -1,7 +1,7 @@
 --[[
     ====================================================================
-      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V10.0 PRO)
-      Auto-Aim Gun Fire + Smart Fruit M1/Skill Engine + Upgraded UI
+      GOJO x SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V10.1 PRO)
+      Clean Menus + Auto-Aim Gun Fire + Smart Fruit M1/Skill Engine
       Owner & Developer: Mohammed
       Roblox: @Hmodii33  |  TikTok: @im_zinger
       Discord: https://discord.gg/mVVx48aTKb
@@ -9,9 +9,9 @@
 ]]
 
 local Config = {
-    Title = "GOJO × SUKUNA  |  V10.0 PRO",
+    Title = "GOJO x SUKUNA  |  V10.1 PRO",
     ToggleKey = Enum.KeyCode.RightControl,
-    SaveFileName = "GojoSukuna_BF_V100_Config.json",
+    SaveFileName = "GojoSukuna_BF_V101_Config.json",
     OwnerName = "Mohammed",
     RobloxUser = "Hmodii33",
     TikTokHandle = "@im_zinger",
@@ -240,7 +240,7 @@ do
     HeaderBadge.Size, HeaderBadge.Position, HeaderBadge.BackgroundColor3, HeaderBadge.BackgroundTransparency, HeaderBadge.ZIndex, HeaderBadge.Parent = UDim2.new(0, 265, 0, 26), UDim2.new(0.5, -132, 0, 16), Color3.fromRGB(255, 255, 255), 0.08, 3, Card
     Corner(HeaderBadge, 13)
     local BadgeTxt = Instance.new("TextLabel")
-    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA V10.0 PRO  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
+    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "GOJO x SUKUNA V10.1 PRO", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
 
     local TitleMain = Instance.new("TextLabel")
     TitleMain.Size, TitleMain.Position, TitleMain.BackgroundTransparency, TitleMain.Text, TitleMain.Font, TitleMain.TextSize, TitleMain.TextColor3, TitleMain.ZIndex, TitleMain.Parent = UDim2.new(1, -24, 0, 30), UDim2.new(0, 12, 0, 50), 1, "SELECT HUB LANGUAGE", Enum.Font.GothamBlack, 15.5, Color3.fromRGB(255, 255, 255), 3, Card
@@ -326,7 +326,7 @@ local DefaultState = {
     AutoFarmNearest = false, BringMobs = true, FastAttack = true,
     AutoChests = false, AutoChestHop = false,
     AutoMastery = false, MasteryMode = "Smart",
-    MasteryCategory = "Blox Fruit", MasterySpecificTool = "AutoByCategory",
+    MasteryCategory = "Blox Fruit",
     AutoFruitSkills = true, MasteryKillHP = 35,
     AutoDojoQuests = false, SelectedDojoQuest = "Auto Detect",
     AutoRaceV2 = false, AutoRaceV3 = false,
@@ -514,7 +514,7 @@ local function FlyToDestination(targetCF, onArrived)
 end
 
 -- ====================================================================
--- GOJO x SUKUNA MONOCHROME HUB V10.0 PRO (UPGRADED UI)
+-- GOJO x SUKUNA MONOCHROME HUB V10.1 PRO (CLEAN & ORGANIZED UI)
 -- ====================================================================
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name, ScreenGui.ResetOnSpawn, ScreenGui.ZIndexBehavior, ScreenGui.Parent = "GojoSukuna_BF_Hub", false, Enum.ZIndexBehavior.Sibling, SafeParent
@@ -678,8 +678,8 @@ local function CheckAndRegisterFruit(obj, isLiveEvent)
             local cleanName = obj.Name
             local imgUrl = GetFruitImageUrl(cleanName, obj)
             Notify(
-                L("🍏 فاكهة جديدة في الماب!", "🍏 Fruit Spawned / Dropped!"),
-                L("الفاكهة: " .. cleanName .. "\nالمسافة: " .. tostring(dist) .. " متر", "Fruit: " .. cleanName .. "\nDistance: " .. tostring(dist) .. "m"),
+                L("Fruit Spawned in Map!", "Fruit Spawned / Dropped!"),
+                L("Fruit: " .. cleanName .. "\nDistance: " .. tostring(dist) .. "m", "Fruit: " .. cleanName .. "\nDistance: " .. tostring(dist) .. "m"),
                 6.5,
                 imgUrl
             )
@@ -796,7 +796,7 @@ local function FindNearestChest(myPos)
 end
 
 -- ====================================================================
--- Main Window & Upgraded V10.0 PRO Chrome
+-- Main Window & Upgraded V10.1 PRO Chrome
 -- ====================================================================
 local DefaultSize, DefaultPos = UDim2.new(0, 715, 0, 460), UDim2.new(0.5, -357, 0.5, -230)
 local MainFrame = Instance.new("Frame")
@@ -821,13 +821,13 @@ local TopLine = Instance.new("Frame")
 TopLine.Size, TopLine.Position, TopLine.BackgroundColor3, TopLine.BackgroundTransparency, TopLine.BorderSizePixel, TopLine.ZIndex, TopLine.Parent = UDim2.new(1, 0, 0, 1), UDim2.new(0, 0, 1, -1), Color3.fromRGB(255, 255, 255), 0.82, 0, 7, TopBar
 
 local TitleLbl = Instance.new("TextLabel")
-TitleLbl.Size, TitleLbl.Position, TitleLbl.BackgroundTransparency, TitleLbl.Text, TitleLbl.Font, TitleLbl.TextSize, TitleLbl.TextColor3, TitleLbl.TextXAlignment, TitleLbl.ZIndex, TitleLbl.Parent = UDim2.new(0, 310, 1, 0), UDim2.new(0, 14, 0, 0), 1, "❖  " .. Config.Title .. "  •  @" .. Config.RobloxUser, Enum.Font.GothamBlack, 12.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 7, TopBar
+TitleLbl.Size, TitleLbl.Position, TitleLbl.BackgroundTransparency, TitleLbl.Text, TitleLbl.Font, TitleLbl.TextSize, TitleLbl.TextColor3, TitleLbl.TextXAlignment, TitleLbl.ZIndex, TitleLbl.Parent = UDim2.new(0, 310, 1, 0), UDim2.new(0, 14, 0, 0), 1, Config.Title .. "  •  @" .. Config.RobloxUser, Enum.Font.GothamBlack, 12.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 7, TopBar
 
 local LiveStatusBadge = Instance.new("Frame")
 LiveStatusBadge.Size, LiveStatusBadge.Position, LiveStatusBadge.BackgroundColor3, LiveStatusBadge.BackgroundTransparency, LiveStatusBadge.ZIndex, LiveStatusBadge.Parent = UDim2.new(0, 225, 0, 24), UDim2.new(0, 325, 0.5, -12), Color3.fromRGB(255, 255, 255), 0.88, 7, TopBar
 Corner(LiveStatusBadge, 12)
 local LiveStatusTxt = Instance.new("TextLabel")
-LiveStatusTxt.Size, LiveStatusTxt.BackgroundTransparency, LiveStatusTxt.Text, LiveStatusTxt.Font, LiveStatusTxt.TextSize, LiveStatusTxt.TextColor3, LiveStatusTxt.ZIndex, LiveStatusTxt.Parent = UDim2.new(1, -12, 1, 0), 1, "● READY  |  STYLE: MELEE", Enum.Font.GothamBold, 10, Color3.fromRGB(245, 245, 250), 8, LiveStatusBadge
+LiveStatusTxt.Size, LiveStatusTxt.BackgroundTransparency, LiveStatusTxt.Text, LiveStatusTxt.Font, LiveStatusTxt.TextSize, LiveStatusTxt.TextColor3, LiveStatusTxt.ZIndex, LiveStatusTxt.Parent = UDim2.new(1, -12, 1, 0), 1, "READY  |  STYLE: MELEE", Enum.Font.GothamBold, 10, Color3.fromRGB(245, 245, 250), 8, LiveStatusBadge
 
 local function MakeTopBtn(text, offsetX, textSize)
     local b = Instance.new("TextButton")
@@ -836,7 +836,7 @@ local function MakeTopBtn(text, offsetX, textSize)
     return b
 end
 
-local CloseBtn, FullBtn, MinBtn = MakeTopBtn("X", -38, 13), MakeTopBtn("□", -74, 14), MakeTopBtn("-", -110, 17)
+local CloseBtn, FullBtn, MinBtn = MakeTopBtn("X", -38, 13), MakeTopBtn("[]", -74, 12), MakeTopBtn("-", -110, 17)
 
 local RestoreSquare = Instance.new("Frame")
 RestoreSquare.Size, RestoreSquare.Position, RestoreSquare.BackgroundColor3, RestoreSquare.Visible, RestoreSquare.ClipsDescendants, RestoreSquare.ZIndex, RestoreSquare.Parent = UDim2.new(0, 64, 0, 64), UDim2.new(0, 22, 0.5, -32), Color3.fromRGB(10, 10, 12), false, true, 30, ScreenGui
@@ -890,10 +890,10 @@ local function ToggleFullscreen()
     if IsMinimized then return end
     IsFullscreen = not IsFullscreen
     if IsFullscreen then
-        SavedSize, SavedPos, FullBtn.Text = MainFrame.Size, MainFrame.Position, "❐"
+        SavedSize, SavedPos, FullBtn.Text = MainFrame.Size, MainFrame.Position, "[]"
         MainFrame.Size, MainFrame.Position = UDim2.new(1, -24, 1, -24), UDim2.new(0, 12, 0, 12)
     else
-        FullBtn.Text = "□"
+        FullBtn.Text = "[]"
         MainFrame.Size, MainFrame.Position = SavedSize, SavedPos
     end
 end
@@ -989,7 +989,7 @@ function UI.Button(page, text, callback)
     B.Size, B.BackgroundColor3, B.BackgroundTransparency, B.Text, B.Font, B.TextSize, B.TextColor3, B.TextXAlignment, B.AutoButtonColor, B.ZIndex, B.Parent = UDim2.new(1, -6, 0, 36), Color3.fromRGB(22, 22, 28), 0.13, "   " .. text, Enum.Font.GothamBold, 11.2, Color3.fromRGB(248, 248, 252), Enum.TextXAlignment.Left, false, 10, page
     Corner(B, 8)
     local Arrow = Instance.new("TextLabel")
-    Arrow.Size, Arrow.Position, Arrow.BackgroundTransparency, Arrow.Text, Arrow.Font, Arrow.TextSize, Arrow.TextColor3, Arrow.ZIndex, Arrow.Parent = UDim2.new(0, 24, 1, 0), UDim2.new(1, -28, 0, 0), 1, "›", Enum.Font.GothamBlack, 15, Color3.fromRGB(190, 190, 200), 11, B
+    Arrow.Size, Arrow.Position, Arrow.BackgroundTransparency, Arrow.Text, Arrow.Font, Arrow.TextSize, Arrow.TextColor3, Arrow.ZIndex, Arrow.Parent = UDim2.new(0, 24, 1, 0), UDim2.new(1, -28, 0, 0), 1, ">", Enum.Font.GothamBlack, 14, Color3.fromRGB(190, 190, 200), 11, B
     B.MouseButton1Click:Connect(function() if callback then callback() end end)
     return B
 end
@@ -1062,7 +1062,7 @@ function UI.Slider(page, text, minV, maxV, defV, callback, stateKey)
 end
 
 function UI.Dropdown(page, labelText, list, callback, stateKey)
-    local open, current = false, list[1] or L("اختر...", "Select...")
+    local open, current = false, list[1] or L("Select...", "Select...")
     if stateKey and State[stateKey] ~= nil then
         for _, item in ipairs(list) do if item == State[stateKey] then current = item break end end
     end
@@ -1070,7 +1070,7 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
     Box.Size, Box.BackgroundColor3, Box.BackgroundTransparency, Box.ClipsDescendants, Box.ZIndex, Box.Parent = UDim2.new(1, -6, 0, 36), Color3.fromRGB(20, 20, 26), 0.14, true, 10, page
     Corner(Box, 8)
     local Head = Instance.new("TextButton")
-    Head.Size, Head.BackgroundTransparency, Head.Text, Head.Font, Head.TextSize, Head.TextColor3, Head.TextXAlignment, Head.ZIndex, Head.Parent = UDim2.new(1, 0, 0, 36), 1, "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  ▼", Enum.Font.GothamBold, 11.2, Color3.fromRGB(248, 248, 252), Enum.TextXAlignment.Left, 11, Box
+    Head.Size, Head.BackgroundTransparency, Head.Text, Head.Font, Head.TextSize, Head.TextColor3, Head.TextXAlignment, Head.ZIndex, Head.Parent = UDim2.new(1, 0, 0, 36), 1, "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  v", Enum.Font.GothamBold, 11.2, Color3.fromRGB(248, 248, 252), Enum.TextXAlignment.Left, 11, Box
     local Scroll = Instance.new("ScrollingFrame")
     Scroll.Size, Scroll.Position, Scroll.BackgroundColor3, Scroll.ScrollBarThickness, Scroll.CanvasSize, Scroll.ZIndex, Scroll.Parent = UDim2.new(1, -12, 0, 120), UDim2.new(0, 6, 0, 38), Color3.fromRGB(12, 12, 16), 2, UDim2.new(0, 0, 0, 0), 11, Box
     Corner(Scroll, 7)
@@ -1080,7 +1080,7 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
     end)
     local function SelectItem(item, skipSave)
         current, open = item, false
-        Head.Text = "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  ▼"
+        Head.Text = "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  v"
         Box.Size = UDim2.new(1, -6, 0, 36)
         if stateKey then State[stateKey] = item end
         if callback then callback(item) end
@@ -1093,7 +1093,7 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
             for _, item in ipairs(newList) do if item == State[stateKey] then matched = item break end end
         end
         if matched then current = matched elseif newList[1] then current = newList[1] end
-        Head.Text = "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  " .. (open and "▲" or "▼")
+        Head.Text = "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  " .. (open and "^" or "v")
         for _, item in ipairs(newList) do
             local Opt = Instance.new("TextButton")
             Opt.Size, Opt.BackgroundColor3, Opt.Text, Opt.Font, Opt.TextSize, Opt.TextColor3, Opt.TextXAlignment, Opt.ZIndex, Opt.Parent = UDim2.new(1, -6, 0, 26), Color3.fromRGB(26, 26, 33), "  " .. tostring(item), Enum.Font.GothamMedium, 11, Color3.fromRGB(238, 238, 244), Enum.TextXAlignment.Left, 12, Scroll
@@ -1104,7 +1104,7 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
     Refresh(list, true)
     Head.MouseButton1Click:Connect(function()
         open = not open
-        Head.Text = "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  " .. (open and "▲" or "▼")
+        Head.Text = "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  " .. (open and "^" or "v")
         Box.Size = open and UDim2.new(1, -6, 0, 162) or UDim2.new(1, -6, 0, 36)
     end)
     if stateKey then ConfigControls[stateKey] = function(v) SelectItem(v, true) end end
@@ -1112,16 +1112,16 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
 end
 
 -- ====================================================================
--- Tabs Creation
+-- Tabs Creation (Clean & Logical Order)
 -- ====================================================================
-local HomePage     = UI.CreateTab("Home", L("الرئيسية", "Home"), "🏠", 1)
-local FarmingPage  = UI.CreateTab("Main Farm", L("التلفيل", "Main Farm"), "⚔️", 2)
-local SeaPage      = UI.CreateTab("Sea & Events", L("البحر والقارب", "Sea & Boat"), "🌊", 3)
-local BossRaidPage = UI.CreateTab("Boss & Raid", L("البوس والرايد", "Boss & Raid"), "👹", 4)
-local QuestsPage   = UI.CreateTab("Race & Quests", L("المهام السرية", "Secret Quests"), "🔥", 5)
-local PvPPage      = UI.CreateTab("PvP & ESP", L("اللاعبين والهاكي", "PvP & ESP"), "☠️", 6)
-local SettingsPage = UI.CreateTab("Settings", L("الإعدادات", "Settings"), "⚙️", 7)
-local CreditsPage  = UI.CreateTab("Credits", L("الحقوق", "Credits"), "👑", 8)
+local HomePage     = UI.CreateTab("Home", L("الرئيسية", "Home"), "[H]", 1)
+local FarmingPage  = UI.CreateTab("Main Farm", L("التلفيل", "Main Farm"), "[F]", 2)
+local BossRaidPage = UI.CreateTab("Boss & Raid", L("البوس والرايد", "Boss & Raid"), "[B]", 3)
+local SeaPage      = UI.CreateTab("Sea & Boat", L("البحر والقارب", "Sea & Boat"), "[S]", 4)
+local QuestsPage   = UI.CreateTab("Secret Quests", L("المهام السرية", "Secret Quests"), "[Q]", 5)
+local PvPPage      = UI.CreateTab("PvP & ESP", L("اللاعبين والفواكه", "PvP & Fruits"), "[P]", 6)
+local SettingsPage = UI.CreateTab("Settings", L("الإعدادات", "Settings"), "[G]", 7)
+local CreditsPage  = UI.CreateTab("Credits", L("الحقوق", "Credits"), "[C]", 8)
 
 -- ====================================================================
 -- Weapons, Fruit M1 Detection, Race & Full Moon Helpers
@@ -1130,7 +1130,6 @@ local IgnoredTools = {["pilot helmet"] = true, ["awakening"] = true, ["last reso
 local MeleeKeywords = {"combat", "dark step", "electric", "water kung fu", "dragon breath", "superhuman", "death step", "sharkman", "electric claw", "dragon talon", "godhuman", "sanguine"}
 local GunKeywords = {"gun", "rifle", "kabucha", "guitar", "bazooka", "cannon", "bow", "slingshot", "flintlock", "musket", "bizarre", "serpent bow", "acidum", "skull guitar", "dual flintlock"}
 
--- Fruits that feature an M1 basic attack (clicking deals direct melee/ranged damage)
 local M1FruitKeywords = {
     "kitsune", "t-rex", "trex", "leopard", "dough", "buddha", "light", "ice",
     "gas", "dragon", "yeti", "mammoth", "blade", "chop", "ghost", "rubber", "creation", "eagle", "falcon"
@@ -1144,7 +1143,6 @@ local function DoesFruitHaveM1(tool)
             return true
         end
     end
-    -- Check if the fruit tool contains an M1 / LeftClick / Slash script inside it
     for _, desc in ipairs(tool:GetDescendants()) do
         if desc:IsA("LocalScript") or desc:IsA("Script") or desc:IsA("ModuleScript") then
             local dn = desc.Name:lower()
@@ -1156,7 +1154,6 @@ local function DoesFruitHaveM1(tool)
     return false
 end
 
-local AutoToolChoiceLabel = L("تلقائي حسب النوع", "Auto By Category")
 local EquippedChoiceLabel = L("Equipped (اللي بيدك)", "Equipped (Current)")
 
 local function IsValidCombatTool(tool)
@@ -1167,18 +1164,6 @@ local function IsValidCombatTool(tool)
     for _, kw in ipairs(MeleeKeywords) do if ln:find(kw, 1, true) then return true end end
     for _, kw in ipairs(GunKeywords) do if ln:find(kw, 1, true) then return true end end
     return false
-end
-
-local function GetCleanCombatTools()
-    local list, seen, char = {AutoToolChoiceLabel}, {}, GetCharParts()
-    for _, c in ipairs({char, LocalPlayer:FindFirstChild("Backpack")}) do
-        if c then
-            for _, t in ipairs(c:GetChildren()) do
-                if IsValidCombatTool(t) and not seen[t.Name] then seen[t.Name] = true table.insert(list, t.Name) end
-            end
-        end
-    end
-    return list
 end
 
 local function IsToolMatchingCategory(tool, category)
@@ -1231,14 +1216,14 @@ local function GetPlayerRace()
 end
 
 local MoonPhases = {
-    ["9709149431"] = {stage = 5, nights = 0, name = L("بدر مكتمل (Full Moon)", "Full Moon")},
-    ["9709149052"] = {stage = 4, nights = 1, name = L("أحدب متزايد", "Waxing Gibbous")},
-    ["9709143733"] = {stage = 3, nights = 2, name = L("تربيع أول", "First Quarter")},
-    ["9709150401"] = {stage = 2, nights = 3, name = L("هلال متزايد", "Waxing Crescent")},
-    ["9709135895"] = {stage = 1, nights = 4, name = L("محاق (بداية الدورة)", "New Moon")},
-    ["9709139597"] = {stage = 0, nights = 5, name = L("هلال متناقص", "Waning Crescent")},
-    ["9709149680"] = {stage = 0, nights = 6, name = L("تربيع أخير", "Third Quarter")},
-    ["9709150086"] = {stage = 0, nights = 7, name = L("أحدب متناقص", "Waning Gibbous")}
+    ["9709149431"] = {stage = 5, nights = 0, name = L("Full Moon", "Full Moon")},
+    ["9709149052"] = {stage = 4, nights = 1, name = L("Waxing Gibbous", "Waxing Gibbous")},
+    ["9709143733"] = {stage = 3, nights = 2, name = L("First Quarter", "First Quarter")},
+    ["9709150401"] = {stage = 2, nights = 3, name = L("Waxing Crescent", "Waxing Crescent")},
+    ["9709135895"] = {stage = 1, nights = 4, name = L("New Moon", "New Moon")},
+    ["9709139597"] = {stage = 0, nights = 5, name = L("Waning Crescent", "Waning Crescent")},
+    ["9709149680"] = {stage = 0, nights = 6, name = L("Third Quarter", "Third Quarter")},
+    ["9709150086"] = {stage = 0, nights = 7, name = L("Waning Gibbous", "Waning Gibbous")}
 }
 
 local LastClockVal, LastClockTick, SecsPerGameHour = nil, nil, 60
@@ -1266,50 +1251,48 @@ local function GetFullMoonDetailed()
     local timerMMSS = string.format("%02d:%02d", math.floor(totalSecsLeft / 60), totalSecsLeft % 60)
 
     local nightLine = isNight
-        and L("⏳ مؤقت الليلة: باقي [ " .. timerMMSS .. " ] وتمر هذه الليلة  •  الوقت: " .. clockStr, "⏳ Night Timer: [ " .. timerMMSS .. " ] left in night  •  Time: " .. clockStr)
-        or L("☀️ مؤقت النهار: باقي [ " .. timerMMSS .. " ] وتبدأ الليلة  •  الوقت: " .. clockStr, "☀️ Day Timer: [ " .. timerMMSS .. " ] until night  •  Time: " .. clockStr)
+        and L("Night Timer: [ " .. timerMMSS .. " ] left  |  Time: " .. clockStr, "Night Timer: [ " .. timerMMSS .. " ] left  |  Time: " .. clockStr)
+        or L("Day Timer: [ " .. timerMMSS .. " ] until night  |  Time: " .. clockStr, "Day Timer: [ " .. timerMMSS .. " ] until night  |  Time: " .. clockStr)
 
     local sky = Services.Lighting:FindFirstChildOfClass("Sky") or Services.Lighting:FindFirstChild("Sky")
     local texId = sky and tostring(sky.MoonTextureId):match("%d+")
     local info = texId and MoonPhases[texId]
 
     if not info then
-        return L("🌕 الفل مون: [ ? / 5 ]  جاري فحص القمر...", "🌕 Full Moon: [ ? / 5 ]  Scanning moon..."),
+        return L("Full Moon: [ ? / 5 ] Scanning moon...", "Full Moon: [ ? / 5 ] Scanning moon..."),
                nightLine,
-               L("⏱️ الوقت المتبقي للفل مون: جاري الحساب...", "⏱️ Time to Full Moon: Calculating..."),
-               0, false, L("جاري الفحص...", "Scanning...")
+               L("Time to Full Moon: Calculating...", "Time to Full Moon: Calculating..."),
+               0, false, L("Scanning...", "Scanning...")
     end
 
-    local dots = string.rep("●", info.stage) .. string.rep("○", 5 - info.stage)
+    local dots = string.rep("*", info.stage) .. string.rep("-", 5 - info.stage)
     local stageLine, totalLine, isFullMoonNow
 
     if info.stage == 5 then
         if isNight then
-            stageLine = L("🌕 الفل مون:  [ 5 / 5 ]  " .. dots .. "  —  فل مون شغال الآن!", "🌕 Full Moon:  [ 5 / 5 ]  " .. dots .. "  —  ACTIVE NOW!")
-            totalLine = L("🔥 الحالة: الفل مون نشط حالياً! (ينتهي بعد " .. timerMMSS .. ")", "🔥 Status: Full Moon is active! (Ends in " .. timerMMSS .. ")")
+            stageLine = L("Full Moon: [ 5 / 5 ] " .. dots .. " — ACTIVE NOW!", "Full Moon: [ 5 / 5 ] " .. dots .. " — ACTIVE NOW!")
+            totalLine = L("Status: Full Moon active! (Ends in " .. timerMMSS .. ")", "Status: Full Moon active! (Ends in " .. timerMMSS .. ")")
             isFullMoonNow = true
         else
-            stageLine = L("🌕 الفل مون:  [ 5 / 5 ]  " .. dots .. "  —  الفل مون الليلة القادمة!", "🌕 Full Moon:  [ 5 / 5 ]  " .. dots .. "  —  Tonight!")
-            totalLine = L("⏱️ الوقت المتبقي للفل مون: [ " .. timerMMSS .. " ] فقط (عند الساعة 18:00)", "⏱️ Time to Full Moon: [ " .. timerMMSS .. " ] only (at 18:00)")
+            stageLine = L("Full Moon: [ 5 / 5 ] " .. dots .. " — Tonight!", "Full Moon: [ 5 / 5 ] " .. dots .. " — Tonight!")
+            totalLine = L("Time to Full Moon: [ " .. timerMMSS .. " ] (at 18:00)", "Time to Full Moon: [ " .. timerMMSS .. " ] (at 18:00)")
             isFullMoonNow = false
         end
     else
-        local remText = IS_EN
-            and (info.nights == 1 and "1 night left!" or (tostring(info.nights) .. " nights left"))
-            or ((info.nights == 1 and "باقي ليلة واحدة فقط!") or (info.nights == 2 and "باقي ليلتين") or ("باقي " .. tostring(info.nights) .. " ليالٍ"))
-        stageLine = L("🌓 الفل مون:  [ " .. tostring(info.stage) .. " / 5 ]  " .. dots .. "  —  " .. remText, "🌓 Full Moon:  [ " .. tostring(info.stage) .. " / 5 ]  " .. dots .. "  —  " .. remText)
+        local remText = (info.nights == 1) and L("1 night left!", "1 night left!") or L(tostring(info.nights) .. " nights left", tostring(info.nights) .. " nights left")
+        stageLine = L("Full Moon: [ " .. tostring(info.stage) .. " / 5 ] " .. dots .. " — " .. remText, "Full Moon: [ " .. tostring(info.stage) .. " / 5 ] " .. dots .. " — " .. remText)
         local hoursToFM = isNight and (hoursLeft + 13 + ((info.nights - 1) * 24)) or (hoursLeft + (info.nights * 24))
         local minsToFM = math.max(1, math.ceil((hoursToFM * SecsPerGameHour) / 60))
-        totalLine = L("⏱️ المتبقي لوصول الفل مون: ~" .. tostring(minsToFM) .. " دقيقة  (" .. info.name .. ")", "⏱️ Est. time to Full Moon: ~" .. tostring(minsToFM) .. " min  (" .. info.name .. ")")
+        totalLine = L("Est. time to Full Moon: ~" .. tostring(minsToFM) .. " min (" .. info.name .. ")", "Est. time to Full Moon: ~" .. tostring(minsToFM) .. " min (" .. info.name .. ")")
         isFullMoonNow = false
     end
 
-    local shortRadar = "[" .. tostring(info.stage) .. "/5] " .. (info.nights == 0 and L("فل مون!", "Full Moon!") or L("باقي " .. info.nights .. " ليلة", info.nights .. "d left"))
+    local shortRadar = "[" .. tostring(info.stage) .. "/5] " .. (info.nights == 0 and L("Full Moon!", "Full Moon!") or L(info.nights .. "d left", info.nights .. "d left"))
     return stageLine, nightLine, totalLine, info.stage, isFullMoonNow, shortRadar
 end
 
 local function ServerHop(lowPlayersOnly)
-    Notify("Server Hop", lowPlayersOnly and L("جاري البحث عن سيرفر فاضي...", "Searching for low-player server...") or L("جاري الانتقال لسيرفر جديد...", "Hopping to a new server..."), 3)
+    Notify("Server Hop", lowPlayersOnly and L("Searching for low-player server...", "Searching for low-player server...") or L("Hopping to a new server...", "Hopping to a new server..."), 3)
     task.spawn(function()
         pcall(function()
             local url = "https://games.roblox.com/v1/games/" .. tostring(game.PlaceId) .. "/servers/Public?sortOrder=" .. (lowPlayersOnly and "Asc" or "Desc") .. "&limit=100"
@@ -1354,7 +1337,6 @@ DataLbl.Size, DataLbl.Position, DataLbl.BackgroundTransparency, DataLbl.Text, Da
 local PerfLbl = Instance.new("TextLabel")
 PerfLbl.Size, PerfLbl.Position, PerfLbl.BackgroundTransparency, PerfLbl.Text, PerfLbl.Font, PerfLbl.TextSize, PerfLbl.TextColor3, PerfLbl.TextXAlignment, PerfLbl.ZIndex, PerfLbl.Parent = UDim2.new(1, -78, 0, 16), UDim2.new(0, 72, 0, 50), 1, "FPS: 60 • Ping: 50ms", Enum.Font.Gotham, 10, Color3.fromRGB(175, 175, 185), Enum.TextXAlignment.Left, 11, ProfileCard
 
--- Quick Action Strip
 local QuickBar = Instance.new("Frame")
 QuickBar.Size, QuickBar.BackgroundTransparency, QuickBar.ZIndex, QuickBar.Parent = UDim2.new(1, -6, 0, 34), 1, 10, HomePage
 local QuickGrid = Instance.new("UIGridLayout")
@@ -1375,7 +1357,7 @@ local function MakeQuickBtn(txt, cb, isPrimary)
     b.MouseButton1Click:Connect(cb)
 end
 
-MakeQuickBtn(L("🛑 إيقاف الطيران/الفارم", "🛑 Stop All Farms"), function()
+MakeQuickBtn(L("Stop All Farms", "Stop All Farms"), function()
     for k, v in pairs(State) do
         if type(v) == "boolean" and (k:find("Auto") or k:find("Spam")) and k ~= "AutoRejoin" and k ~= "AntiAFK" and k ~= "AutoBuso" and k ~= "AutoNextSea" and k ~= "SmartAccountStats" and k ~= "AutoBuyAbilities" then
             State[k] = false
@@ -1383,19 +1365,19 @@ MakeQuickBtn(L("🛑 إيقاف الطيران/الفارم", "🛑 Stop All Far
         end
     end
     StopHoverAndTween()
-    Notify("Stopped", L("تم إيقاف جميع عمليات الفارم والطيران!", "All active farms & flight stopped!"), 3)
+    Notify("Stopped", L("All active farms & flight stopped!", "All active farms & flight stopped!"), 3)
 end, true)
 
-MakeQuickBtn(L("🔀 سيرفر جديد (Hop)", "🔀 Server Hop"), function() ServerHop(false) end, false)
-MakeQuickBtn(L("🌿 سيرفر فاضي (Low)", "🌿 Low Server"), function() ServerHop(true) end, false)
+MakeQuickBtn(L("Server Hop", "Server Hop"), function() ServerHop(false) end, false)
+MakeQuickBtn(L("Low Server", "Low Server"), function() ServerHop(true) end, false)
 
-UI.Section(HomePage, L("🌕 متتبع الفل مون ومؤقت الليلة (Full Moon 0/5 → 5/5)", "🌕 Full Moon Tracker & Night Timer (0/5 → 5/5)"))
+UI.Section(HomePage, L("Full Moon Tracker & Night Timer (0/5 -> 5/5)", "Full Moon Tracker & Night Timer (0/5 -> 5/5)"))
 local FullMoonCard = Instance.new("Frame")
 FullMoonCard.Size, FullMoonCard.BackgroundColor3, FullMoonCard.BackgroundTransparency, FullMoonCard.ZIndex, FullMoonCard.Parent = UDim2.new(1, -6, 0, 88), Color3.fromRGB(16, 16, 22), 0.14, 10, HomePage
 Corner(FullMoonCard, 10)
 
 local FMStageLbl = Instance.new("TextLabel")
-FMStageLbl.Size, FMStageLbl.Position, FMStageLbl.BackgroundTransparency, FMStageLbl.Text, FMStageLbl.Font, FMStageLbl.TextSize, FMStageLbl.TextColor3, FMStageLbl.TextXAlignment, FMStageLbl.ZIndex, FMStageLbl.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 10, 0, 6), 1, L("🌕 الفل مون:  [ 0 / 5 ]  ○○○○○  —  جاري الفحص...", "🌕 Full Moon:  [ 0 / 5 ]  ○○○○○  —  Scanning..."), Enum.Font.GothamBlack, 11.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 11, FullMoonCard
+FMStageLbl.Size, FMStageLbl.Position, FMStageLbl.BackgroundTransparency, FMStageLbl.Text, FMStageLbl.Font, FMStageLbl.TextSize, FMStageLbl.TextColor3, FMStageLbl.TextXAlignment, FMStageLbl.ZIndex, FMStageLbl.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 10, 0, 6), 1, L("Full Moon: [ 0 / 5 ] ----- — Scanning...", "Full Moon: [ 0 / 5 ] ----- — Scanning..."), Enum.Font.GothamBlack, 11.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 11, FullMoonCard
 
 local FMBarBg = Instance.new("Frame")
 FMBarBg.Size, FMBarBg.Position, FMBarBg.BackgroundColor3, FMBarBg.BorderSizePixel, FMBarBg.ZIndex, FMBarBg.Parent = UDim2.new(1, -20, 0, 7), UDim2.new(0, 10, 0, 29), Color3.fromRGB(34, 34, 42), 0, 11, FullMoonCard
@@ -1406,16 +1388,16 @@ FMBarFill.Size, FMBarFill.BackgroundColor3, FMBarFill.BorderSizePixel, FMBarFill
 Corner(FMBarFill, 4)
 
 local FMNightTimerLbl = Instance.new("TextLabel")
-FMNightTimerLbl.Size, FMNightTimerLbl.Position, FMNightTimerLbl.BackgroundTransparency, FMNightTimerLbl.Text, FMNightTimerLbl.Font, FMNightTimerLbl.TextSize, FMNightTimerLbl.TextColor3, FMNightTimerLbl.TextXAlignment, FMNightTimerLbl.ZIndex, FMNightTimerLbl.Parent = UDim2.new(1, -20, 0, 18), UDim2.new(0, 10, 0, 41), 1, L("⏳ مؤقت الليلة: جاري حساب الوقت المتبقي...", "⏳ Night Timer: Calculating remaining time..."), Enum.Font.GothamBold, 11, Color3.fromRGB(235, 235, 242), Enum.TextXAlignment.Left, 11, FullMoonCard
+FMNightTimerLbl.Size, FMNightTimerLbl.Position, FMNightTimerLbl.BackgroundTransparency, FMNightTimerLbl.Text, FMNightTimerLbl.Font, FMNightTimerLbl.TextSize, FMNightTimerLbl.TextColor3, FMNightTimerLbl.TextXAlignment, FMNightTimerLbl.ZIndex, FMNightTimerLbl.Parent = UDim2.new(1, -20, 0, 18), UDim2.new(0, 10, 0, 41), 1, L("Night Timer: Calculating remaining time...", "Night Timer: Calculating remaining time..."), Enum.Font.GothamBold, 11, Color3.fromRGB(235, 235, 242), Enum.TextXAlignment.Left, 11, FullMoonCard
 
 local FMTotalTimerLbl = Instance.new("TextLabel")
-FMTotalTimerLbl.Size, FMTotalTimerLbl.Position, FMTotalTimerLbl.BackgroundTransparency, FMTotalTimerLbl.Text, FMTotalTimerLbl.Font, FMTotalTimerLbl.TextSize, FMTotalTimerLbl.TextColor3, FMTotalTimerLbl.TextXAlignment, FMTotalTimerLbl.ZIndex, FMTotalTimerLbl.Parent = UDim2.new(1, -20, 0, 18), UDim2.new(0, 10, 0, 62), 1, L("⏱️ المتبقي لوصول الفل مون: جاري الحساب...", "⏱️ Est. time to Full Moon: Calculating..."), Enum.Font.GothamMedium, 10.5, Color3.fromRGB(195, 195, 205), Enum.TextXAlignment.Left, 11, FullMoonCard
+FMTotalTimerLbl.Size, FMTotalTimerLbl.Position, FMTotalTimerLbl.BackgroundTransparency, FMTotalTimerLbl.Text, FMTotalTimerLbl.Font, FMTotalTimerLbl.TextSize, FMTotalTimerLbl.TextColor3, FMTotalTimerLbl.TextXAlignment, FMTotalTimerLbl.ZIndex, FMTotalTimerLbl.Parent = UDim2.new(1, -20, 0, 18), UDim2.new(0, 10, 0, 62), 1, L("Est. time to Full Moon: Calculating...", "Est. time to Full Moon: Calculating..."), Enum.Font.GothamMedium, 10.5, Color3.fromRGB(195, 195, 205), Enum.TextXAlignment.Left, 11, FullMoonCard
 
-UI.Section(HomePage, L("📡 رادار السيرفر الحي (Live Server Radar)", "📡 Live Server Radar"))
-local RadarLbl1 = UI.InfoLabel(HomePage, L("🏝️ ميراج: جاري الفحص...   |   🌋 البركان: جاري الفحص...", "🏝️ Mirage: Scanning...   |   🌋 Prehistoric: Scanning..."))
-local RadarLbl2 = UI.InfoLabel(HomePage, L("🦊 كيتسوني: جاري الفحص...  |   ❄️ البعد المتجمد: جاري الفحص...", "🦊 Kitsune: Scanning...  |   ❄️ Frozen Dim: Scanning..."))
-local RadarLbl3 = UI.InfoLabel(HomePage, L("🌕 القمر: جاري الفحص...    |   🧬 الريس الحالي: ...", "🌕 Moon: Scanning...     |   🧬 Current Race: ..."))
-local RadarLbl4 = UI.InfoLabel(HomePage, L("🍏 فواكه بالأرض: جاري الفحص... | 👥 لاعبي السيرفر: ...", "🍏 Fruits Spawned: Scanning... | 👥 Players: ..."))
+UI.Section(HomePage, L("Live Server Radar", "Live Server Radar"))
+local RadarLbl1 = UI.InfoLabel(HomePage, L("Mirage: Scanning...   |   Prehistoric: Scanning...", "Mirage: Scanning...   |   Prehistoric: Scanning..."))
+local RadarLbl2 = UI.InfoLabel(HomePage, L("Kitsune: Scanning...  |   Frozen Dim: Scanning...", "Kitsune: Scanning...  |   Frozen Dim: Scanning..."))
+local RadarLbl3 = UI.InfoLabel(HomePage, L("Moon: Scanning...     |   Current Race: ...", "Moon: Scanning...     |   Current Race: ..."))
+local RadarLbl4 = UI.InfoLabel(HomePage, L("Fruits Spawned: Scanning... | Players: ...", "Fruits Spawned: Scanning... | Players: ..."))
 
 task.spawn(function()
     local FullMoonAlerted = false
@@ -1427,7 +1409,7 @@ task.spawn(function()
         local fps = math.clamp(math.floor(1 / math.max(Services.RunService.RenderStepped:Wait(), 0.008)), 1, 240)
         local activeStyle = tostring(State.SelectedWeapon or "Melee"):upper()
         local isFarmingNow = (State.AutoFarmLevel or State.AutoMastery or State.AutoMaterialFarm or State.AutoFarmNearest or State.AutoFarmBoss or State.AutoAllBosses or State.AutoRaid)
-        LiveStatusTxt.Text = (isFarmingNow and "● FARMING" or "● READY") .. "  |  " .. activeStyle .. "  |  " .. fps .. " FPS"
+        LiveStatusTxt.Text = (isFarmingNow and "FARMING" or "READY") .. "  |  " .. activeStyle .. "  |  " .. fps .. " FPS"
 
         if MainFrame.Visible and UI.Pages["Home"].Visible then
             PerfLbl.Text = "FPS: " .. fps .. "  •  Ping: " .. ping .. "ms  •  " .. seaName
@@ -1446,37 +1428,37 @@ task.spawn(function()
 
             if isFullMoonNow and not FullMoonAlerted then
                 FullMoonAlerted = true
-                Notify("Full Moon [5/5]!", L("الفل مون شغال الآن في السيرفر!", "Full Moon is active in this server now!"), 6)
+                Notify("Full Moon [5/5]!", L("Full Moon is active in this server now!", "Full Moon is active in this server now!"), 6)
             elseif not isFullMoonNow then
                 FullMoonAlerted = false
             end
 
             local _, hrp = GetCharParts()
             local nearestFruit, fDist = FindNearestSpawnedFruit(hrp and hrp.Position)
-            local fruitFound = nearestFruit and ("✅ " .. nearestFruit.Name .. " (" .. math.floor(fDist) .. "m)") or L("لا يوجد", "None")
+            local fruitFound = nearestFruit and ("YES: " .. nearestFruit.Name .. " (" .. math.floor(fDist) .. "m)") or L("None", "None")
 
             RadarLbl1.Text = L(
-                "   🏝️ ميراج: " .. (FindMirage() and "✅ موجودة!" or "❌ لا") .. "   |   🌋 البركان: " .. (FindPrehistoric() and "✅ موجود!" or "❌ لا"),
-                "   🏝️ Mirage: " .. (FindMirage() and "✅ Spawned!" or "❌ No") .. "   |   🌋 Prehistoric: " .. (FindPrehistoric() and "✅ Spawned!" or "❌ No")
+                "   Mirage: " .. (FindMirage() and "YES!" or "No") .. "   |   Prehistoric: " .. (FindPrehistoric() and "YES!" or "No"),
+                "   Mirage: " .. (FindMirage() and "YES!" or "No") .. "   |   Prehistoric: " .. (FindPrehistoric() and "YES!" or "No")
             )
             RadarLbl2.Text = L(
-                "   🦊 كيتسوني: " .. (FindKitsune() and "✅ موجودة!" or "❌ لا") .. "  |   ❄️ المتجمد: " .. (FindFrozenDim() and "✅ موجود!" or "❌ لا"),
-                "   🦊 Kitsune: " .. (FindKitsune() and "✅ Spawned!" or "❌ No") .. "  |   ❄️ Frozen Dim: " .. (FindFrozenDim() and "✅ Spawned!" or "❌ No")
+                "   Kitsune: " .. (FindKitsune() and "YES!" or "No") .. "  |   Frozen Dim: " .. (FindFrozenDim() and "YES!" or "No"),
+                "   Kitsune: " .. (FindKitsune() and "YES!" or "No") .. "  |   Frozen Dim: " .. (FindFrozenDim() and "YES!" or "No")
             )
             RadarLbl3.Text = L(
-                "   🌕 القمر: " .. shortRadar .. "  |  🧬 الريس: [ " .. GetPlayerRace() .. " ]",
-                "   🌕 Moon: " .. shortRadar .. "  |  🧬 Race: [ " .. GetPlayerRace() .. " ]"
+                "   Moon: " .. shortRadar .. "  |  Race: [ " .. GetPlayerRace() .. " ]",
+                "   Moon: " .. shortRadar .. "  |  Race: [ " .. GetPlayerRace() .. " ]"
             )
             RadarLbl4.Text = L(
-                "   🍏 الفواكه: " .. fruitFound .. "  |  👥 اللاعبين: " .. tostring(#Services.Players:GetPlayers()),
-                "   🍏 Fruits: " .. fruitFound .. "  |  👥 Players: " .. tostring(#Services.Players:GetPlayers())
+                "   Fruits: " .. fruitFound .. "  |  Players: " .. tostring(#Services.Players:GetPlayers()),
+                "   Fruits: " .. fruitFound .. "  |  Players: " .. tostring(#Services.Players:GetPlayers())
             )
         end
     end
 end)
 
-UI.Section(HomePage, L("🎨 تخصيص خلفية غوجو وسكونا", "🎨 Gojo & Sukuna Background Customization"))
-UI.Dropdown(HomePage, L("اختر صورة الخلفية", "Select Background Preset"), {"Gojo vs Sukuna (Classic)", "Domain Expansion Edition", "Gojo & Sukuna Alt"}, function(presetName)
+UI.Section(HomePage, L("Gojo & Sukuna Background Style", "Gojo & Sukuna Background Style"))
+UI.Dropdown(HomePage, L("Background Preset", "Background Preset"), {"Gojo vs Sukuna (Classic)", "Domain Expansion Edition", "Gojo & Sukuna Alt"}, function(presetName)
     local p = Config.Presets[presetName]
     if p then
         GojoImg.Image = "rbxthumb://type=Asset&id=" .. p.Gojo .. "&w=150&h=150"
@@ -1485,7 +1467,7 @@ UI.Dropdown(HomePage, L("اختر صورة الخلفية", "Select Background P
         MiniSukuna.Image = "rbxthumb://type=Asset&id=" .. p.Sukuna .. "&w=150&h=150"
     end
 end, "SelectedBgPreset")
-UI.Slider(HomePage, L("وضوح صورة الخلفية (%)", "Background Shade Opacity (%)"), 20, 100, 62, function(val) SoftShade.BackgroundTransparency = math.clamp(val / 100, 0.15, 0.92) end, "BgBrightness")
+UI.Slider(HomePage, L("Background Shade (%)", "Background Shade (%)"), 20, 100, 62, function(val) SoftShade.BackgroundTransparency = math.clamp(val / 100, 0.15, 0.92) end, "BgBrightness")
 
 -- ====================================================================
 -- Auto-Aim Gun Fire & Smart Fruit M1 / Skill Combat Engine
@@ -1548,7 +1530,6 @@ local function PerformFastHit()
     if tip == "Gun" then return end
     if IsMasteryFinishing and tip == "Blox Fruit" then return end
 
-    -- If using a Blox Fruit that has NO M1, skip melee hit spam and rely on Fruit Skills
     if tip == "Blox Fruit" and not DoesFruitHaveM1(equipped) then
         return
     end
@@ -1627,7 +1608,6 @@ local function AttackTarget(targetMob, isRangedMode)
     CurrentAimTargetPos = mHrp.Position
 
     if isGun then
-        -- Aim Camera & Character directly at target mob + fire automatically
         local aimPos = mHrp.Position
         LockCameraToTarget = true
         if workspace.CurrentCamera then
@@ -1654,7 +1634,6 @@ local function AttackTarget(targetMob, isRangedMode)
         end
 
         if hasM1 then
-            -- Fruit HAS M1: Execute rapid M1 hits + optional skills
             if State.FastAttack then
                 PerformFastHit()
             else
@@ -1668,7 +1647,6 @@ local function AttackTarget(targetMob, isRangedMode)
                 UseFruitSkills(aimPos)
             end
         else
-            -- Fruit has NO M1: Always fire Z/X/C/V skills rapidly to farm & level it up
             UseFruitSkills(aimPos)
             if tool and tick() - LastActivateTime >= 0.16 then
                 LastActivateTime = tick()
@@ -1679,7 +1657,6 @@ local function AttackTarget(targetMob, isRangedMode)
         return
     end
 
-    -- Standard Melee / Sword Attack
     if State.FastAttack then
         PerformFastHit()
     elseif tool and tick() - LastActivateTime >= 0.16 then
@@ -1705,7 +1682,6 @@ local function MagnetEnemies(centerHrp, filterName, radius)
     ActiveMagnetTarget, ActiveMagnetFilter, ActiveMagnetRadius = centerHrp, filterName, math.min(radius or 320, 350)
 end
 
--- Low-Network-Overhead BringMobs Loop
 task.spawn(function()
     while true do
         if not ScreenGui or not ScreenGui.Parent then break end
@@ -1903,70 +1879,61 @@ local function FindAnyMobInList(namesList)
 end
 
 -- ====================================================================
--- [ 2. MAIN FARM TAB (Smart Weapon + Auto Gun Fire + Fruit M1/Skills) ]
+-- [ 2. MAIN FARM TAB (Clean Style Selector + Auto Gun + Fruit M1/Skills) ]
 -- ====================================================================
-UI.Section(FarmingPage, L("🗡️ اختيار أسلوب التلفيل (Auto Gun Shoot + Smart Fruit M1/Skills)", "🗡️ Select Farming Style (Auto Gun + Smart Fruit M1/Skills)"))
-local FarmWeaponInfoLbl = UI.InfoLabel(FarmingPage, L("الوضع الذكي: Gun يطلق تلقائياً • Fruit يستعمل M1 أو القدرات تلقائياً", "Smart Engine: Gun auto-fires • Fruit uses M1 or Skills automatically"))
-UI.Dropdown(FarmingPage, L("أسلوب / سلاح التلفيل", "Farm Style / Weapon"), {"Melee", "Sword", "Blox Fruit", "Gun", EquippedChoiceLabel}, function(choice)
+UI.Section(FarmingPage, L("Farm Style & Combat Engine", "Farm Style & Combat Engine"))
+local FarmWeaponInfoLbl = UI.InfoLabel(FarmingPage, L("Gun auto-fires • Fruit uses M1 or Skills automatically", "Gun auto-fires • Fruit uses M1 or Skills automatically"))
+UI.Dropdown(FarmingPage, L("Farm Style", "Farm Style"), {"Melee", "Sword", "Blox Fruit", "Gun", EquippedChoiceLabel}, function(choice)
     local t = EquipWeapon(choice, true)
     if t and (choice == "Blox Fruit" or (t.ToolTip == "Blox Fruit")) then
         local m1Msg = DoesFruitHaveM1(t)
-            and L("✅ هذه الفاكهة فيها M1 — سيتم الضرب بالـ M1 + القدرات!", "✅ M1 Detected on " .. t.Name .. " — Using M1 + Skills!")
-            or L("⚡ هذه الفاكهة بدون M1 — سيتم إطلاق القدرات (Z/X/C/V) تلقائياً!", "⚡ No M1 on " .. t.Name .. " — Auto-casting Z/X/C/V skills!")
+            and L("M1 detected on " .. t.Name .. " — Using M1 + Skills!", "M1 detected on " .. t.Name .. " — Using M1 + Skills!")
+            or L("No M1 on " .. t.Name .. " — Auto-casting Z/X/C/V skills!", "No M1 on " .. t.Name .. " — Auto-casting Z/X/C/V skills!")
         FarmWeaponInfoLbl.Text = "   " .. m1Msg
     elseif choice == "Gun" or (t and t.ToolTip == "Gun") then
-        FarmWeaponInfoLbl.Text = L("   🔫 وضع المسدس: تصويب وإطلاق نار تلقائي على البوتات!", "   🔫 Gun Mode: Auto-aim & continuous fire on mobs!")
+        FarmWeaponInfoLbl.Text = L("   Gun Mode: Auto-aim & continuous fire on mobs!", "   Gun Mode: Auto-aim & continuous fire on mobs!")
     else
-        FarmWeaponInfoLbl.Text = L("   ⚔️ أسلوب القتال المختار: " .. tostring(choice), "   ⚔️ Selected Combat Style: " .. tostring(choice))
+        FarmWeaponInfoLbl.Text = L("   Selected Style: " .. tostring(choice), "   Selected Style: " .. tostring(choice))
     end
-    Notify(L("أسلوب الفارم", "Farm Style"), L("تم التحديد: " .. tostring(choice), "Selected: " .. tostring(choice)), 2.5)
+    Notify(L("Farm Style", "Farm Style"), L("Selected: " .. tostring(choice), "Selected: " .. tostring(choice)), 2.5)
 end, "SelectedWeapon")
 
-UI.Section(FarmingPage, L("⚔️ التلفيل الذكي الكامل (0 -> 3000 Max)", "⚔️ Smart Auto Leveling (0 -> 3000 Max)"))
-local SetAutoFarmLevel = UI.Toggle(FarmingPage, L("تلفيل تلقائي (Auto Farm Level 0 -> 3000)", "Auto Farm Level (0 -> 3000)"), false, function(v)
+UI.Section(FarmingPage, L("Auto Leveling (0 -> 3000)", "Auto Leveling (0 -> 3000)"))
+local SetAutoFarmLevel = UI.Toggle(FarmingPage, L("Auto Farm Level (0 -> 3000)", "Auto Farm Level (0 -> 3000)"), false, function(v)
     if not v then StopHoverAndTween() end
 end, "AutoFarmLevel")
-UI.Toggle(FarmingPage, L("إيقاف التلفيل تلقائياً عند لفل 700 (التجهيز للعالم 2)", "Auto Stop at Level 700 (Sea 2 Ready)"), false, nil, "StopAt700")
-UI.Toggle(FarmingPage, L("انتقال تلقائي للعالم 2 (لفل 700) والعالم 3 (لفل 1500)", "Auto Next Sea (Lvl 700 -> Sea 2, Lvl 1500 -> Sea 3)"), true, nil, "AutoNextSea")
-UI.Toggle(FarmingPage, L("توزيع النقاط الذكي (Melee + Defense تلقائياً)", "Smart Account Stats (Auto Melee + Defense)"), true, nil, "SmartAccountStats")
-UI.Toggle(FarmingPage, L("شراء المهارات الأساسية تلقائياً (Buso / Geppo / Soru)", "Auto Buy Core Abilities (Buso / Geppo / Soru)"), true, nil, "AutoBuyAbilities")
+UI.Toggle(FarmingPage, L("Auto Farm Nearest Mobs", "Auto Farm Nearest Mobs"), false, function(v) if not v then StopHoverAndTween() end end, "AutoFarmNearest")
+UI.Toggle(FarmingPage, L("Bring / Magnet Mobs", "Bring / Magnet Mobs"), true, nil, "BringMobs")
+UI.Toggle(FarmingPage, L("Silent Fast Attack", "Silent Fast Attack"), true, nil, "FastAttack")
+UI.Toggle(FarmingPage, L("Auto Stop at Level 700", "Auto Stop at Level 700"), false, nil, "StopAt700")
+UI.Toggle(FarmingPage, L("Auto Next Sea (700 / 1500)", "Auto Next Sea (700 / 1500)"), true, nil, "AutoNextSea")
+UI.Toggle(FarmingPage, L("Smart Stats (Melee + Defense)", "Smart Stats (Melee + Defense)"), true, nil, "SmartAccountStats")
+UI.Toggle(FarmingPage, L("Auto Buy Core Abilities", "Auto Buy Core Abilities"), true, nil, "AutoBuyAbilities")
 
-UI.Section(FarmingPage, L("⚡ إعدادات القتال والسرعة", "⚡ Combat & Farm Settings"))
-UI.Toggle(FarmingPage, L("قتل أقرب الوحوش حولك (Auto Farm Nearest)", "Auto Farm Nearest Mobs"), false, function(v) if not v then StopHoverAndTween() end end, "AutoFarmNearest")
-UI.Toggle(FarmingPage, L("تجميع الوحوش في نقطة واحدة (Bring Mobs)", "Bring / Magnet Mobs"), true, nil, "BringMobs")
-UI.Toggle(FarmingPage, L("ضرب صامت سريع وآمن (Silent Fast Attack)", "Silent Fast Attack"), true, nil, "FastAttack")
-
-UI.Section(FarmingPage, L("💰 تجميع الصناديق (Auto Chests)", "💰 Auto Chests Farming"))
-UI.Toggle(FarmingPage, L("تجميع كل الصناديق بالماب تلقائياً (Auto Farm Chests)", "Auto Farm All Chests"), false, function(v) if not v then StopHoverAndTween() end end, "AutoChests")
-UI.Toggle(FarmingPage, L("تغيير السيرفر تلقائياً عند انتهاء الصناديق (Auto Chest Hop)", "Auto Server Hop When Chests Finish"), false, nil, "AutoChestHop")
-
-UI.Section(FarmingPage, L("🎯 تلفيل الماستري الذكي (Smart Mastery Farm)", "🎯 Smart Mastery Farm"))
-local MasteryStatusLbl = UI.InfoLabel(FarmingPage, L("حالة الماستري: متوقف (اختر القسم والسلاح بالأسفل)", "Mastery Status: Idle (Select category & weapon below)"))
-UI.Dropdown(FarmingPage, L("القسم المطلوب تطويره", "Mastery Category"), {"Blox Fruit", "Gun", "Sword", "Melee"}, nil, "MasteryCategory")
-local MasteryToolDropRefresh = UI.Dropdown(FarmingPage, L("تحديد سلاح/فاكهة معينة (أو تلقائي)", "Specific Weapon / Fruit (or Auto)"), GetCleanCombatTools(), nil, "MasterySpecificTool")
-UI.Button(FarmingPage, L("🔄 تحديث قائمة أسلحتك وفواكهك", "🔄 Refresh Weapons & Fruits List"), function()
-    MasteryToolDropRefresh(GetCleanCombatTools())
-    Notify("Mastery", L("تم تحديث قائمة الأسلحة والفواكه!", "Weapons & Fruits list refreshed!"), 2)
-end)
-UI.Dropdown(FarmingPage, L("وضع التلفيل الذكي", "Smart Mastery Mode"), {
-    L("ذكي (يضعف بالـ Melee ثم ينهي بالسلاح)", "Smart (Weaken with Melee -> Finish with Tool)"),
-    L("مباشر (يضرب بالسلاح المختار طوال الوقت)", "Direct (Attack with Selected Tool Only)")
+UI.Section(FarmingPage, L("Auto Mastery (Clean Category Mode)", "Auto Mastery (Clean Category Mode)"))
+local MasteryStatusLbl = UI.InfoLabel(FarmingPage, L("Mastery: Idle (Choose category & toggle)", "Mastery: Idle (Choose category & toggle)"))
+UI.Dropdown(FarmingPage, L("Mastery Category", "Mastery Category"), {"Blox Fruit", "Gun", "Sword", "Melee"}, nil, "MasteryCategory")
+UI.Dropdown(FarmingPage, L("Mastery Mode", "Mastery Mode"), {
+    L("Smart (Weaken -> Finish)", "Smart (Weaken -> Finish)"),
+    L("Direct (Selected Type Only)", "Direct (Selected Type Only)")
 }, nil, "MasteryMode")
-UI.Toggle(FarmingPage, L("تشغيل تلفيل الماستري الذكي (Auto Mastery)", "Enable Auto Mastery Farm"), false, function(v)
-    if not v then IsMasteryFinishing = false StopHoverAndTween() MasteryStatusLbl.Text = L("   حالة الماستري: متوقف", "   Mastery Status: Stopped") end
+UI.Toggle(FarmingPage, L("Auto Mastery Farm", "Auto Mastery Farm"), false, function(v)
+    if not v then IsMasteryFinishing = false StopHoverAndTween() MasteryStatusLbl.Text = L("   Mastery: Stopped", "   Mastery: Stopped") end
 end, "AutoMastery")
-UI.Toggle(FarmingPage, L("استخدام مهارات الفاكهة تلقائياً (Z / X / C / V)", "Auto Use Fruit Skills (Z / X / C / V)"), true, nil, "AutoFruitSkills")
-UI.Slider(FarmingPage, L("نسبة دم الوحش للإنهاء (% HP)", "Finish Mob Health Threshold (%)"), 15, 70, 35, nil, "MasteryKillHP")
+UI.Toggle(FarmingPage, L("Auto Fruit Skills (Z / X / C / V)", "Auto Fruit Skills (Z / X / C / V)"), true, nil, "AutoFruitSkills")
+UI.Slider(FarmingPage, L("Finish Mob HP (%)", "Finish Mob HP (%)"), 15, 70, 35, nil, "MasteryKillHP")
 
-UI.Section(FarmingPage, L("📦 تجميع الموارد (Auto Material Farm)", "📦 Auto Material Farm"))
-local MatStatusLbl = UI.InfoLabel(FarmingPage, L("المورد المختار: Bones (0 / 20)", "Selected Material: Bones (0 / 20)"))
-UI.Dropdown(FarmingPage, L("اختر المورد المطلوب", "Select Material"), MaterialNamesList, function(mat)
-    MatStatusLbl.Text = L("   المورد المختار: " .. mat .. " (الهدف: " .. State.TargetMaterialCount .. ")", "   Selected Material: " .. mat .. " (Target: " .. State.TargetMaterialCount .. ")")
+UI.Section(FarmingPage, L("Auto Chests & Materials", "Auto Chests & Materials"))
+UI.Toggle(FarmingPage, L("Auto Farm All Chests", "Auto Farm All Chests"), false, function(v) if not v then StopHoverAndTween() end end, "AutoChests")
+UI.Toggle(FarmingPage, L("Auto Hop When Chests Finish", "Auto Hop When Chests Finish"), false, nil, "AutoChestHop")
+local MatStatusLbl = UI.InfoLabel(FarmingPage, L("Material: Bones (0 / 20)", "Material: Bones (0 / 20)"))
+UI.Dropdown(FarmingPage, L("Select Material", "Select Material"), MaterialNamesList, function(mat)
+    MatStatusLbl.Text = L("   Material: " .. mat .. " (Target: " .. State.TargetMaterialCount .. ")", "   Material: " .. mat .. " (Target: " .. State.TargetMaterialCount .. ")")
 end, "SelectedMaterial")
-UI.Slider(FarmingPage, L("الكمية المطلوبة (Target Count)", "Target Material Count"), 5, 500, 20, function(val)
-    MatStatusLbl.Text = L("   المورد المختار: " .. State.SelectedMaterial .. " (الهدف: " .. val .. ")", "   Selected Material: " .. State.SelectedMaterial .. " (Target: " .. val .. ")")
+UI.Slider(FarmingPage, L("Target Count", "Target Count"), 5, 500, 20, function(val)
+    MatStatusLbl.Text = L("   Material: " .. State.SelectedMaterial .. " (Target: " .. val .. ")", "   Material: " .. State.SelectedMaterial .. " (Target: " .. val .. ")")
 end, "TargetMaterialCount")
-UI.Toggle(FarmingPage, L("بدء تجميع المورد المختار (Auto Farm Material)", "Start Auto Farm Material"), false, function(v) if not v then StopHoverAndTween() end end, "AutoMaterialFarm")
+UI.Toggle(FarmingPage, L("Auto Farm Material", "Auto Farm Material"), false, function(v) if not v then StopHoverAndTween() end end, "AutoMaterialFarm")
 
 local LastSeaCheck, LastAbilityBuy = 0, 0
 local function RunSmartAccountSetup()
@@ -1996,14 +1963,14 @@ local function RunSmartAccountSetup()
 
     if State.StopAt700 and lvl >= 700 and game.PlaceId == 2753915549 then
         SetAutoFarmLevel(false)
-        Notify("Level 700 Reached!", L("تم الوصول إلى لفل 700 وإيقاف التلفيل تلقائياً!", "Reached Level 700! Auto Farm stopped."), 6)
+        Notify("Level 700 Reached!", L("Reached Level 700! Auto Farm stopped.", "Reached Level 700! Auto Farm stopped."), 6)
         return true
     end
 
     if State.AutoNextSea and tick() - LastSeaCheck > 6 then
         LastSeaCheck = tick()
         if game.PlaceId == 2753915549 and lvl >= 700 then
-            Notify("Auto Sea 2", L("لفل 700! جاري تنفيذ مهمة الانتقال للعالم الثاني...", "Level 700! Processing Sea 2 travel quest..."), 4)
+            Notify("Auto Sea 2", L("Level 700! Processing Sea 2 travel quest...", "Level 700! Processing Sea 2 travel quest..."), 4)
             pcall(function()
                 Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("DressrosaQuestProgress", "Detective")
                 local bp = LocalPlayer:FindFirstChild("Backpack")
@@ -2021,7 +1988,7 @@ local function RunSmartAccountSetup()
                 return true
             end
         elseif game.PlaceId == 4442272183 and lvl >= 1500 then
-            Notify("Auto Sea 3", L("لفل 1500! جاري الانتقال للعالم الثالث...", "Level 1500! Traveling to 3rd Sea..."), 4)
+            Notify("Auto Sea 3", L("Level 1500! Traveling to 3rd Sea...", "Level 1500! Traveling to 3rd Sea..."), 4)
             pcall(function()
                 Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("ZouQuestProgress", "Begin")
                 Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelZou")
@@ -2057,7 +2024,7 @@ task.spawn(function()
                     StopHoverAndTween()
                     if State.AutoChestHop and tick() - LastChestHopCheck > 6 then
                         LastChestHopCheck = tick()
-                        Notify("Chests Done!", L("خلصت الصناديق! جاري الانتقال لسيرفر جديد...", "All chests collected! Hopping server..."), 3)
+                        Notify("Chests Done!", L("All chests collected! Hopping server...", "All chests collected! Hopping server..."), 3)
                         ServerHop(true)
                     end
                 end
@@ -2087,11 +2054,11 @@ task.spawn(function()
                 if tick() - LastMatCountCheck > 4 then
                     LastMatCountCheck = tick()
                     local curCount = GetMaterialCount(mat)
-                    MatStatusLbl.Text = L("   المورد: " .. mat .. "  (" .. curCount .. " / " .. State.TargetMaterialCount .. ")", "   Material: " .. mat .. "  (" .. curCount .. " / " .. State.TargetMaterialCount .. ")")
+                    MatStatusLbl.Text = L("   Material: " .. mat .. " (" .. curCount .. " / " .. State.TargetMaterialCount .. ")", "   Material: " .. mat .. " (" .. curCount .. " / " .. State.TargetMaterialCount .. ")")
                     if curCount >= State.TargetMaterialCount then
                         State.AutoMaterialFarm = false
                         StopHoverAndTween()
-                        Notify("Material Complete!", L("تم تجميع " .. curCount .. " من " .. mat .. " بنجاح!", "Collected " .. curCount .. "x " .. mat .. "!"), 5)
+                        Notify("Material Complete!", L("Collected " .. curCount .. "x " .. mat .. "!", "Collected " .. curCount .. "x " .. mat .. "!"), 5)
                         task.wait(0.2)
                         continue
                     end
@@ -2114,10 +2081,8 @@ task.spawn(function()
         elseif State.AutoMastery then
             local _, _, mobName, qPos, mPos = GetBestQuest()
             local mob = FindMob(mobName) or FindMob(nil)
-            local specific = State.MasterySpecificTool
-            local useSpecific = (specific ~= nil and specific ~= AutoToolChoiceLabel and specific ~= "AutoByCategory" and specific ~= "تلقائي حسب النوع" and specific ~= "Auto By Category")
-            local targetChoice = useSpecific and specific or State.MasteryCategory
-            local isDirectMode = State.MasteryMode:find("مباشر", 1, true) or State.MasteryMode:find("Direct", 1, true)
+            local targetChoice = State.MasteryCategory
+            local isDirectMode = State.MasteryMode:find("Direct", 1, true)
 
             if mob and GetMobRoot(mob) then
                 local entry = CachedEnemies[mob]
@@ -2129,7 +2094,7 @@ task.spawn(function()
                     IsMasteryFinishing = (not isDirectMode)
                     local tool = EquipWeapon(targetChoice, false)
                     local isRanged = (State.MasteryCategory == "Blox Fruit" or State.MasteryCategory == "Gun" or (tool and (tool.ToolTip == "Blox Fruit" or tool.ToolTip == "Gun")))
-                    MasteryStatusLbl.Text = L("   الماستري: إنهاء الوحش بـ [" .. tostring(tool and tool.Name or targetChoice) .. "] (" .. math.floor(hpPct) .. "% HP)", "   Mastery: Finishing with [" .. tostring(tool and tool.Name or targetChoice) .. "] (" .. math.floor(hpPct) .. "% HP)")
+                    MasteryStatusLbl.Text = L("   Mastery: Finishing [" .. targetChoice .. "] (" .. math.floor(hpPct) .. "% HP)", "   Mastery: Finishing [" .. targetChoice .. "] (" .. math.floor(hpPct) .. "% HP)")
                     local cf, aim = GetCombatHoverCF(mHrp, isRanged)
                     MoveToCombatPos(cf, aim, isRanged)
                     MagnetEnemies(mHrp, mobName, 320)
@@ -2137,7 +2102,7 @@ task.spawn(function()
                 else
                     IsMasteryFinishing = false
                     EquipWeapon("Melee", true)
-                    MasteryStatusLbl.Text = L("   الماستري: إضعاف بالـ Melee (" .. math.floor(hpPct) .. "% HP)", "   Mastery: Weakening with Melee (" .. math.floor(hpPct) .. "% HP)")
+                    MasteryStatusLbl.Text = L("   Mastery: Weakening with Melee (" .. math.floor(hpPct) .. "% HP)", "   Mastery: Weakening with Melee (" .. math.floor(hpPct) .. "% HP)")
                     local cf, aim = GetCombatHoverCF(mHrp, false)
                     MoveToCombatPos(cf, aim, false)
                     MagnetEnemies(mHrp, mobName, 320)
@@ -2194,29 +2159,127 @@ task.spawn(function()
 end)
 
 -- ====================================================================
--- [ 3. SEA, BOAT & FISHING TAB ]
+-- [ 3. BOSS & RAID TAB ]
 -- ====================================================================
-UI.Section(SeaPage, L("🚤 تسريع القارب (توجيه يدوي حر بالماوس/WASD)", "🚤 Boat Speed Boost (Free Manual Steering)"))
-UI.Toggle(SeaPage, L("تفعيل تسريع القارب مع توجيه يدوي كامل", "Enable Boat Speed Boost (Manual Steer)"), false, function(v)
-    if not v then CleanupBoatSpeed(ActiveBoostedSeat) ActiveBoostedSeat = nil end
-end, "BoatSpeedBoost")
-UI.Slider(SeaPage, L("سرعة القارب (Boat Speed)", "Boat Speed"), 80, 600, 260, nil, "BoatSpeed")
-UI.Dropdown(SeaPage, L("نوع القارب للشراء", "Select Boat to Buy"), {"Guardian", "Sentinel", "Lantern", "Beast Hunter", "Miracle", "Dinghy", "Sloop", "Brigade"}, nil, "SelectedBoat")
-UI.Button(SeaPage, L("⛵ شراء القارب المختار الآن", "⛵ Buy Selected Boat Now"), function()
-    pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyBoat", State.SelectedBoat) end)
-    Notify("Boat Shop", L("تم إرسال طلب شراء: " .. State.SelectedBoat, "Requested boat: " .. State.SelectedBoat), 3)
+local function GetLiveBosses()
+    local list = {}
+    for m, entry in pairs(CachedEnemies) do
+        if m and m.Parent and entry.Hum and entry.Hum.Health > 0 and (entry.Hum.MaxHealth >= 15000 or m.Name:find("%[Boss%]") or m.Name:find("%[Raid Boss%]")) then
+            table.insert(list, m.Name)
+        end
+    end
+    return #list > 0 and list or {L("No Active Bosses", "No Active Bosses")}
+end
+
+UI.Section(BossRaidPage, L("Auto Boss Farm", "Auto Boss Farm"))
+local BossDropRefresh = UI.Dropdown(BossRaidPage, L("Select Boss", "Select Boss"), GetLiveBosses(), nil, "SelectedBoss")
+UI.Button(BossRaidPage, L("Refresh Live Bosses", "Refresh Live Bosses"), function() BossDropRefresh(GetLiveBosses()) end)
+UI.Toggle(BossRaidPage, L("Auto Farm Selected Boss", "Auto Farm Selected Boss"), false, function(v) if not v then StopHoverAndTween() end end, "AutoFarmBoss")
+UI.Toggle(BossRaidPage, L("Auto Farm All Server Bosses", "Auto Farm All Server Bosses"), false, function(v) if not v then StopHoverAndTween() end end, "AutoAllBosses")
+
+UI.Section(BossRaidPage, L("Auto Raid & Awakening", "Auto Raid & Awakening"))
+local ChipsList = {"Flame", "Ice", "Quake", "Light", "Dark", "Spider", "Rumble", "Magma", "Buddha", "Sand", "Phoenix", "Dough"}
+UI.Dropdown(BossRaidPage, L("Select Raid Chip", "Select Raid Chip"), ChipsList, nil, "SelectedRaidChip")
+UI.Button(BossRaidPage, L("Buy Selected Raid Chip", "Buy Selected Raid Chip"), function()
+    pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("RaidsNpc", "Select", State.SelectedRaidChip) end)
+    Notify("Raid Chip", L("Purchased chip: " .. State.SelectedRaidChip, "Purchased chip: " .. State.SelectedRaidChip), 3)
+end)
+UI.Toggle(BossRaidPage, L("Auto Complete Raid", "Auto Complete Raid"), false, function(v) if not v then StopHoverAndTween() end end, "AutoRaid")
+UI.Toggle(BossRaidPage, L("Auto Awaken Fruit", "Auto Awaken Fruit"), false, nil, "AutoAwaken")
+
+task.spawn(function()
+    local LastAwakenCheck = 0
+    while true do
+        if not ScreenGui or not ScreenGui.Parent then break end
+        if not (State.AutoAllBosses or State.AutoFarmBoss or State.AutoRaid or State.AutoAwaken) then
+            task.wait(0.85)
+            continue
+        end
+        if State.AutoAllBosses then
+            local targetBoss = nil
+            for m, entry in pairs(CachedEnemies) do
+                if m and m.Parent and entry.Hum and entry.Hum.Health > 0 and (entry.Hum.MaxHealth >= 15000 or m.Name:find("%[Boss%]") or m.Name:find("%[Raid Boss%]")) then
+                    targetBoss = m break
+                end
+            end
+            if targetBoss and GetMobRoot(targetBoss) then
+                local tool = EquipWeapon(State.SelectedWeapon)
+                local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit" or (tool and (tool.ToolTip == "Gun" or tool.ToolTip == "Blox Fruit")))
+                local cf, aim = GetCombatHoverCF(GetMobRoot(targetBoss), isRanged)
+                MoveToCombatPos(cf, aim, isRanged)
+                AttackTarget(targetBoss, isRanged)
+            end
+        elseif State.AutoFarmBoss and State.SelectedBoss and State.SelectedBoss ~= L("No Active Bosses", "No Active Bosses") then
+            local b = FindMob(State.SelectedBoss)
+            if b and GetMobRoot(b) then
+                local tool = EquipWeapon(State.SelectedWeapon)
+                local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit" or (tool and (tool.ToolTip == "Gun" or tool.ToolTip == "Blox Fruit")))
+                local cf, aim = GetCombatHoverCF(GetMobRoot(b), isRanged)
+                MoveToCombatPos(cf, aim, isRanged)
+                AttackTarget(b, isRanged)
+            end
+        elseif State.AutoRaid then
+            local target = nil
+            for m, entry in pairs(CachedEnemies) do
+                if m and m.Parent and entry.Hum and entry.Hum.Health > 0 then
+                    target = m break
+                end
+            end
+            if target and GetMobRoot(target) then
+                local tool = EquipWeapon(State.SelectedWeapon)
+                local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit" or (tool and (tool.ToolTip == "Gun" or tool.ToolTip == "Blox Fruit")))
+                local mHrp = GetMobRoot(target)
+                local cf, aim = GetCombatHoverCF(mHrp, isRanged)
+                MoveToCombatPos(cf, aim, isRanged)
+                MagnetEnemies(mHrp, nil, 320)
+                AttackTarget(target, isRanged)
+            else
+                ActiveMagnetTarget = nil
+                local map = workspace:FindFirstChild("Map")
+                local raidMap = map and map:FindFirstChild("RaidMap")
+                if raidMap then
+                    for i = 5, 1, -1 do
+                        local isl = raidMap:FindFirstChild("Island " .. i)
+                        if isl then
+                            local p = isl:FindFirstChildWhichIsA("BasePart")
+                            if p then MoveToCombatPos(p.CFrame + Vector3.new(0, 65, 0), nil, false) break end
+                        end
+                    end
+                end
+            end
+        end
+        if State.AutoAwaken and tick() - LastAwakenCheck > 4 then
+            LastAwakenCheck = tick()
+            pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("Awakener", "Awaken") end)
+        end
+        task.wait(0.22)
+    end
 end)
 
-UI.Section(SeaPage, L("🌋 أحداث البحر والبركان وليفايثن (Sea Events)", "🌋 Sea Events, Volcano & Leviathan"))
-UI.Toggle(SeaPage, L("تلقائي جزيرة البركان (Auto Volcano / Prehistoric)", "Auto Volcano / Prehistoric Event"), false, function(v) if not v then StopHoverAndTween() end end, "AutoVolcanoEvent")
-UI.Toggle(SeaPage, L("تجميع جمرات الكيتسوني تلقائياً (Auto Azure Embers)", "Auto Collect Azure Embers (Kitsune)"), false, function(v) if not v then StopHoverAndTween() end end, "AutoAzureEmbers")
-UI.Toggle(SeaPage, L("صيد وحوش البحر تلقائياً (Auto Sea Beasts)", "Auto Farm Sea Beasts"), false, function(v) if not v then StopHoverAndTween() end end, "AutoSeaBeasts")
-UI.Toggle(SeaPage, L("تدمير سفن القراصنة (Auto Pirate Ship Raids)", "Auto Pirate Ship Raids"), false, function(v) if not v then StopHoverAndTween() end end, "AutoShipRaids")
-UI.Toggle(SeaPage, L("قتال ليفايثن تلقائياً (Auto Attack Leviathan)", "Auto Attack Leviathan"), false, function(v) if not v then StopHoverAndTween() end end, "AutoLeviathan")
+-- ====================================================================
+-- [ 4. SEA, BOAT & FISHING TAB ]
+-- ====================================================================
+UI.Section(SeaPage, L("Boat Speed & Buy Boat", "Boat Speed & Buy Boat"))
+UI.Toggle(SeaPage, L("Boat Speed Boost (Manual Steer)", "Boat Speed Boost (Manual Steer)"), false, function(v)
+    if not v then CleanupBoatSpeed(ActiveBoostedSeat) ActiveBoostedSeat = nil end
+end, "BoatSpeedBoost")
+UI.Slider(SeaPage, L("Boat Speed", "Boat Speed"), 80, 600, 260, nil, "BoatSpeed")
+UI.Dropdown(SeaPage, L("Select Boat", "Select Boat"), {"Guardian", "Sentinel", "Lantern", "Beast Hunter", "Miracle", "Dinghy", "Sloop", "Brigade"}, nil, "SelectedBoat")
+UI.Button(SeaPage, L("Buy Selected Boat", "Buy Selected Boat"), function()
+    pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyBoat", State.SelectedBoat) end)
+    Notify("Boat Shop", L("Requested boat: " .. State.SelectedBoat, "Requested boat: " .. State.SelectedBoat), 3)
+end)
 
-UI.Section(SeaPage, L("🎣 الصيد التلقائي السريع (Auto Fishing)", "🎣 Fast Auto Fishing"))
-UI.Toggle(SeaPage, L("صيد السمك تلقائياً (Auto Cast & Reel)", "Auto Cast & Reel Fish"), false, nil, "AutoFishing")
-UI.Toggle(SeaPage, L("بيع السمك تلقائياً (Auto Sell Fish)", "Auto Sell Fish"), false, nil, "AutoSellFish")
+UI.Section(SeaPage, L("Sea Events & Volcano", "Sea Events & Volcano"))
+UI.Toggle(SeaPage, L("Auto Volcano / Prehistoric", "Auto Volcano / Prehistoric"), false, function(v) if not v then StopHoverAndTween() end end, "AutoVolcanoEvent")
+UI.Toggle(SeaPage, L("Auto Azure Embers (Kitsune)", "Auto Azure Embers (Kitsune)"), false, function(v) if not v then StopHoverAndTween() end end, "AutoAzureEmbers")
+UI.Toggle(SeaPage, L("Auto Sea Beasts", "Auto Sea Beasts"), false, function(v) if not v then StopHoverAndTween() end end, "AutoSeaBeasts")
+UI.Toggle(SeaPage, L("Auto Pirate Ship Raids", "Auto Pirate Ship Raids"), false, function(v) if not v then StopHoverAndTween() end end, "AutoShipRaids")
+UI.Toggle(SeaPage, L("Auto Attack Leviathan", "Auto Attack Leviathan"), false, function(v) if not v then StopHoverAndTween() end end, "AutoLeviathan")
+
+UI.Section(SeaPage, L("Auto Fishing", "Auto Fishing"))
+UI.Toggle(SeaPage, L("Auto Cast & Reel Fish", "Auto Cast & Reel Fish"), false, nil, "AutoFishing")
+UI.Toggle(SeaPage, L("Auto Sell Fish", "Auto Sell Fish"), false, nil, "AutoSellFish")
 
 task.spawn(function()
     local LastFishSell = 0
@@ -2321,108 +2384,10 @@ task.spawn(function()
 end)
 
 -- ====================================================================
--- [ 4. BOSS & RAID TAB ]
+-- [ 5. SECRET QUESTS TAB ]
 -- ====================================================================
-local function GetLiveBosses()
-    local list = {}
-    for m, entry in pairs(CachedEnemies) do
-        if m and m.Parent and entry.Hum and entry.Hum.Health > 0 and (entry.Hum.MaxHealth >= 15000 or m.Name:find("%[Boss%]") or m.Name:find("%[Raid Boss%]")) then
-            table.insert(list, m.Name)
-        end
-    end
-    return #list > 0 and list or {L("لا يوجد بوس حي حالياً", "No Active Bosses")}
-end
-
-UI.Section(BossRaidPage, L("👹 صيد البوسات (Auto Boss Farm)", "👹 Auto Boss Farm"))
-local BossDropRefresh = UI.Dropdown(BossRaidPage, L("اختر البوس", "Select Boss"), GetLiveBosses(), nil, "SelectedBoss")
-UI.Button(BossRaidPage, L("🔄 تحديث قائمة البوسات الحية", "🔄 Refresh Live Bosses"), function() BossDropRefresh(GetLiveBosses()) end)
-UI.Toggle(BossRaidPage, L("قتل البوس المختار تلقائياً (Auto Farm Boss)", "Auto Farm Selected Boss"), false, function(v) if not v then StopHoverAndTween() end end, "AutoFarmBoss")
-UI.Toggle(BossRaidPage, L("قتل كل البوسات في السيرفر تلقائياً (Auto All Bosses)", "Auto Farm All Server Bosses"), false, function(v) if not v then StopHoverAndTween() end end, "AutoAllBosses")
-
-UI.Section(BossRaidPage, L("⚡ الرايدات وإيقاظ الفواكه (Auto Raid & Awaken)", "⚡ Auto Raid & Fruit Awakening"))
-local ChipsList = {"Flame", "Ice", "Quake", "Light", "Dark", "Spider", "Rumble", "Magma", "Buddha", "Sand", "Phoenix", "Dough"}
-UI.Dropdown(BossRaidPage, L("اختر شريحة الرايد", "Select Raid Chip"), ChipsList, nil, "SelectedRaidChip")
-UI.Button(BossRaidPage, L("🛒 شراء شريحة الرايد الآن", "🛒 Buy Raid Chip Now"), function()
-    pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("RaidsNpc", "Select", State.SelectedRaidChip) end)
-    Notify("Raid Chip", L("تم شراء شريحة: " .. State.SelectedRaidChip, "Purchased chip: " .. State.SelectedRaidChip), 3)
-end)
-UI.Toggle(BossRaidPage, L("تكميل الرايد وقتل الوحوش تلقائياً (Auto Raid)", "Auto Complete Raid"), false, function(v) if not v then StopHoverAndTween() end end, "AutoRaid")
-UI.Toggle(BossRaidPage, L("إيقاظ مهارات الفاكهة تلقائياً (Auto Awaken)", "Auto Awaken Fruit"), false, nil, "AutoAwaken")
-
-task.spawn(function()
-    local LastAwakenCheck = 0
-    while true do
-        if not ScreenGui or not ScreenGui.Parent then break end
-        if not (State.AutoAllBosses or State.AutoFarmBoss or State.AutoRaid or State.AutoAwaken) then
-            task.wait(0.85)
-            continue
-        end
-        if State.AutoAllBosses then
-            local targetBoss = nil
-            for m, entry in pairs(CachedEnemies) do
-                if m and m.Parent and entry.Hum and entry.Hum.Health > 0 and (entry.Hum.MaxHealth >= 15000 or m.Name:find("%[Boss%]") or m.Name:find("%[Raid Boss%]")) then
-                    targetBoss = m break
-                end
-            end
-            if targetBoss and GetMobRoot(targetBoss) then
-                local tool = EquipWeapon(State.SelectedWeapon)
-                local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit" or (tool and (tool.ToolTip == "Gun" or tool.ToolTip == "Blox Fruit")))
-                local cf, aim = GetCombatHoverCF(GetMobRoot(targetBoss), isRanged)
-                MoveToCombatPos(cf, aim, isRanged)
-                AttackTarget(targetBoss, isRanged)
-            end
-        elseif State.AutoFarmBoss and State.SelectedBoss and State.SelectedBoss ~= L("لا يوجد بوس حي حالياً", "No Active Bosses") then
-            local b = FindMob(State.SelectedBoss)
-            if b and GetMobRoot(b) then
-                local tool = EquipWeapon(State.SelectedWeapon)
-                local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit" or (tool and (tool.ToolTip == "Gun" or tool.ToolTip == "Blox Fruit")))
-                local cf, aim = GetCombatHoverCF(GetMobRoot(b), isRanged)
-                MoveToCombatPos(cf, aim, isRanged)
-                AttackTarget(b, isRanged)
-            end
-        elseif State.AutoRaid then
-            local target = nil
-            for m, entry in pairs(CachedEnemies) do
-                if m and m.Parent and entry.Hum and entry.Hum.Health > 0 then
-                    target = m break
-                end
-            end
-            if target and GetMobRoot(target) then
-                local tool = EquipWeapon(State.SelectedWeapon)
-                local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit" or (tool and (tool.ToolTip == "Gun" or tool.ToolTip == "Blox Fruit")))
-                local mHrp = GetMobRoot(target)
-                local cf, aim = GetCombatHoverCF(mHrp, isRanged)
-                MoveToCombatPos(cf, aim, isRanged)
-                MagnetEnemies(mHrp, nil, 320)
-                AttackTarget(target, isRanged)
-            else
-                ActiveMagnetTarget = nil
-                local map = workspace:FindFirstChild("Map")
-                local raidMap = map and map:FindFirstChild("RaidMap")
-                if raidMap then
-                    for i = 5, 1, -1 do
-                        local isl = raidMap:FindFirstChild("Island " .. i)
-                        if isl then
-                            local p = isl:FindFirstChildWhichIsA("BasePart")
-                            if p then MoveToCombatPos(p.CFrame + Vector3.new(0, 65, 0), nil, false) break end
-                        end
-                    end
-                end
-            end
-        end
-        if State.AutoAwaken and tick() - LastAwakenCheck > 4 then
-            LastAwakenCheck = tick()
-            pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("Awakener", "Awaken") end)
-        end
-        task.wait(0.22)
-    end
-end)
-
--- ====================================================================
--- [ 5. RACE & SECRET QUESTS TAB ]
--- ====================================================================
-UI.Section(QuestsPage, L("🐉 مهام الدوجو والحزام الأسود (Dragon Dojo Quests)", "🐉 Dragon Dojo & Black Belt Quests"))
-local DojoStatusLbl = UI.InfoLabel(QuestsPage, L("حالة الدوجو: جاهز (يدعم التعرف التلقائي + تسليم الفاكهة)", "Dojo Status: Ready (Supports Auto Detect + Fruit Turn-In)"), 34)
+UI.Section(QuestsPage, L("Dragon Dojo & Black Belt Quests", "Dragon Dojo & Black Belt Quests"))
+local DojoStatusLbl = UI.InfoLabel(QuestsPage, L("Dojo: Ready (Auto Detect + Fruit Turn-In)", "Dojo: Ready (Auto Detect + Fruit Turn-In)"), 34)
 local DojoQuestsList = {
     "Auto Detect",
     "White Belt (Kill 5 NPCs)",
@@ -2433,38 +2398,36 @@ local DojoQuestsList = {
     "Red Belt (Terror Shark / Sea Event)",
     "Black Belt (Prehistoric / Dragon Egg)"
 }
-UI.Dropdown(QuestsPage, L("اختر مهمة الدوجو / الحزام", "Select Dojo Belt Quest"), DojoQuestsList, nil, "SelectedDojoQuest")
-UI.Toggle(QuestsPage, L("تشغيل إكمال مهام الدوجو تلقائياً (Auto Dojo Quests)", "Auto Complete Dojo Belt Quests"), false, function(v)
+UI.Dropdown(QuestsPage, L("Dojo Belt Quest", "Dojo Belt Quest"), DojoQuestsList, nil, "SelectedDojoQuest")
+UI.Toggle(QuestsPage, L("Auto Complete Dojo Quests", "Auto Complete Dojo Quests"), false, function(v)
     if not v then
         StopHoverAndTween()
-        DojoStatusLbl.Text = L("   حالة الدوجو: متوقف", "   Dojo Status: Stopped")
+        DojoStatusLbl.Text = L("   Dojo: Stopped", "   Dojo: Stopped")
     end
 end, "AutoDojoQuests")
 
-UI.Section(QuestsPage, L("🧬 تطوير الريس التلقائي (Auto Race V2 & V3)", "🧬 Auto Race V2 & V3 Evolution"))
-UI.Toggle(QuestsPage, L("إكمال مهمة Race V2 تلقائياً (تجميع الزهور الثلاث)", "Auto Race V2 Quest (Collect 3 Flowers)"), false, function(v) if not v then StopHoverAndTween() end end, "AutoRaceV2")
-UI.Toggle(QuestsPage, L("إكمال مهمة Race V3 تلقائياً (حسب نوع ريسك)", "Auto Race V3 Quest (Auto Detect Your Race)"), false, function(v) if not v then StopHoverAndTween() end end, "AutoRaceV3")
+UI.Section(QuestsPage, L("Race V2 / V3 & Ken Haki V2", "Race V2 / V3 & Ken Haki V2"))
+UI.Toggle(QuestsPage, L("Auto Race V2 Quest", "Auto Race V2 Quest"), false, function(v) if not v then StopHoverAndTween() end end, "AutoRaceV2")
+UI.Toggle(QuestsPage, L("Auto Race V3 Quest", "Auto Race V3 Quest"), false, function(v) if not v then StopHoverAndTween() end end, "AutoRaceV3")
+UI.Toggle(QuestsPage, L("Auto Observation V2 Quest", "Auto Observation V2 Quest"), false, function(v) if not v then StopHoverAndTween() end end, "AutoKenV2Quest")
+UI.Toggle(QuestsPage, L("Auto Farm Ken Dodges", "Auto Farm Ken Dodges"), false, function(v) if not v then StopHoverAndTween() end end, "AutoFarmKenDodges")
 
-UI.Section(QuestsPage, L("👁️ هاكي التنبؤ V2 وتطوير التفادي (Ken V2 & Dodges)", "👁️ Observation / Ken Haki V2 & Dodges"))
-UI.Toggle(QuestsPage, L("إكمال مهمة هاكي التنبؤ V2 تلقائياً (Auto Ken V2)", "Auto Observation V2 Quest (Hungry Man)"), false, function(v) if not v then StopHoverAndTween() end end, "AutoKenV2Quest")
-UI.Toggle(QuestsPage, L("تطوير تفادي هاكي التنبؤ (Auto Farm Ken Dodges)", "Auto Farm Ken Haki Dodges"), false, function(v) if not v then StopHoverAndTween() end end, "AutoFarmKenDodges")
+UI.Section(QuestsPage, L("Swords, Guns & Events", "Swords, Guns & Events"))
+UI.Toggle(QuestsPage, L("Auto Buy Legendary Swords", "Auto Buy Legendary Swords"), false, nil, "AutoBuyLegendarySword")
+UI.Toggle(QuestsPage, L("Auto Soul Guitar Quest", "Auto Soul Guitar Quest"), false, function(v) if not v then StopHoverAndTween() end end, "AutoSoulGuitar")
+UI.Toggle(QuestsPage, L("Auto Elite Hunter", "Auto Elite Hunter"), false, function(v) if not v then StopHoverAndTween() end end, "AutoEliteHunter")
+UI.Toggle(QuestsPage, L("Auto Bone Spin", "Auto Bone Spin"), false, nil, "AutoBoneSpin")
+UI.Toggle(QuestsPage, L("Auto Castle Raid", "Auto Castle Raid"), false, function(v) if not v then StopHoverAndTween() end end, "AutoCastleRaid")
+UI.Toggle(QuestsPage, L("Auto Factory Raid", "Auto Factory Raid"), false, function(v) if not v then StopHoverAndTween() end end, "AutoFactoryRaid")
 
-UI.Section(QuestsPage, L("⚔️ المهام الأسطورية في العالم الثاني والثالث", "⚔️ Sea 2 & Sea 3 Legendary Quests"))
-UI.Toggle(QuestsPage, L("صيد السيوف الأسطورية من التاجر (Saishi / Oroshi / Shizu)", "Auto Buy Legendary Swords (Manager)"), false, nil, "AutoBuyLegendarySword")
-UI.Toggle(QuestsPage, L("مهمة السول جيتار تلقائياً (Auto Soul Guitar Quest)", "Auto Soul Guitar Quest (Full Moon)"), false, function(v) if not v then StopHoverAndTween() end end, "AutoSoulGuitar")
-UI.Toggle(QuestsPage, L("صيد النخبة تلقائياً (Auto Elite Hunter)", "Auto Elite Hunter (Diablo / Deandre / Urban)"), false, function(v) if not v then StopHoverAndTween() end end, "AutoEliteHunter")
-UI.Toggle(QuestsPage, L("تدوير العظام تلقائياً عند ملك الموت (Auto Bone Spin)", "Auto Random Surprise (Bone Spin)"), false, nil, "AutoBoneSpin")
-UI.Toggle(QuestsPage, L("دفاع القلعة تلقائياً (Auto Castle on the Sea Raid)", "Auto Castle on the Sea Raid"), false, function(v) if not v then StopHoverAndTween() end end, "AutoCastleRaid")
-UI.Toggle(QuestsPage, L("تدمير المصنع تلقائياً (Auto Factory Raid - Sea 2)", "Auto Factory Raid (2nd Sea)"), false, function(v) if not v then StopHoverAndTween() end end, "AutoFactoryRaid")
-
-UI.Section(QuestsPage, L("🔥 مهام إضافية نادرة (CDK / Saber / Kitsune / Haki)", "🔥 Extra Rare Quests (CDK / Saber / Kitsune)"))
-UI.Toggle(QuestsPage, L("مهمة السيوف المزدوجة (Auto Cursed Dual Katana - CDK)", "Auto Cursed Dual Katana (CDK) Quest"), false, function(v) if not v then StopHoverAndTween() end end, "AutoCDKQuest")
-UI.Toggle(QuestsPage, L("استدعاء وقتل دوف كينغ (Auto Dough King / Cake Prince)", "Auto Dough King / Cake Prince Farm"), false, function(v) if not v then StopHoverAndTween() end end, "AutoDoughKing")
-UI.Toggle(QuestsPage, L("مهمة ضريح الكيتسوني (Auto Kitsune Shrine)", "Auto Kitsune Shrine Quest"), false, function(v) if not v then StopHoverAndTween() end end, "AutoKitsuneShrine")
-UI.Toggle(QuestsPage, L("مهمة هاكي قوس قزح (Auto Rainbow Haki Quest)", "Auto Rainbow Haki Quest"), false, function(v) if not v then StopHoverAndTween() end end, "AutoRainbowHaki")
-UI.Toggle(QuestsPage, L("مهمة سيف توشيتا (Auto Tushita Torch Quest)", "Auto Tushita Torch Quest"), false, function(v) if not v then StopHoverAndTween() end end, "AutoTushitaQuest")
-UI.Toggle(QuestsPage, L("مهمة سيف شانكس (Auto Saber Quest - Sea 1)", "Auto Saber Quest (1st Sea)"), false, function(v) if not v then StopHoverAndTween() end end, "AutoSaberQuest")
-UI.Toggle(QuestsPage, L("شراء ألوان الهاكي النادرة تلقائياً (Barista Cousin)", "Auto Buy Rare Haki Colors (Barista)"), false, nil, "AutoBuyHakiColor")
+UI.Section(QuestsPage, L("Extra Rare Quests", "Extra Rare Quests"))
+UI.Toggle(QuestsPage, L("Auto CDK Quest", "Auto CDK Quest"), false, function(v) if not v then StopHoverAndTween() end end, "AutoCDKQuest")
+UI.Toggle(QuestsPage, L("Auto Dough King / Cake Prince", "Auto Dough King / Cake Prince"), false, function(v) if not v then StopHoverAndTween() end end, "AutoDoughKing")
+UI.Toggle(QuestsPage, L("Auto Kitsune Shrine", "Auto Kitsune Shrine"), false, function(v) if not v then StopHoverAndTween() end end, "AutoKitsuneShrine")
+UI.Toggle(QuestsPage, L("Auto Rainbow Haki Quest", "Auto Rainbow Haki Quest"), false, function(v) if not v then StopHoverAndTween() end end, "AutoRainbowHaki")
+UI.Toggle(QuestsPage, L("Auto Tushita Quest", "Auto Tushita Quest"), false, function(v) if not v then StopHoverAndTween() end end, "AutoTushitaQuest")
+UI.Toggle(QuestsPage, L("Auto Saber Quest (Sea 1)", "Auto Saber Quest (Sea 1)"), false, function(v) if not v then StopHoverAndTween() end end, "AutoSaberQuest")
+UI.Toggle(QuestsPage, L("Auto Buy Rare Haki Colors", "Auto Buy Rare Haki Colors"), false, nil, "AutoBuyHakiColor")
 
 local function DetectActiveDojoTask()
     local detected = nil
@@ -2523,7 +2486,7 @@ task.spawn(function()
         end
 
         if qChoice:find("White Belt", 1, true) then
-            DojoStatusLbl.Text = L("   الدوجو: الحزام الأبيض (قتل 5 أعداء)...", "   Dojo: White Belt (Killing 5 NPCs)...")
+            DojoStatusLbl.Text = L("   Dojo: White Belt (Killing 5 NPCs)...", "   Dojo: White Belt (Killing 5 NPCs)...")
             local mob = FindMob("Pirate Millionaire") or FindMob("Pistol Billionaire") or FindMob(nil)
             if mob and GetMobRoot(mob) then
                 EquipWeapon(State.SelectedWeapon)
@@ -2537,7 +2500,7 @@ task.spawn(function()
             end
 
         elseif qChoice:find("Green Belt", 1, true) then
-            DojoStatusLbl.Text = L("   الدوجو: الحزام الأخضر (وحوش Tiki Outpost)...", "   Dojo: Green Belt (Tiki Outlaws)...")
+            DojoStatusLbl.Text = L("   Dojo: Green Belt (Tiki Outlaws)...", "   Dojo: Green Belt (Tiki Outlaws)...")
             local mob = FindAnyMobInList({"Isle Outlaw", "Island Boy", "Sun-kissed Warrior", "Isle Champion"})
             if mob and GetMobRoot(mob) then
                 EquipWeapon(State.SelectedWeapon)
@@ -2551,7 +2514,7 @@ task.spawn(function()
             end
 
         elseif qChoice:find("Blue Belt", 1, true) then
-            DojoStatusLbl.Text = L("   الدوجو: الحزام الأزرق (التوجه للمدرب لتسليم فاكهة)...", "   Dojo: Blue Belt (Flying to Trainer for Fruit Turn-In)...")
+            DojoStatusLbl.Text = L("   Dojo: Blue Belt (Flying to Trainer for Fruit Turn-In)...", "   Dojo: Blue Belt (Flying to Trainer for Fruit Turn-In)...")
             if (hrp.Position - DojoTrainerCF.Position).Magnitude > 14 then
                 MoveToCombatPos(DojoTrainerCF, nil, false)
             else
@@ -2568,18 +2531,18 @@ task.spawn(function()
                     end
                 end
                 if foundFruitTool then
-                    DojoStatusLbl.Text = L("   الدوجو: تم إيجاد فاكهة [" .. foundFruitTool.Name .. "] — سلمها أو ارمها للمدرب!", "   Dojo: Found [" .. foundFruitTool.Name .. "] — Equipping for Trainer!")
+                    DojoStatusLbl.Text = L("   Dojo: Found [" .. foundFruitTool.Name .. "] — Equipping for Trainer!", "   Dojo: Found [" .. foundFruitTool.Name .. "] — Equipping for Trainer!")
                     if foundFruitTool.Parent == bp and char:FindFirstChild("Humanoid") then
                         char.Humanoid:EquipTool(foundFruitTool)
                     end
                     pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("DragonDojo", "TurnInFruit") end)
                 else
-                    DojoStatusLbl.Text = L("   الدوجو: لا توجد فاكهة في حقيبتك! اشترِ فاكهة عشوائية أولاً", "   Dojo: No fruit in inventory! Buy a random fruit first")
+                    DojoStatusLbl.Text = L("   Dojo: No fruit in inventory! Buy a random fruit first", "   Dojo: No fruit in inventory! Buy a random fruit first")
                 end
             end
 
         elseif qChoice:find("Purple Belt", 1, true) then
-            DojoStatusLbl.Text = L("   الدوجو: الحزام البنفسجي (صيد 3 Elite Pirates)...", "   Dojo: Purple Belt (Hunting 3 Elite Pirates)...")
+            DojoStatusLbl.Text = L("   Dojo: Purple Belt (Hunting 3 Elite Pirates)...", "   Dojo: Purple Belt (Hunting 3 Elite Pirates)...")
             pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("EliteHunter") end)
             local elite = FindAnyMobInList({"Diablo", "Deandre", "Urban"})
             if elite and GetMobRoot(elite) then
@@ -2592,7 +2555,7 @@ task.spawn(function()
             end
 
         elseif qChoice:find("Yellow Belt", 1, true) or qChoice:find("Red Belt", 1, true) then
-            DojoStatusLbl.Text = L("   الدوجو: صيد وحوش البحر والقرش المرعب...", "   Dojo: Hunting Sea Beasts & Terror Shark...")
+            DojoStatusLbl.Text = L("   Dojo: Hunting Sea Beasts & Terror Shark...", "   Dojo: Hunting Sea Beasts & Terror Shark...")
             local target = FindMob("Terrorshark") or FindMob("Shark") or FindMob("Piranha")
             if target and GetMobRoot(target) then
                 EquipWeapon(State.SelectedWeapon)
@@ -2612,7 +2575,7 @@ task.spawn(function()
             end
 
         elseif qChoice:find("Black Belt", 1, true) then
-            DojoStatusLbl.Text = L("   الدوجو: الحزام الأسود (البحث عن Prehistoric / Dragon Egg)...", "   Dojo: Black Belt (Scanning Prehistoric / Dragon Egg)...")
+            DojoStatusLbl.Text = L("   Dojo: Black Belt (Scanning Prehistoric / Dragon Egg)...", "   Dojo: Black Belt (Scanning Prehistoric / Dragon Egg)...")
             local pre = FindPrehistoric()
             if pre then
                 local egg = pre:FindFirstChild("DragonEgg", true)
@@ -2623,7 +2586,7 @@ task.spawn(function()
                     MoveToCombatPos(pre:GetModelCFrame() + Vector3.new(0, 40, 0), nil, false)
                 end
             else
-                DojoStatusLbl.Text = L("   الدوجو: جزيرة البركان غير موجودة بالسيرفر حالياً", "   Dojo: Prehistoric Island not spawned in this server")
+                DojoStatusLbl.Text = L("   Dojo: Prehistoric Island not spawned in this server", "   Dojo: Prehistoric Island not spawned in this server")
             end
         end
         task.wait(0.32)
@@ -2892,7 +2855,7 @@ task.spawn(function()
 end)
 
 -- ====================================================================
--- [ 6. PVP, ESP, FRUITS & SKILLS TAB ]
+-- [ 6. PVP, ESP & FRUITS TAB ]
 -- ====================================================================
 local function ClearFruitESP()
     for obj, data in pairs(ActiveFruitESP) do
@@ -2923,7 +2886,7 @@ local function RefreshFruitESP()
             ActiveFruitESP[obj] = entry
         end
         local dist = hrp and math.floor((handle.Position - hrp.Position).Magnitude) or 0
-        if entry.lbl then entry.lbl.Text = "🍏 " .. obj.Name .. " [" .. dist .. "m]" end
+        if entry.lbl then entry.lbl.Text = obj.Name .. " [" .. dist .. "m]" end
     end
     for obj, entry in pairs(ActiveFruitESP) do
         if not validSet[obj] then
@@ -2936,26 +2899,26 @@ local function RefreshFruitESP()
     end
 end
 
-UI.Section(PvPPage, L("🍏 الفواكه والرادار (Fruits & Auto Grab)", "🍏 Devil Fruits ESP & Auto Grab"))
-UI.Toggle(PvPPage, L("إشعار أعلى اليمين مع الصورة عند رسبنة فاكهة", "Top-Right Alert with Icon on Fruit Spawn"), true, nil, "FruitSpawnAlert")
-UI.Toggle(PvPPage, L("كشف الفواكه المرسبنة في الماب (Fruit ESP)", "Spawned Fruits ESP (Real-Time)"), false, function(v)
+UI.Section(PvPPage, L("Devil Fruits & Auto Grab", "Devil Fruits & Auto Grab"))
+UI.Toggle(PvPPage, L("Fruit Spawn Alert", "Fruit Spawn Alert"), true, nil, "FruitSpawnAlert")
+UI.Toggle(PvPPage, L("Spawned Fruits ESP", "Spawned Fruits ESP"), false, function(v)
     if v then QuickScanWorkspaceItems() RefreshFruitESP() else ClearFruitESP() end
 end, "FruitESP")
-UI.Toggle(PvPPage, L("الطيران وأخذ الفاكهة المرسبنة تلقائياً (Auto Grab Fruit)", "Auto Grab Spawned Fruits"), false, function(v) if not v then StopHoverAndTween() end end, "AutoGrabFruit")
-UI.Toggle(PvPPage, L("تخزين الفواكه في الحقيبة تلقائياً (Auto Store Fruit)", "Auto Store Fruits in Inventory"), false, nil, "AutoStoreFruit")
-UI.Toggle(PvPPage, L("شراء فاكهة عشوائية تلقائياً (Auto Random Fruit)", "Auto Buy Random Fruit (Zioles)"), false, nil, "AutoRandomFruit")
+UI.Toggle(PvPPage, L("Auto Grab Spawned Fruits", "Auto Grab Spawned Fruits"), false, function(v) if not v then StopHoverAndTween() end end, "AutoGrabFruit")
+UI.Toggle(PvPPage, L("Auto Store Fruits", "Auto Store Fruits"), false, nil, "AutoStoreFruit")
+UI.Toggle(PvPPage, L("Auto Buy Random Fruit", "Auto Buy Random Fruit"), false, nil, "AutoRandomFruit")
 
-UI.Section(PvPPage, L("🔥 الهاكي وقدرات الريس وتكرار المهارات", "🔥 Auto Haki, Race Abilities & Skill Spam"))
-UI.Toggle(PvPPage, L("تفعيل هاكي التصلب تلقائياً (Auto Buso Haki)", "Auto Buso Haki"), true, nil, "AutoBuso")
-UI.Toggle(PvPPage, L("تفعيل هاكي التنبؤ تلقائياً (Auto Ken / Observation)", "Auto Ken / Observation Haki"), false, nil, "AutoKen")
-UI.Toggle(PvPPage, L("تفعيل قدرة Race V3 تلقائياً (T Key)", "Auto Race V3 Ability"), false, nil, "AutoRaceV3Ability")
-UI.Toggle(PvPPage, L("تفعيل التحول Race V4 تلقائياً (Y Key)", "Auto Race V4 Awakening"), false, nil, "AutoRaceV4Ability")
-UI.Toggle(PvPPage, L("تكرار مهارة Z تلقائياً (Spam Z)", "Auto Spam Skill Z"), false, nil, "SpamSkillZ")
-UI.Toggle(PvPPage, L("تكرار مهارة X تلقائياً (Spam X)", "Auto Spam Skill X"), false, nil, "SpamSkillX")
-UI.Toggle(PvPPage, L("تكرار مهارة C تلقائياً (Spam C)", "Auto Spam Skill C"), false, nil, "SpamSkillC")
-UI.Toggle(PvPPage, L("تكرار مهارة V تلقائياً (Spam V)", "Auto Spam Skill V"), false, nil, "SpamSkillV")
+UI.Section(PvPPage, L("Haki, Race Abilities & Skills", "Haki, Race Abilities & Skills"))
+UI.Toggle(PvPPage, L("Auto Buso Haki", "Auto Buso Haki"), true, nil, "AutoBuso")
+UI.Toggle(PvPPage, L("Auto Ken / Observation Haki", "Auto Ken / Observation Haki"), false, nil, "AutoKen")
+UI.Toggle(PvPPage, L("Auto Race V3 Ability", "Auto Race V3 Ability"), false, nil, "AutoRaceV3Ability")
+UI.Toggle(PvPPage, L("Auto Race V4 Awakening", "Auto Race V4 Awakening"), false, nil, "AutoRaceV4Ability")
+UI.Toggle(PvPPage, L("Auto Spam Skill Z", "Auto Spam Skill Z"), false, nil, "SpamSkillZ")
+UI.Toggle(PvPPage, L("Auto Spam Skill X", "Auto Spam Skill X"), false, nil, "SpamSkillX")
+UI.Toggle(PvPPage, L("Auto Spam Skill C", "Auto Spam Skill C"), false, nil, "SpamSkillC")
+UI.Toggle(PvPPage, L("Auto Spam Skill V", "Auto Spam Skill V"), false, nil, "SpamSkillV")
 
-UI.Section(PvPPage, L("☠️ كشف اللاعبين و PvP (Player ESP & AimLock)", "☠️ Player ESP, Spectate & AimLock"))
+UI.Section(PvPPage, L("Player ESP, Spectate & AimLock", "Player ESP, Spectate & AimLock"))
 local function ClearAllESP()
     for _, p in ipairs(Services.Players:GetPlayers()) do
         if p.Character then
@@ -2964,24 +2927,24 @@ local function ClearAllESP()
         end
     end
 end
-UI.Toggle(PvPPage, L("كشف اللاعبين عبر الجدران (Player ESP)", "Player ESP (Chams & Distance)"), false, function(v) if not v then ClearAllESP() end end, "PlayerESP")
+UI.Toggle(PvPPage, L("Player ESP", "Player ESP"), false, function(v) if not v then ClearAllESP() end end, "PlayerESP")
 
 local function GetPlayers()
     local l = {}
     for _, p in ipairs(Services.Players:GetPlayers()) do if p ~= LocalPlayer then table.insert(l, p.Name) end end
-    return #l > 0 and l or {L("لا يوجد لاعبين", "No Players")}
+    return #l > 0 and l or {L("No Players", "No Players")}
 end
-local PlrDropRefresh = UI.Dropdown(PvPPage, L("اختر اللاعب", "Select Player"), GetPlayers(), nil, "SelectedPlayer")
-UI.Button(PvPPage, L("🔄 تحديث قائمة اللاعبين", "🔄 Refresh Players List"), function() PlrDropRefresh(GetPlayers()) end)
-UI.Button(PvPPage, L("✈️ الطيران إلى اللاعب المختار (Fly to Player)", "✈️ Fly to Selected Player"), function()
+local PlrDropRefresh = UI.Dropdown(PvPPage, L("Select Player", "Select Player"), GetPlayers(), nil, "SelectedPlayer")
+UI.Button(PvPPage, L("Refresh Players List", "Refresh Players List"), function() PlrDropRefresh(GetPlayers()) end)
+UI.Button(PvPPage, L("Fly to Selected Player", "Fly to Selected Player"), function()
     local t = State.SelectedPlayer and Services.Players:FindFirstChild(State.SelectedPlayer)
     if t and t.Character and t.Character:FindFirstChild("HumanoidRootPart") then FlyToDestination(t.Character.HumanoidRootPart.CFrame) end
 end)
-UI.Toggle(PvPPage, L("مراقبة اللاعب (Spectate Player)", "Spectate Selected Player"), false, function(v)
+UI.Toggle(PvPPage, L("Spectate Selected Player", "Spectate Selected Player"), false, function(v)
     local _, _, hum = GetCharParts()
     if not v and hum then workspace.CurrentCamera.CameraSubject = hum end
 end, "Spectating")
-UI.Toggle(PvPPage, L("تثبيت الكاميرا على اللاعب (AimLock)", "AimLock Camera on Selected Player"), false, nil, "AimLockPlayer")
+UI.Toggle(PvPPage, L("AimLock Selected Player", "AimLock Selected Player"), false, nil, "AimLockPlayer")
 
 task.spawn(function()
     local LastRandomFruit, LastStoreFruit, LastV3Time, LastV4Time = 0, 0, 0, 0
@@ -3086,20 +3049,20 @@ end)
 -- ====================================================================
 -- [ 7. SETTINGS TAB ]
 -- ====================================================================
-UI.Section(SettingsPage, L("🛡️ إعدادات الطيران والحماية الآمنة", "🛡️ Safe Flight & Protection Settings"))
-UI.Slider(SettingsPage, L("سرعة الطيران الآمنة (Flight Speed)", "Safe Flight Speed"), 150, 360, 295, nil, "FlightSpeed")
-UI.Slider(SettingsPage, L("ارتفاع الهجوم فوق الوحش (Hover Height)", "Combat Hover Height"), 5, 18, 13, nil, "HoverHeight")
-UI.Toggle(SettingsPage, L("طيران السماء الآمن (Anti-Cheat Sky Flight)", "Safe Sky Flight (Anti-Cheat Bypass)"), true, nil, "SafeSkyFlight")
-UI.Toggle(SettingsPage, L("منع التجميد والدوخة (Anti-Stun / No Ragdoll)", "Anti-Stun / No Ragdoll"), false, nil, "AntiStun")
-UI.Toggle(SettingsPage, L("المشي على الماء (Walk on Water)", "Walk on Water"), false, function(v)
+UI.Section(SettingsPage, L("Flight & Character Movement", "Flight & Character Movement"))
+UI.Slider(SettingsPage, L("Safe Flight Speed", "Safe Flight Speed"), 150, 360, 295, nil, "FlightSpeed")
+UI.Slider(SettingsPage, L("Combat Hover Height", "Combat Hover Height"), 5, 18, 13, nil, "HoverHeight")
+UI.Toggle(SettingsPage, L("Safe Sky Flight", "Safe Sky Flight"), true, nil, "SafeSkyFlight")
+UI.Toggle(SettingsPage, L("Anti-Stun / No Ragdoll", "Anti-Stun / No Ragdoll"), false, nil, "AntiStun")
+UI.Toggle(SettingsPage, L("Walk on Water", "Walk on Water"), false, function(v)
     pcall(function() local w = workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("WaterBase-Plane") if w then w.Size = v and Vector3.new(1000, 112, 1000) or Vector3.new(1000, 80, 1000) end end)
 end, "WalkOnWater")
-UI.Toggle(SettingsPage, L("اختراق الجدران (NoClip)", "NoClip"), false, nil, "NoClip")
-UI.Toggle(SettingsPage, L("تفعيل السرعة الأرضية (WalkSpeed)", "Enable WalkSpeed"), false, function(v) local _, _, h = GetCharParts() if not v and h then h.WalkSpeed = 16 end end, "SpeedEnabled")
-UI.Slider(SettingsPage, L("مقدار السرعة الأرضية", "WalkSpeed Value"), 16, 200, 75, nil, "WalkSpeed")
-UI.Toggle(SettingsPage, L("القفز اللانهائي (Infinite Jump)", "Infinite Jump"), false, nil, "InfiniteJump")
+UI.Toggle(SettingsPage, L("NoClip", "NoClip"), false, nil, "NoClip")
+UI.Toggle(SettingsPage, L("Enable WalkSpeed", "Enable WalkSpeed"), false, function(v) local _, _, h = GetCharParts() if not v and h then h.WalkSpeed = 16 end end, "SpeedEnabled")
+UI.Slider(SettingsPage, L("WalkSpeed Value", "WalkSpeed Value"), 16, 200, 75, nil, "WalkSpeed")
+UI.Toggle(SettingsPage, L("Infinite Jump", "Infinite Jump"), false, nil, "InfiniteJump")
 
-UI.Section(SettingsPage, L("🏝️ الانتقال السريع للجزر (Island Teleport)", "🏝️ Island Teleport"))
+UI.Section(SettingsPage, L("Island & Sea Teleport", "Island & Sea Teleport"))
 local IslandList = {
     "Starter Island (Pirate)", "Starter Island (Marine)", "Jungle", "Pirate Village", "Desert", "Frozen Village",
     "Marine Fortress", "Skylands (Lower)", "Skylands (Upper)", "Prison", "Colosseum", "Magma Village",
@@ -3124,39 +3087,37 @@ local IslandCoords = {
     ["Castle on the Sea"] = CFrame.new(-5085, 315, -3132), ["Haunted Castle"] = CFrame.new(-9500, 142, 5566),
     ["Sea of Treats"] = CFrame.new(-2021, 38, -12028), ["Tiki Outpost"] = CFrame.new(-16547, 62, -173)
 }
-UI.Dropdown(SettingsPage, L("اختر الجزيرة للانتقال", "Select Island"), IslandList, nil, "SelectedIsland")
-UI.Button(SettingsPage, L("✈️ الطيران إلى الجزيرة المختارة", "✈️ Fly to Selected Island"), function()
+UI.Dropdown(SettingsPage, L("Select Island", "Select Island"), IslandList, nil, "SelectedIsland")
+UI.Button(SettingsPage, L("Fly to Selected Island", "Fly to Selected Island"), function()
     local cf = State.SelectedIsland and IslandCoords[State.SelectedIsland]
     if cf then FlyToDestination(cf) end
 end)
+UI.Button(SettingsPage, L("Travel to 1st Sea", "Travel to 1st Sea"), function() pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelMain") end) end)
+UI.Button(SettingsPage, L("Travel to 2nd Sea", "Travel to 2nd Sea"), function() pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelDressrosa") end) end)
+UI.Button(SettingsPage, L("Travel to 3rd Sea", "Travel to 3rd Sea"), function() pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelZou") end) end)
 
-UI.Section(SettingsPage, L("🌊 الانتقال السريع للسيرفرات", "🌊 Quick Sea Travel"))
-UI.Button(SettingsPage, L("🌊 الانتقال إلى العالم الأول (1st Sea)", "🌊 Travel to 1st Sea"), function() pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelMain") end) end)
-UI.Button(SettingsPage, L("🌊 الانتقال إلى العالم الثاني (2nd Sea)", "🌊 Travel to 2nd Sea"), function() pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelDressrosa") end) end)
-UI.Button(SettingsPage, L("🌊 الانتقال إلى العالم الثالث (3rd Sea)", "🌊 Travel to 3rd Sea"), function() pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelZou") end) end)
+UI.Section(SettingsPage, L("Manual Auto Stats", "Manual Auto Stats"))
+UI.Dropdown(SettingsPage, L("Select Stat", "Select Stat"), {"Melee", "Defense", "Sword", "Gun", "Blox Fruit"}, nil, "SelectedStat")
+UI.Toggle(SettingsPage, L("Auto Distribute Selected Stat", "Auto Distribute Selected Stat"), false, nil, "AutoStats")
 
-UI.Section(SettingsPage, L("📊 التوزيع اليدوي للنقاط (Auto Stats)", "📊 Manual Auto Stats"))
-UI.Dropdown(SettingsPage, L("اختر التطوير اليدوي", "Select Stat"), {"Melee", "Defense", "Sword", "Gun", "Blox Fruit"}, nil, "SelectedStat")
-UI.Toggle(SettingsPage, L("توزيع النقاط تلقائياً حسب اختيارك", "Auto Distribute Selected Stat"), false, nil, "AutoStats")
-
-UI.Section(SettingsPage, L("💾 إزالة اللاج والحفظ (Mobile Anti-Lag & Reset)", "💾 Mobile Anti-Lag, Save & Reset"))
-UI.Toggle(SettingsPage, L("⚡ إزالة اللاج وتخفيف التقطيع (Mobile Ultra Anti-Lag)", "⚡ Mobile Ultra Anti-Lag (Remove Stutter)"), false, function(v)
+UI.Section(SettingsPage, L("Performance, Save & Reset", "Performance, Save & Reset"))
+UI.Toggle(SettingsPage, L("Mobile Ultra Anti-Lag", "Mobile Ultra Anti-Lag"), false, function(v)
     ApplyAntiLag(v)
 end, "AntiLag")
-UI.Toggle(SettingsPage, L("إزالة الضباب لرؤية واضحة (Remove Fog)", "Remove Fog"), false, function(v)
+UI.Toggle(SettingsPage, L("Remove Fog", "Remove Fog"), false, function(v)
     pcall(function()
         Services.Lighting.FogEnd = v and 100000 or 2500
         for _, c in ipairs(Services.Lighting:GetChildren()) do if c:IsA("Atmosphere") then c.Density = v and 0 or 0.3 end end
     end)
 end, "RemoveFog")
-UI.Toggle(SettingsPage, L("تفعيل وضع توفير المعالج (White Screen AFK)", "CPU Saver (Disable 3D Render AFK)"), false, function(v)
+UI.Toggle(SettingsPage, L("CPU Saver (AFK)", "CPU Saver (AFK)"), false, function(v)
     pcall(function() Services.RunService:Set3dRenderingEnabled(not v) end)
 end, "WhiteScreen")
-UI.Toggle(SettingsPage, L("دخول تلقائي عند فصل السيرفر (Auto Rejoin)", "Auto Rejoin on Disconnect"), true, nil, "AutoRejoin")
-UI.Toggle(SettingsPage, L("منع الطرد بسبب الخمول (Anti-AFK)", "Anti-AFK Protection"), true, nil, "AntiAFK")
-UI.Button(SettingsPage, L("💾 حفظ الإعدادات الآن (Save Config)", "💾 Save Config Now"), function() SaveConfig(true) Notify("Saved!", L("تم حفظ جميع إعداداتك بنجاح!", "All settings saved!"), 2.5) end)
+UI.Toggle(SettingsPage, L("Auto Rejoin", "Auto Rejoin"), true, nil, "AutoRejoin")
+UI.Toggle(SettingsPage, L("Anti-AFK", "Anti-AFK"), true, nil, "AntiAFK")
+UI.Button(SettingsPage, L("Save Config Now", "Save Config Now"), function() SaveConfig(true) Notify("Saved!", L("All settings saved!", "All settings saved!"), 2.5) end)
 
-local ResetAllBtn = UI.Button(SettingsPage, L("♻️ ترجيع الإعدادات (Reset Everything)", "♻️ Reset Everything"), function()
+local ResetAllBtn = UI.Button(SettingsPage, L("Reset Everything", "Reset Everything"), function()
     for k, v in pairs(State) do
         if type(v) == "boolean" then
             State[k] = false
@@ -3187,8 +3148,8 @@ local ResetAllBtn = UI.Button(SettingsPage, L("♻️ ترجيع الإعداد�
     FixRedScreenAndResetGraphics()
     SaveConfig(true)
     Notify(
-        L("تم ترجيع الإعدادات!", "Reset Everything Complete!"),
-        L("تم إطفاء كل شيء في السكربت وإزالة اللون الأحمر!", "All features turned OFF & screen graphics restored!"),
+        L("Reset Everything Complete!", "Reset Everything Complete!"),
+        L("All features turned OFF & screen graphics restored!", "All features turned OFF & screen graphics restored!"),
         5
     )
 end)
@@ -3197,32 +3158,32 @@ ResetAllBtn.BackgroundColor3 = Color3.fromRGB(35, 16, 18)
 -- ====================================================================
 -- [ 8. CREDITS & DEVELOPER TAB ]
 -- ====================================================================
-UI.Section(CreditsPage, L("👑 معلومات المطور والحقوق الرسمية", "👑 Official Developer & Owner Credits"))
+UI.Section(CreditsPage, L("Official Developer Credits", "Official Developer Credits"))
 local DevCard = Instance.new("Frame")
 DevCard.Size, DevCard.BackgroundColor3, DevCard.BackgroundTransparency, DevCard.ZIndex, DevCard.Parent = UDim2.new(1, -6, 0, 86), Color3.fromRGB(16, 16, 22), 0.14, 10, CreditsPage
 Corner(DevCard, 10)
 
 local DevTitle = Instance.new("TextLabel")
-DevTitle.Size, DevTitle.Position, DevTitle.BackgroundTransparency, DevTitle.Text, DevTitle.Font, DevTitle.TextSize, DevTitle.TextColor3, DevTitle.TextXAlignment, DevTitle.ZIndex, DevTitle.Parent = UDim2.new(1, -20, 0, 24), UDim2.new(0, 12, 0, 8), 1, "❖  " .. L("تطوير وبرمجة: ", "Developed & Owned by: ") .. Config.OwnerName, Enum.Font.GothamBlack, 13.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 11, DevCard
+DevTitle.Size, DevTitle.Position, DevTitle.BackgroundTransparency, DevTitle.Text, DevTitle.Font, DevTitle.TextSize, DevTitle.TextColor3, DevTitle.TextXAlignment, DevTitle.ZIndex, DevTitle.Parent = UDim2.new(1, -20, 0, 24), UDim2.new(0, 12, 0, 8), 1, "Developed & Owned by: " .. Config.OwnerName, Enum.Font.GothamBlack, 13.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 11, DevCard
 
 local DevSub1 = Instance.new("TextLabel")
-DevSub1.Size, DevSub1.Position, DevSub1.BackgroundTransparency, DevSub1.Text, DevSub1.Font, DevSub1.TextSize, DevSub1.TextColor3, DevSub1.TextXAlignment, DevSub1.ZIndex, DevSub1.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 12, 0, 34), 1, "🎮 Roblox: @" .. Config.RobloxUser .. "   |   🎵 TikTok: " .. Config.TikTokHandle, Enum.Font.GothamBold, 11.5, Color3.fromRGB(230, 230, 238), Enum.TextXAlignment.Left, 11, DevCard
+DevSub1.Size, DevSub1.Position, DevSub1.BackgroundTransparency, DevSub1.Text, DevSub1.Font, DevSub1.TextSize, DevSub1.TextColor3, DevSub1.TextXAlignment, DevSub1.ZIndex, DevSub1.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 12, 0, 34), 1, "Roblox: @" .. Config.RobloxUser .. "   |   TikTok: " .. Config.TikTokHandle, Enum.Font.GothamBold, 11.5, Color3.fromRGB(230, 230, 238), Enum.TextXAlignment.Left, 11, DevCard
 
 local DevSub2 = Instance.new("TextLabel")
-DevSub2.Size, DevSub2.Position, DevSub2.BackgroundTransparency, DevSub2.Text, DevSub2.Font, DevSub2.TextSize, DevSub2.TextColor3, DevSub2.TextXAlignment, DevSub2.ZIndex, DevSub2.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 12, 0, 56), 1, "💬 Discord: " .. Config.DiscordLink, Enum.Font.GothamMedium, 11, Color3.fromRGB(200, 200, 210), Enum.TextXAlignment.Left, 11, DevCard
+DevSub2.Size, DevSub2.Position, DevSub2.BackgroundTransparency, DevSub2.Text, DevSub2.Font, DevSub2.TextSize, DevSub2.TextColor3, DevSub2.TextXAlignment, DevSub2.ZIndex, DevSub2.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 12, 0, 56), 1, "Discord: " .. Config.DiscordLink, Enum.Font.GothamMedium, 11, Color3.fromRGB(200, 200, 210), Enum.TextXAlignment.Left, 11, DevCard
 
-UI.Section(CreditsPage, L("📋 نسخ روابط وحسابات المطور بضغطة زر", "📋 One-Click Copy Developer Links"))
-UI.Button(CreditsPage, L("🎮 نسخ يوزر روبلوكس (@Hmodii33)", "🎮 Copy Roblox Username (@Hmodii33)"), function()
+UI.Section(CreditsPage, L("One-Click Copy Links", "One-Click Copy Links"))
+UI.Button(CreditsPage, L("Copy Roblox (@Hmodii33)", "Copy Roblox (@Hmodii33)"), function()
     CopyText(Config.RobloxUser)
-    Notify("Copied!", L("تم نسخ حساب روبلوكس: " .. Config.RobloxUser, "Copied Roblox: " .. Config.RobloxUser), 3)
+    Notify("Copied!", L("Copied Roblox: " .. Config.RobloxUser, "Copied Roblox: " .. Config.RobloxUser), 3)
 end)
-UI.Button(CreditsPage, L("🎵 نسخ حساب تيك توك (@im_zinger)", "🎵 Copy TikTok Handle (@im_zinger)"), function()
+UI.Button(CreditsPage, L("Copy TikTok (@im_zinger)", "Copy TikTok (@im_zinger)"), function()
     CopyText(Config.TikTokCopy)
-    Notify("Copied!", L("تم نسخ حساب تيك توك: " .. Config.TikTokHandle, "Copied TikTok: " .. Config.TikTokHandle), 3)
+    Notify("Copied!", L("Copied TikTok: " .. Config.TikTokHandle, "Copied TikTok: " .. Config.TikTokHandle), 3)
 end)
-UI.Button(CreditsPage, L("💬 نسخ رابط سيرفر الديسكورد (Discord Server)", "💬 Copy Discord Invite Link"), function()
+UI.Button(CreditsPage, L("Copy Discord Link", "Copy Discord Link"), function()
     CopyText(Config.DiscordLink)
-    Notify("Copied!", L("تم نسخ رابط الديسكورد بنجاح!", "Copied Discord link!"), 3)
+    Notify("Copied!", L("Copied Discord link!", "Copied Discord link!"), 3)
 end)
 
 -- ====================================================================
@@ -3404,5 +3365,5 @@ Services.TweenService:Create(MainFrame, TweenInfo.new(0.28, Enum.EasingStyle.Bac
 task.delay(0.35, function()
     ConfigReady = true
     FixRedScreenAndResetGraphics()
-    Notify("GOJO × SUKUNA V10.0 PRO", L("تم التحديث: إطلاق Gun تلقائي + ذكاء M1/قدرات الفواكه + واجهة مطورة!", "Upgraded: Auto Gun Fire + Smart Fruit M1/Skills + Pro UI!"), 4.5)
+    Notify("GOJO x SUKUNA V10.1 PRO", L("Clean menus, no confusing weapon list, auto gun & fruit M1/skills ready!", "Clean menus, no confusing weapon list, auto gun & fruit M1/skills ready!"), 4.5)
 end)
