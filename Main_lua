@@ -13,7 +13,7 @@ local Config = {
     TikTokHandle = "@im_zinger",
     TikTokCopy = "im_zinger",
     DiscordLink = "https://discord.gg/mVVx48aTKb",
-    SplashGojoId = "11486398809",
+    SplashGojoId = "15134244566",
     Presets = {
         Classic = {Gojo = "15134244566", Sukuna = "6158538335"},
         Domain  = {Gojo = "11486398809", Sukuna = "17306245845"},
@@ -895,6 +895,7 @@ local function GetPlayerRace()
     return race
 end
 
+-- الدورة القمرية الرسمية في بلوكس فروت (8 أطوار مرتبة زمنياً من 1 إلى 8)
 local MoonCycleOrder = {
     ["9709135895"] = {idx = 1, stage = 1, nights = 4},
     ["9709150401"] = {idx = 2, stage = 2, nights = 3},
@@ -1356,8 +1357,12 @@ local function BuildMainHub(selectedLang)
 
     local DefaultSize, DefaultPos = UDim2.new(0, 695, 0, 445), UDim2.new(0.5, -347, 0.5, -222)
     local MainFrame = Instance.new("Frame")
-    MainFrame.Name, MainFrame.Size, MainFrame.Position, MainFrame.BackgroundColor3, MainFrame.BorderSizePixel, MainFrame.ClipsDescendants, MainFrame.Parent = "MainFrame", UDim2.new(0, 0, 0, 0), DefaultPos, Color3.fromRGB(10, 10, 12), 0, true, HubRoot
+    MainFrame.Name, MainFrame.Size, MainFrame.Position, MainFrame.BackgroundColor3, MainFrame.BorderSizePixel, MainFrame.ClipsDescendants, MainFrame.Parent = "MainFrame", DefaultSize, DefaultPos, Color3.fromRGB(10, 10, 12), 0, true, HubRoot
     Corner(MainFrame, 12)
+
+    local HubScale = Instance.new("UIScale")
+    HubScale.Scale = 0.88
+    HubScale.Parent = MainFrame
 
     local MainStroke = Stroke(MainFrame, 2, Color3.fromRGB(255, 255, 255), 0)
     local StrokeGrad = Instance.new("UIGradient")
@@ -1440,15 +1445,13 @@ local function BuildMainHub(selectedLang)
     MinimizeUI = function()
         if IsMinimized then return end
         IsMinimized = true
-        local tw = Services.TweenService:Create(MainFrame, TweenInfo.new(0.18), {Size = UDim2.new(0, 0, 0, 0)})
-        tw:Play() tw.Completed:Wait()
         MainFrame.Visible, RestoreSquare.Visible = false, true
     end
     RestoreUI = function()
         if not IsMinimized then return end
         IsMinimized = false
         RestoreSquare.Visible, MainFrame.Visible = false, true
-        Services.TweenService:Create(MainFrame, TweenInfo.new(0.24, Enum.EasingStyle.Back), {Size = IsFullscreen and UDim2.new(1, -24, 1, -24) or SavedSize}):Play()
+        HubScale.Scale = 1
     end
     local function ToggleFullscreen()
         if IsMinimized then return end
@@ -1474,8 +1477,6 @@ local function BuildMainHub(selectedLang)
                 if p.Character:FindFirstChild("Head") and p.Character.Head:FindFirstChild("MangaTag") then p.Character.Head.MangaTag:Destroy() end
             end
         end
-        local tw = Services.TweenService:Create(MainFrame, TweenInfo.new(0.18), {Size = UDim2.new(0, 0, 0, 0)})
-        tw:Play() tw.Completed:Wait()
         ScreenGui:Destroy()
     end
 
@@ -1484,6 +1485,7 @@ local function BuildMainHub(selectedLang)
     CloseBtn.MouseButton1Click:Connect(DestroyUI)
     EnableCleanDrag(MiniHitbox, RestoreSquare, RestoreUI, false)
 
+    -- مكتبة عناصر الواجهة
     local Sidebar = Instance.new("ScrollingFrame")
     Sidebar.Size, Sidebar.Position, Sidebar.BackgroundColor3, Sidebar.BackgroundTransparency, Sidebar.BorderSizePixel, Sidebar.ScrollBarThickness, Sidebar.AutomaticCanvasSize, Sidebar.CanvasSize, Sidebar.ZIndex, Sidebar.Parent = UDim2.new(0, 160, 1, -42), UDim2.new(0, 0, 0, 42), Color3.fromRGB(10, 10, 12), 0.25, 0, 2, Enum.AutomaticSize.Y, UDim2.new(0, 0, 0, 0), 8, MainFrame
     local SideList = Instance.new("UIListLayout")
@@ -2143,7 +2145,9 @@ local function BuildMainHub(selectedLang)
     UI.Button(CreditsPage, L("BtnCopyTT"), function() if CopyText(Config.TikTokCopy) then Notify(L("NotifCopied"), 3) end end)
 
     UI.SelectTab("Home")
-    Services.TweenService:Create(MainFrame, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = DefaultSize}):Play()
+    pcall(function()
+        Services.TweenService:Create(HubScale, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1}):Play()
+    end)
 end
 
 -- ====================================================================
@@ -2153,13 +2157,17 @@ local function ShowLanguageSplash()
     local SplashOverlay = Instance.new("Frame")
     SplashOverlay.Name = "GojoLanguageSplash"
     SplashOverlay.AnchorPoint = Vector2.new(0.5, 0.5)
-    SplashOverlay.Size = UDim2.new(0, 0, 0, 0)
+    SplashOverlay.Size = UDim2.new(0, 510, 0, 275)
     SplashOverlay.Position = UDim2.new(0.5, 0, 0.5, 0)
     SplashOverlay.BackgroundColor3 = Color3.fromRGB(10, 10, 13)
     SplashOverlay.ClipsDescendants = true
     SplashOverlay.ZIndex = 50
     SplashOverlay.Parent = ScreenGui
     Corner(SplashOverlay, 16)
+
+    local SplashScale = Instance.new("UIScale")
+    SplashScale.Scale = 0.88
+    SplashScale.Parent = SplashOverlay
 
     local SplashStroke = Stroke(SplashOverlay, 2.2, Color3.fromRGB(255, 255, 255), 0)
     local SplashGrad = Instance.new("UIGradient")
@@ -2172,7 +2180,7 @@ local function ShowLanguageSplash()
 
     -- لوحة صورة غوجو اليسرى بوضوح كامل متناسق مع ثيم المانجا
     local GojoArtPanel = Instance.new("Frame")
-    GojoArtPanel.Size = UDim2.new(0.45, 0, 1, 0)
+    GojoArtPanel.Size = UDim2.new(0.47, 0, 1, 0)
     GojoArtPanel.Position = UDim2.new(0, 0, 0, 0)
     GojoArtPanel.BackgroundColor3 = Color3.fromRGB(14, 14, 18)
     GojoArtPanel.BorderSizePixel = 0
@@ -2197,8 +2205,8 @@ local function ShowLanguageSplash()
 
     -- تدرج ناعم على حافة الصورة لدمجها مع لوحة الأزرار
     local EdgeBlend = Instance.new("Frame")
-    EdgeBlend.Size = UDim2.new(0.36, 0, 1, 0)
-    EdgeBlend.Position = UDim2.new(0.64, 0, 0, 0)
+    EdgeBlend.Size = UDim2.new(0.32, 0, 1, 0)
+    EdgeBlend.Position = UDim2.new(0.68, 0, 0, 0)
     EdgeBlend.BackgroundColor3 = Color3.fromRGB(10, 10, 13)
     EdgeBlend.BorderSizePixel = 0
     EdgeBlend.ZIndex = 53
@@ -2222,15 +2230,15 @@ local function ShowLanguageSplash()
 
     -- لوحة اختيار اللغة اليمنى
     local RightPanel = Instance.new("Frame")
-    RightPanel.Size = UDim2.new(0.55, 0, 1, 0)
-    RightPanel.Position = UDim2.new(0.45, 0, 0, 0)
+    RightPanel.Size = UDim2.new(0.53, 0, 1, 0)
+    RightPanel.Position = UDim2.new(0.47, 0, 0, 0)
     RightPanel.BackgroundTransparency = 1
     RightPanel.ZIndex = 52
     RightPanel.Parent = SplashOverlay
 
     local TopBadge = Instance.new("TextLabel")
     TopBadge.Size = UDim2.new(1, -16, 0, 20)
-    TopBadge.Position = UDim2.new(0, 8, 0, 16)
+    TopBadge.Position = UDim2.new(0, 8, 0, 14)
     TopBadge.BackgroundTransparency = 1
     TopBadge.Text = "❖  GOJO × SUKUNA  ❖"
     TopBadge.Font = Enum.Font.GothamBlack
@@ -2241,7 +2249,7 @@ local function ShowLanguageSplash()
 
     local PromptAr = Instance.new("TextLabel")
     PromptAr.Size = UDim2.new(1, -16, 0, 24)
-    PromptAr.Position = UDim2.new(0, 8, 0, 44)
+    PromptAr.Position = UDim2.new(0, 8, 0, 42)
     PromptAr.BackgroundTransparency = 1
     PromptAr.Text = "اختر لغة السكربت"
     PromptAr.Font = Enum.Font.GothamBlack
@@ -2252,7 +2260,7 @@ local function ShowLanguageSplash()
 
     local PromptEn = Instance.new("TextLabel")
     PromptEn.Size = UDim2.new(1, -16, 0, 18)
-    PromptEn.Position = UDim2.new(0, 8, 0, 70)
+    PromptEn.Position = UDim2.new(0, 8, 0, 68)
     PromptEn.BackgroundTransparency = 1
     PromptEn.Text = "Select Script Language"
     PromptEn.Font = Enum.Font.GothamBold
@@ -2263,8 +2271,8 @@ local function ShowLanguageSplash()
 
     local function MakeLangBtn(titleTxt, subTxt, posY)
         local Btn = Instance.new("TextButton")
-        Btn.Size = UDim2.new(1, -32, 0, 56)
-        Btn.Position = UDim2.new(0, 16, 0, posY)
+        Btn.Size = UDim2.new(1, -30, 0, 54)
+        Btn.Position = UDim2.new(0, 15, 0, posY)
         Btn.BackgroundColor3 = Color3.fromRGB(18, 18, 24)
         Btn.BackgroundTransparency = 0.08
         Btn.Text = ""
@@ -2276,7 +2284,7 @@ local function ShowLanguageSplash()
 
         local MainT = Instance.new("TextLabel")
         MainT.Size = UDim2.new(1, -12, 0, 24)
-        MainT.Position = UDim2.new(0, 6, 0, 7)
+        MainT.Position = UDim2.new(0, 6, 0, 6)
         MainT.BackgroundTransparency = 1
         MainT.Text = titleTxt
         MainT.Font = Enum.Font.GothamBlack
@@ -2287,7 +2295,7 @@ local function ShowLanguageSplash()
 
         local SubT = Instance.new("TextLabel")
         SubT.Size = UDim2.new(1, -12, 0, 16)
-        SubT.Position = UDim2.new(0, 6, 0, 32)
+        SubT.Position = UDim2.new(0, 6, 0, 31)
         SubT.BackgroundTransparency = 1
         SubT.Text = subTxt
         SubT.Font = Enum.Font.GothamMedium
@@ -2311,8 +2319,8 @@ local function ShowLanguageSplash()
         return Btn
     end
 
-    local ArabicBtn = MakeLangBtn("العربية", "واجهة عربية بالكامل", 104)
-    local EnglishBtn = MakeLangBtn("English", "100% Pure English UI", 170)
+    local ArabicBtn = MakeLangBtn("العربية", "واجهة عربية بالكامل", 100)
+    local EnglishBtn = MakeLangBtn("English", "100% Pure English UI", 164)
 
     local FooterCredit = Instance.new("TextLabel")
     FooterCredit.Size = UDim2.new(1, -16, 0, 16)
@@ -2332,15 +2340,14 @@ local function ShowLanguageSplash()
         end
     end)
 
-    Services.TweenService:Create(SplashOverlay, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = UDim2.new(0, 490, 0, 285)}):Play()
+    pcall(function()
+        Services.TweenService:Create(SplashScale, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1}):Play()
+    end)
 
     local chosen = false
     local function ChooseLanguage(langCode)
         if chosen then return end
         chosen = true
-        local tw = Services.TweenService:Create(SplashOverlay, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Size = UDim2.new(0, 0, 0, 0)})
-        tw:Play()
-        tw.Completed:Wait()
         SplashOverlay:Destroy()
         ConfigReady = true
         BuildMainHub(langCode)
