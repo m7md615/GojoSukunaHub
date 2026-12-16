@@ -1,6 +1,6 @@
 --[[
     ====================================================================
-      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - FINAL V6.0)
+      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V6.5)
       Owner & Developer: Mohammed (Hmodii33)
       TikTok: @im_zinger  |  Discord: https://discord.gg/mVVx48aTKb
     ====================================================================
@@ -8,7 +8,7 @@
 
 local Config = {
     ToggleKey = Enum.KeyCode.RightControl,
-    SaveFileName = "GojoSukuna_BF_V60_Config.json",
+    SaveFileName = "GojoSukuna_BF_V65_Config.json",
     RobloxUser = "Hmodii33",
     TikTokHandle = "@im_zinger",
     TikTokCopy = "im_zinger",
@@ -32,7 +32,8 @@ local Services = {
     Lighting = game:GetService("Lighting"),
     VirtualUser = game:GetService("VirtualUser"),
     VirtualInputManager = game:GetService("VirtualInputManager"),
-    GuiService = game:GetService("GuiService")
+    GuiService = game:GetService("GuiService"),
+    SoundService = game:GetService("SoundService")
 }
 
 local LocalPlayer = Services.Players.LocalPlayer
@@ -69,37 +70,45 @@ local CurrentLang = "AR"
 
 local Dict = {
     AR = {
-        HubTitle = "❖  غوجو × سكونا  |  بلوكس فروت الإصدار السادس",
+        HubTitle = "❖  غوجو × سكونا  |  بلوكس فروت الإصدار 6.5",
         Tabs = {
             Home = "الرئيسية", Farm = "التلفيل", Sea = "البحر والأحداث", Boss = "البوسات والرايد",
             Quests = "الريس والمهام", PvP = "اللاعبين والهاكي", Settings = "الإعدادات", Credits = "الحقوق"
         },
-        SecFullMoon = "🌕 متتبع الفل مون ومؤقت الليلة (من 0 إلى 5)",
+        SecFullMoon = "🌕 رادار الليالي والفل مون المتقدم (0/5 ➔ 5/5)",
         SecRadar = "📡 رادار السيرفر الحي",
         SecHop = "🌐 التنقل السريع بين السيرفرات",
         SecBg = "🎨 تخصيص خلفية غوجو وسكونا",
+        TogAutoFMHop = "🔭 بحث تلقائي عن سيرفر فل مون (ينتقل إذا الليالي أقل من 4/5)",
         BtnFlyFruit = "🍏 الطيران الآمن إلى الفاكهة المرسبنة أو المرمية في السيرفر",
         BtnHopNew = "🔀 الانتقال لسيرفر جديد (للبحث عن فل مون)",
         BtnHopLow = "🌿 الانتقال لسيرفر فاضي قليل اللاعبين",
         DropBg = "اختر صورة الخلفية",
         SliderBg = "وضوح صورة الخلفية (%)",
         BgPresets = {"غوجو ضد سكونا (كلاسيكي)", "توسيع المجال", "غوجو وسكونا (بديل)"},
-        FMChecking = "🌕 الفل مون:  [ 0 / 5 ]  ○○○○○  —  جاري الفحص...",
+        FMChecking = "🌕 الفل مون:  [ 0 / 5 ]  ○○○○○  —  جاري فحص السماء...",
         FMNightInit = "⏳ مؤقت الليلة: جاري حساب الوقت المتبقي...",
-        FMTotalInit = "⏱️ المتبقي لوصول الفل مون: جاري الحساب...",
+        FMTotalInit = "⏱️ العد التنازلي للفل مون: جاري الحساب...",
+        FMAdviceInit = "🧭 تقييم السيرفر: جاري الفحص...",
         FMUnknown = "🌕 الفل مون: [ ? / 5 ]  جاري فحص السماء...",
         FMTotalCalc = "⏱️ الوقت المتبقي للفل مون: جاري الحساب...",
-        FMNightFmt = "⏳ مؤقت الليلة: باقي [ %s ] وتمر هذه الليلة  •  الساعة: %s",
-        FMDayFmt = "☀️ مؤقت النهار: باقي [ %s ] وتبدأ الليلة  •  الساعة: %s",
-        FMActiveNow = "🌕 الفل مون:  [ 5 / 5 ]  %s  —  فل مون شغال الآن!",
-        FMActiveSub = "🔥 الحالة: الفل مون نشط حالياً! (ينتهي بعد %s)",
-        FMTonight = "🌕 الفل مون:  [ 5 / 5 ]  %s  —  الفل مون الليلة القادمة!",
-        FMTonightSub = "⏱️ الوقت المتبقي لبداية الفل مون: [ %s ] (عند الساعة 18:00)",
-        FMStageFmt = "🌓 الفل مون:  [ %d / 5 ]  %s  —  %s",
+        FMNightFmt = "🌙 ليل نشط  •  متبقي [ %s ] لنهاية الليلة  •  الساعة %s",
+        FMDayFmt = "☀️ نهار حالياً  •  متبقي [ %s ] لبداية الليل  •  الساعة %s",
+        FMActiveNow = "🌕 [ 5 / 5 ] ●●●●●  —  فل مون شغال الآن!",
+        FMActiveSub = "🔥 ينتهي الفل مون بعد: [ %s ] (الساعة 05:00 صباحاً)",
+        FMAdviceActive = "🧭 التقييم: سيرفر ذهبي! اذهب لمعبد الوقت أو ميراج فوراً!",
+        FMTonight = "🌕 [ 5 / 5 ] ●●●●●  —  الفل مون الليلة القادمة!",
+        FMTonightSub = "⏱️ يبدأ الفل مون بعد: [ %s ] (عند الساعة 18:00)",
+        FMAdviceTonight = "🧭 التقييم: ممتاز جداً! استعد للفل مون الليلة!",
+        FMStageFmt = "%s [ %d / 5 ] %s  —  %s",
         FMOneNight = "باقي ليلة واحدة فقط!",
         FMTwoNights = "باقي ليلتين",
         FMNightsFmt = "باقي %d ليالٍ",
-        FMRemMinsFmt = "⏱️ المتبقي لوصول الفل مون: [ %s ] (~%d دقيقة • %s)",
+        FMRemMinsFmt = "⏱️ الوصول للفل مون: [ %s ] (~%d دقيقة • %s)",
+        FMAdvice1 = "🧭 التقييم: سيرفر قريب جداً! انتظر ليلة واحدة فقط",
+        FMAdvice2 = "🧭 التقييم: سيرفر جيد (~%d دقيقة للفل مون)",
+        FMAdviceWaning = "🧭 التقييم: الفل مون انتهى للتو — يُنصح بتغيير السيرفر",
+        FMAdviceEarly = "🧭 التقييم: بداية الدورة — يمكنك الانتظار أو تغيير السيرفر",
         FMRadarFull = "[5/5] فل مون!",
         FMRadarRem = "[%d/5] باقي %d ليلة",
         MoonNames = {
@@ -142,9 +151,6 @@ local Dict = {
         MastCats = {"فاكهة", "مسدس", "سيف", "قتال يدوي"},
         DropMastMode = "طريقة التلفيل",
         MastModes = {"ذكي: إضعاف باليد وإنهاء بالفاكهة أو السلاح", "مباشر: استخدام الفاكهة أو السلاح فقط"},
-        DropMastTool = "نوع السلاح المحدد",
-        AutoByCat = "تلقائي حسب النوع",
-        BtnRefreshTools = "🔄 تحديث قائمة الفواكه والأسلحة",
         SliderKillHP = "نسبة دم البوت للإنهاء بالفاكهة أو المسدس (%)",
         TogFruitSkills = "استخدام مهارات الفاكهة تلقائياً",
         TogMastery = "🔥 تشغيل أوتو ماستري",
@@ -289,7 +295,9 @@ local Dict = {
         BtnCopyTT = "🎵 نسخ حساب تيك توك",
         NotifTitle = "غوجو × سكونا",
         NotifWelcome = "تم تشغيل السكربت باللغة العربية بالكامل!",
-        NotifFM = "الفل مون شغال الآن في السيرفر!",
+        NotifFM = "🌕 الفل مون [5/5] شغال الآن في السيرفر!",
+        NotifFMFound = "🎯 تم العثور على سيرفر فل مون [%d/5] وتم إيقاف البحث!",
+        NotifFMHopNext = "🔭 السيرفر الحالي [%d/5] — جاري الانتقال لسيرفر آخر...",
         NotifFruitFly = "جاري الطيران الآمن إلى الفاكهة (%d متر)...",
         NotifFruitArrived = "تم الوصول إلى الفاكهة والتقاطها!",
         NotifNoFruit = "لا توجد فاكهة مرسبنة أو مرمية في السيرفر حالياً!",
@@ -311,37 +319,45 @@ local Dict = {
         NotifCopied = "تم النسخ إلى الحافظة بنجاح!"
     },
     EN = {
-        HubTitle = "❖  GOJO × SUKUNA  |  BLOX FRUITS V6.0",
+        HubTitle = "❖  GOJO × SUKUNA  |  BLOX FRUITS V6.5",
         Tabs = {
             Home = "Home", Farm = "Main Farm", Sea = "Sea & Events", Boss = "Boss & Raid",
             Quests = "Race & Quests", PvP = "PvP & ESP", Settings = "Settings", Credits = "Credits"
         },
-        SecFullMoon = "🌕 Full Moon Tracker & Night Timer (0/5 → 5/5)",
+        SecFullMoon = "🌕 Advanced Moon Cycle & Night Radar (0/5 ➔ 5/5)",
         SecRadar = "📡 Live Server Radar",
         SecHop = "🌐 Fast Server Hop",
         SecBg = "🎨 Gojo & Sukuna Background",
+        TogAutoFMHop = "🔭 Auto Full Moon Server Hop (Hops if Moon < 4/5)",
         BtnFlyFruit = "🍏 Safe Sky-Fly to Spawned / Dropped Fruit",
         BtnHopNew = "🔀 Server Hop (Search for Full Moon)",
         BtnHopLow = "🌿 Join Low-Player Server",
         DropBg = "Select Background Artwork",
         SliderBg = "Background Overlay Opacity (%)",
         BgPresets = {"Gojo vs Sukuna (Classic)", "Domain Expansion Edition", "Gojo & Sukuna Alt"},
-        FMChecking = "🌕 Full Moon:  [ 0 / 5 ]  ○○○○○  —  Scanning Moon...",
+        FMChecking = "🌕 Full Moon:  [ 0 / 5 ]  ○○○○○  —  Scanning Sky...",
         FMNightInit = "⏳ Night Timer: Calculating remaining time...",
-        FMTotalInit = "⏱️ Time to Full Moon: Calculating...",
+        FMTotalInit = "⏱️ Full Moon Countdown: Calculating...",
+        FMAdviceInit = "🧭 Server Rating: Scanning...",
         FMUnknown = "🌕 Full Moon: [ ? / 5 ]  Scanning Sky...",
         FMTotalCalc = "⏱️ Time to Full Moon: Calculating...",
-        FMNightFmt = "⏳ Night Timer: [ %s ] left until night ends  •  Time: %s",
-        FMDayFmt = "☀️ Day Timer: [ %s ] left until night starts  •  Time: %s",
-        FMActiveNow = "🌕 Full Moon:  [ 5 / 5 ]  %s  —  FULL MOON ACTIVE NOW!",
-        FMActiveSub = "🔥 Status: Full Moon is live right now! (Ends in %s)",
-        FMTonight = "🌕 Full Moon:  [ 5 / 5 ]  %s  —  Full Moon Tonight!",
-        FMTonightSub = "⏱️ Time to Full Moon Start: [ %s ] (At 18:00)",
-        FMStageFmt = "🌓 Full Moon:  [ %d / 5 ]  %s  —  %s",
+        FMNightFmt = "🌙 Night Active  •  [ %s ] left until dawn  •  Clock %s",
+        FMDayFmt = "☀️ Daytime  •  [ %s ] left until nightfall  •  Clock %s",
+        FMActiveNow = "🌕 [ 5 / 5 ] ●●●●●  —  FULL MOON ACTIVE NOW!",
+        FMActiveSub = "🔥 Full Moon ends in: [ %s ] (At 05:00 AM)",
+        FMAdviceActive = "🧭 Rating: GOD SERVER! Head to Temple of Time / Mirage now!",
+        FMTonight = "🌕 [ 5 / 5 ] ●●●●●  —  Full Moon Tonight!",
+        FMTonightSub = "⏱️ Full Moon starts in: [ %s ] (At 18:00)",
+        FMAdviceTonight = "🧭 Rating: PRIME SERVER! Get ready for tonight's Full Moon!",
+        FMStageFmt = "%s [ %d / 5 ] %s  —  %s",
         FMOneNight = "1 Night Remaining!",
         FMTwoNights = "2 Nights Remaining",
         FMNightsFmt = "%d Nights Remaining",
-        FMRemMinsFmt = "⏱️ Time to Full Moon: [ %s ] (~%d min • %s)",
+        FMRemMinsFmt = "⏱️ Full Moon Arrival: [ %s ] (~%d min • %s)",
+        FMAdvice1 = "🧭 Rating: VERY CLOSE! Only 1 night left to wait",
+        FMAdvice2 = "🧭 Rating: Good server (~%d min until Full Moon)",
+        FMAdviceWaning = "🧭 Rating: Full Moon just passed — Server Hop recommended",
+        FMAdviceEarly = "🧭 Rating: Early cycle — Wait or Server Hop for 4/5+",
         FMRadarFull = "[5/5] Full Moon!",
         FMRadarRem = "[%d/5] %dN left",
         MoonNames = {
@@ -384,9 +400,6 @@ local Dict = {
         MastCats = {"Blox Fruit", "Gun", "Sword", "Melee"},
         DropMastMode = "Mastery Method",
         MastModes = {"Smart: Weaken with Melee & Finish", "Direct: Use Selected Weapon Only"},
-        DropMastTool = "Specific Weapon Mode",
-        AutoByCat = "Auto by Category",
-        BtnRefreshTools = "🔄 Refresh Fruits & Weapons List",
         SliderKillHP = "Target HP % to Switch & Finish (%)",
         TogFruitSkills = "Auto Use Fruit Skills (Z / X / C / V)",
         TogMastery = "🔥 Start Auto Mastery",
@@ -531,7 +544,9 @@ local Dict = {
         BtnCopyTT = "🎵 Copy TikTok Handle",
         NotifTitle = "GOJO × SUKUNA",
         NotifWelcome = "Loaded in 100% Pure English Mode! (@Hmodii33)",
-        NotifFM = "Full Moon [5/5] is active in this server!",
+        NotifFM = "🌕 Full Moon [5/5] is active in this server!",
+        NotifFMFound = "🎯 Found Full Moon server [%d/5] — Auto Hop stopped!",
+        NotifFMHopNext = "🔭 Current Moon [%d/5] — Hopping to next server...",
         NotifFruitFly = "Safe Sky-Flying to Fruit (%dm)...",
         NotifFruitArrived = "Arrived at spawned fruit!",
         NotifNoFruit = "No spawned or dropped fruit in this server right now!",
@@ -592,6 +607,7 @@ end
 -- ====================================================================
 local DefaultState = {
     Language = "AR",
+    AutoFullMoonHop = false,
     FlightSpeed = 295, HoverHeight = 16, SafeSkyFlight = true,
     SelectedBgPreset = "Classic", BgBrightness = 62,
     AutoFarmLevel = false, AutoNextSea = true, SmartAccountStats = true, AutoBuyAbilities = true,
@@ -628,7 +644,7 @@ for k, v in pairs(DefaultState) do State[k] = v end
 
 local ConfigReady, HasSavedConfig, SaveQueued = false, false, false
 local ConfigControls = {}
-local TransientKeys = {SelectedBossRaw = true, SelectedPlayer = true, SelectedIslandRaw = true, Spectating = true, WhiteScreen = true, AutoRaid = true}
+local TransientKeys = {SelectedBossRaw = true, SelectedPlayer = true, SelectedIslandRaw = true, Spectating = true, WhiteScreen = true, AutoRaid = true, AutoFullMoonHop = true}
 
 local function SaveConfig()
     if not ConfigReady or SaveQueued then return end
@@ -745,8 +761,19 @@ local function CopyText(txt)
     return false
 end
 
+local function PlayChime()
+    pcall(function()
+        local snd = Instance.new("Sound")
+        snd.SoundId = "rbxassetid://4590662766"
+        snd.Volume = 0.65
+        snd.Parent = Services.SoundService
+        snd:Play()
+        task.delay(2.5, function() if snd then snd:Destroy() end end)
+    end)
+end
+
 local NotifHolder = Instance.new("Frame")
-NotifHolder.Size, NotifHolder.Position, NotifHolder.BackgroundTransparency, NotifHolder.ZIndex, NotifHolder.Parent = UDim2.new(0, 290, 1, -20), UDim2.new(1, -305, 0, 10), 1, 80, ScreenGui
+NotifHolder.Size, NotifHolder.Position, NotifHolder.BackgroundTransparency, NotifHolder.ZIndex, NotifHolder.Parent = UDim2.new(0, 295, 1, -20), UDim2.new(1, -310, 0, 10), 1, 80, ScreenGui
 local NotifList = Instance.new("UIListLayout")
 NotifList.VerticalAlignment, NotifList.Padding, NotifList.Parent = Enum.VerticalAlignment.Bottom, UDim.new(0, 8), NotifHolder
 
@@ -818,7 +845,7 @@ local function FlyToSpawnedFruit()
 end
 
 -- ====================================================================
--- دوال الأسلحة والريس ونظام القمر والليالي المضبوط 100%
+-- دوال الأسلحة والريس ونظام القمر والليالي المتطور 100%
 -- ====================================================================
 local IgnoredTools = {["pilot helmet"] = true, ["awakening"] = true, ["last resort"] = true, ["agility"] = true, ["water body"] = true, ["heavenly blood"] = true, ["energy core"] = true, ["heightened senses"] = true, ["fishing rod"] = true, ["basic rod"] = true, ["gold rod"] = true, ["shark rod"] = true, ["shell rod"] = true}
 local MeleeKeywords = {"combat", "dark step", "electric", "water kung fu", "dragon breath", "superhuman", "death step", "sharkman", "electric claw", "dragon talon", "godhuman", "sanguine"}
@@ -896,14 +923,14 @@ end
 
 -- الدورة القمرية الرسمية في بلوكس فروت (8 أطوار مرتبة زمنياً من 1 إلى 8)
 local MoonCycleOrder = {
-    ["9709135895"] = {idx = 1, stage = 1, nights = 4}, -- New Moon (1/5)
-    ["9709150401"] = {idx = 2, stage = 2, nights = 3}, -- Waxing Crescent (2/5)
-    ["9709143733"] = {idx = 3, stage = 3, nights = 2}, -- First Quarter (3/5)
-    ["9709149052"] = {idx = 4, stage = 4, nights = 1}, -- Waxing Gibbous (4/5 - باقي ليلة واحدة)
-    ["9709149431"] = {idx = 5, stage = 5, nights = 0}, -- Full Moon (5/5 - فل مون!)
-    ["9709149680"] = {idx = 6, stage = 0, nights = 7}, -- Waning Gibbous (0/5 - 7 ليالي)
-    ["9709150086"] = {idx = 7, stage = 0, nights = 6}, -- Last Quarter (0/5 - 6 ليالي)
-    ["9709139597"] = {idx = 8, stage = 0, nights = 5}  -- Waning Crescent (0/5 - 5 ليالي)
+    ["9709135895"] = {idx = 1, stage = 1, nights = 4, emoji = "🌑"}, -- New Moon (1/5)
+    ["9709150401"] = {idx = 2, stage = 2, nights = 3, emoji = "🌒"}, -- Waxing Crescent (2/5)
+    ["9709143733"] = {idx = 3, stage = 3, nights = 2, emoji = "🌓"}, -- First Quarter (3/5)
+    ["9709149052"] = {idx = 4, stage = 4, nights = 1, emoji = "🌔"}, -- Waxing Gibbous (4/5 - باقي ليلة واحدة)
+    ["9709149431"] = {idx = 5, stage = 5, nights = 0, emoji = "🌕"}, -- Full Moon (5/5 - فل مون!)
+    ["9709149680"] = {idx = 6, stage = 0, nights = 7, emoji = "🌖"}, -- Waning Gibbous (0/5 - 7 ليالي)
+    ["9709150086"] = {idx = 7, stage = 0, nights = 6, emoji = "🌗"}, -- Last Quarter (0/5 - 6 ليالي)
+    ["9709139597"] = {idx = 8, stage = 0, nights = 5, emoji = "🌘"}  -- Waning Crescent (0/5 - 5 ليالي)
 }
 
 local MoonIdxToTex = {
@@ -912,27 +939,30 @@ local MoonIdxToTex = {
 }
 
 local MoonIdxToStage = {
-    [1] = {stage = 1, nights = 4},
-    [2] = {stage = 2, nights = 3},
-    [3] = {stage = 3, nights = 2},
-    [4] = {stage = 4, nights = 1},
-    [5] = {stage = 5, nights = 0},
-    [6] = {stage = 0, nights = 7},
-    [7] = {stage = 0, nights = 6},
-    [8] = {stage = 0, nights = 5}
+    [1] = {stage = 1, nights = 4, emoji = "🌑"},
+    [2] = {stage = 2, nights = 3, emoji = "🌒"},
+    [3] = {stage = 3, nights = 2, emoji = "🌓"},
+    [4] = {stage = 4, nights = 1, emoji = "🌔"},
+    [5] = {stage = 5, nights = 0, emoji = "🌕"},
+    [6] = {stage = 0, nights = 7, emoji = "🌖"},
+    [7] = {stage = 0, nights = 6, emoji = "🌗"},
+    [8] = {stage = 0, nights = 5, emoji = "🌘"}
 }
 
 local LastClockVal, LastClockTick, SecsPerGameHour = nil, nil, 60.0
 
 local function FindActiveSkyMoonId()
+    local primarySky = Services.Lighting:FindFirstChildOfClass("Sky")
+    if primarySky then
+        local id = tostring(primarySky.MoonTextureId):match("%d+")
+        if id and MoonCycleOrder[id] then return id end
+    end
     for _, parent in ipairs({Services.Lighting, workspace.CurrentCamera}) do
         if parent then
             for _, child in ipairs(parent:GetChildren()) do
                 if child:IsA("Sky") then
                     local id = tostring(child.MoonTextureId):match("%d+")
-                    if id and MoonCycleOrder[id] then
-                        return id
-                    end
+                    if id and MoonCycleOrder[id] then return id end
                 end
             end
         end
@@ -945,6 +975,19 @@ local function FormatDurationMMSS(totalSeconds)
     local mins = math.floor(s / 60)
     local secs = s % 60
     return string.format("%02d:%02d", mins, secs)
+end
+
+local function BuildLunarStrip(activeIdx)
+    local icons = {"🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"}
+    local out = {}
+    for i = 1, 8 do
+        if i == activeIdx then
+            table.insert(out, "[" .. icons[i] .. "]")
+        else
+            table.insert(out, icons[i])
+        end
+    end
+    return table.concat(out, " ")
 end
 
 local function GetFullMoonDetailed()
@@ -967,7 +1010,6 @@ local function GetFullMoonDetailed()
     local isNight = (nowClock >= 18 or nowClock < 5)
     local clockStr = string.format("%02d:%02d", math.floor(nowClock), math.floor((nowClock % 1) * 60))
 
-    -- الوقت المتبقي لنهاية الليلة الحالية (05:00) أو لبداية الليلة القادمة (18:00)
     local hoursToTransition = isNight and ((nowClock >= 18) and ((24 - nowClock) + 5) or (5 - nowClock)) or (18 - nowClock)
     local secsToTransition = hoursToTransition * SecsPerGameHour
     local timerMMSS = FormatDurationMMSS(secsToTransition)
@@ -976,11 +1018,10 @@ local function GetFullMoonDetailed()
     local texId = FindActiveSkyMoonId()
     local rawMoon = texId and MoonCycleOrder[texId]
     if not rawMoon then
-        return L("FMUnknown"), nightLine, L("FMTotalCalc"), 0, false, "..."
+        return L("FMUnknown"), nightLine, L("FMTotalCalc"), L("FMAdviceInit"), "🌑 🌒 🌓 🌔 🌕 🌖 🌗 🌘", 0, false, "..."
     end
 
-    -- تصحيح انتقال القمر عند الساعة 12:00 ظهراً في بلوكس فروت:
-    -- بين 05:00 و 12:00، سماء اللعبة ما زالت تعرض قمر الليلة الماضية، وسيتقدم طور واحد عند 12:00 ظهراً!
+    -- تصحيح انتقال القمر عند الساعة 12:00 ظهراً في بلوكس فروت
     local effectiveIdx = rawMoon.idx
     if nowClock >= 5 and nowClock < 12 then
         effectiveIdx = (rawMoon.idx % 8) + 1
@@ -990,36 +1031,36 @@ local function GetFullMoonDetailed()
     local effectiveTexId = MoonIdxToTex[effectiveIdx]
     local stage = effectiveInfo.stage
     local nightsLeft = effectiveInfo.nights
+    local moonEmoji = effectiveInfo.emoji
+    local lunarStrip = BuildLunarStrip(effectiveIdx)
     local dots = string.rep("●", stage) .. string.rep("○", 5 - stage)
 
-    local stageLine, totalLine, isFullMoonNow
+    local stageLine, totalLine, adviceLine, isFullMoonNow
 
     if stage == 5 then
         if isNight then
-            stageLine = string.format(L("FMActiveNow"), dots)
+            stageLine = L("FMActiveNow")
             totalLine = string.format(L("FMActiveSub"), timerMMSS)
+            adviceLine = L("FMAdviceActive")
             isFullMoonNow = true
         else
-            -- الفل مون يبدأ الليلة عند الساعة 18:00
             local secsToFMStart = (18 - nowClock) * SecsPerGameHour
-            stageLine = string.format(L("FMTonight"), dots)
+            stageLine = L("FMTonight")
             totalLine = string.format(L("FMTonightSub"), FormatDurationMMSS(secsToFMStart))
+            adviceLine = L("FMAdviceTonight")
             isFullMoonNow = false
         end
     else
         local remText = (nightsLeft == 1 and L("FMOneNight"))
             or (nightsLeft == 2 and L("FMTwoNights"))
             or string.format(L("FMNightsFmt"), nightsLeft)
-        stageLine = string.format(L("FMStageFmt"), stage, dots, remText)
+        stageLine = string.format(L("FMStageFmt"), moonEmoji, stage, dots, remText)
 
-        -- الحساب الدقيق للوقت المتبقي حتى الساعة 18:00 من ليلة الفل مون
         local hoursToFMStart
         if isNight then
-            -- الليلة الحالية ليست فل مون؛ الفل مون يبدأ بعد (nightsLeft) ليلة عند الساعة 18:00
             local hoursToTomorrow18 = (nowClock >= 18) and ((24 - nowClock) + 18) or (18 - nowClock)
             hoursToFMStart = hoursToTomorrow18 + ((nightsLeft - 1) * 24)
         else
-            -- نهار: tonight هو فعلاً الطور effectiveIdx، والفل مون بعد nightsLeft يوم عند 18:00
             hoursToFMStart = (18 - nowClock) + (nightsLeft * 24)
         end
 
@@ -1027,11 +1068,21 @@ local function GetFullMoonDetailed()
         local minsToFM = math.max(1, math.ceil(secsToFMStart / 60))
         local phaseName = Dict[CurrentLang].MoonNames[effectiveTexId] or ""
         totalLine = string.format(L("FMRemMinsFmt"), FormatDurationMMSS(secsToFMStart), minsToFM, phaseName)
+
+        if nightsLeft == 1 then
+            adviceLine = L("FMAdvice1")
+        elseif nightsLeft <= 3 then
+            adviceLine = string.format(L("FMAdvice2"), minsToFM)
+        elseif effectiveIdx >= 6 then
+            adviceLine = L("FMAdviceWaning")
+        else
+            adviceLine = L("FMAdviceEarly")
+        end
         isFullMoonNow = false
     end
 
     local shortRadar = (nightsLeft == 0) and L("FMRadarFull") or string.format(L("FMRadarRem"), stage, nightsLeft)
-    return stageLine, nightLine, totalLine, stage, isFullMoonNow, shortRadar
+    return stageLine, nightLine, totalLine, adviceLine, lunarStrip, stage, isFullMoonNow, shortRadar
 end
 
 local function ServerHop(lowPlayersOnly)
@@ -1335,7 +1386,7 @@ local function DisableConflictingFarms(exceptKey)
 end
 
 -- ====================================================================
--- بناء الواجهة الرئيسية باللغة المختارة (صفر حروف مختلطة)
+-- بناء الواجهة الرئيسية باللغة المختارة
 -- ====================================================================
 local HubRoot = nil
 local UIRefs = {}
@@ -1660,7 +1711,7 @@ local function BuildMainHub(selectedLang)
     local CreditsPage  = UI.CreateTab("Credits", "👑", 8)
 
     -- ====================================================================
-    -- [ 1. HOME TAB ]
+    -- [ 1. HOME TAB - مع بطاقة الليالي والفل مون المطورة بالكامل ]
     -- ====================================================================
     local ProfileCard = Instance.new("Frame")
     ProfileCard.Size, ProfileCard.BackgroundColor3, ProfileCard.BackgroundTransparency, ProfileCard.ZIndex, ProfileCard.Parent = UDim2.new(1, -6, 0, 74), Color3.fromRGB(12, 12, 16), 0.35, 10, HomePage
@@ -1677,24 +1728,35 @@ local function BuildMainHub(selectedLang)
 
     UI.Section(HomePage, L("SecFullMoon"))
     local FullMoonCard = Instance.new("Frame")
-    FullMoonCard.Size, FullMoonCard.BackgroundColor3, FullMoonCard.BackgroundTransparency, FullMoonCard.ZIndex, FullMoonCard.Parent = UDim2.new(1, -6, 0, 88), Color3.fromRGB(12, 12, 16), 0.24, 10, HomePage
-    Corner(FullMoonCard, 8) Stroke(FullMoonCard, 1.2, Color3.fromRGB(255, 255, 255), 0.45)
+    FullMoonCard.Size, FullMoonCard.BackgroundColor3, FullMoonCard.BackgroundTransparency, FullMoonCard.ZIndex, FullMoonCard.Parent = UDim2.new(1, -6, 0, 128), Color3.fromRGB(12, 12, 16), 0.2, 10, HomePage
+    Corner(FullMoonCard, 9) Stroke(FullMoonCard, 1.3, Color3.fromRGB(255, 255, 255), 0.4)
 
     local FMStageLbl = Instance.new("TextLabel")
-    FMStageLbl.Size, FMStageLbl.Position, FMStageLbl.BackgroundTransparency, FMStageLbl.Text, FMStageLbl.Font, FMStageLbl.TextSize, FMStageLbl.TextColor3, FMStageLbl.TextXAlignment, FMStageLbl.ZIndex, FMStageLbl.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 10, 0, 6), 1, L("FMChecking"), Enum.Font.GothamBlack, 11.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 11, FullMoonCard
+    FMStageLbl.Size, FMStageLbl.Position, FMStageLbl.BackgroundTransparency, FMStageLbl.Text, FMStageLbl.Font, FMStageLbl.TextSize, FMStageLbl.TextColor3, FMStageLbl.TextXAlignment, FMStageLbl.ZIndex, FMStageLbl.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 10, 0, 6), 1, L("FMChecking"), Enum.Font.GothamBlack, 12, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 11, FullMoonCard
+
+    local FMLunarStripLbl = Instance.new("TextLabel")
+    FMLunarStripLbl.Size, FMLunarStripLbl.Position, FMLunarStripLbl.BackgroundColor3, FMLunarStripLbl.BackgroundTransparency, FMLunarStripLbl.Text, FMLunarStripLbl.Font, FMLunarStripLbl.TextSize, FMLunarStripLbl.TextColor3, FMLunarStripLbl.ZIndex, FMLunarStripLbl.Parent = UDim2.new(1, -20, 0, 22), UDim2.new(0, 10, 0, 28), Color3.fromRGB(20, 20, 26), 0.3, "🌑 🌒 🌓 🌔 🌕 🌖 🌗 🌘", Enum.Font.GothamBold, 11, Color3.fromRGB(245, 245, 250), 11, FullMoonCard
+    Corner(FMLunarStripLbl, 5)
 
     local FMBarBg = Instance.new("Frame")
-    FMBarBg.Size, FMBarBg.Position, FMBarBg.BackgroundColor3, FMBarBg.BorderSizePixel, FMBarBg.ZIndex, FMBarBg.Parent = UDim2.new(1, -20, 0, 7), UDim2.new(0, 10, 0, 29), Color3.fromRGB(34, 34, 42), 0, 11, FullMoonCard
-    Corner(FMBarBg, 4)
+    FMBarBg.Size, FMBarBg.Position, FMBarBg.BackgroundColor3, FMBarBg.BorderSizePixel, FMBarBg.ZIndex, FMBarBg.Parent = UDim2.new(1, -20, 0, 6), UDim2.new(0, 10, 0, 54), Color3.fromRGB(34, 34, 42), 0, 11, FullMoonCard
+    Corner(FMBarBg, 3)
     local FMBarFill = Instance.new("Frame")
     FMBarFill.Size, FMBarFill.BackgroundColor3, FMBarFill.BorderSizePixel, FMBarFill.ZIndex, FMBarFill.Parent = UDim2.new(0, 0, 1, 0), Color3.fromRGB(255, 255, 255), 0, 12, FMBarBg
-    Corner(FMBarFill, 4)
+    Corner(FMBarFill, 3)
 
     local FMNightTimerLbl = Instance.new("TextLabel")
-    FMNightTimerLbl.Size, FMNightTimerLbl.Position, FMNightTimerLbl.BackgroundTransparency, FMNightTimerLbl.Text, FMNightTimerLbl.Font, FMNightTimerLbl.TextSize, FMNightTimerLbl.TextColor3, FMNightTimerLbl.TextXAlignment, FMNightTimerLbl.ZIndex, FMNightTimerLbl.Parent = UDim2.new(1, -20, 0, 18), UDim2.new(0, 10, 0, 41), 1, L("FMNightInit"), Enum.Font.GothamBold, 11, Color3.fromRGB(235, 235, 242), Enum.TextXAlignment.Left, 11, FullMoonCard
+    FMNightTimerLbl.Size, FMNightTimerLbl.Position, FMNightTimerLbl.BackgroundTransparency, FMNightTimerLbl.Text, FMNightTimerLbl.Font, FMNightTimerLbl.TextSize, FMNightTimerLbl.TextColor3, FMNightTimerLbl.TextXAlignment, FMNightTimerLbl.ZIndex, FMNightTimerLbl.Parent = UDim2.new(1, -20, 0, 18), UDim2.new(0, 10, 0, 64), 1, L("FMNightInit"), Enum.Font.GothamBold, 10.8, Color3.fromRGB(238, 238, 245), Enum.TextXAlignment.Left, 11, FullMoonCard
 
     local FMTotalTimerLbl = Instance.new("TextLabel")
-    FMTotalTimerLbl.Size, FMTotalTimerLbl.Position, FMTotalTimerLbl.BackgroundTransparency, FMTotalTimerLbl.Text, FMTotalTimerLbl.Font, FMTotalTimerLbl.TextSize, FMTotalTimerLbl.TextColor3, FMTotalTimerLbl.TextXAlignment, FMTotalTimerLbl.ZIndex, FMTotalTimerLbl.Parent = UDim2.new(1, -20, 0, 18), UDim2.new(0, 10, 0, 62), 1, L("FMTotalInit"), Enum.Font.GothamMedium, 10.5, Color3.fromRGB(195, 195, 205), Enum.TextXAlignment.Left, 11, FullMoonCard
+    FMTotalTimerLbl.Size, FMTotalTimerLbl.Position, FMTotalTimerLbl.BackgroundTransparency, FMTotalTimerLbl.Text, FMTotalTimerLbl.Font, FMTotalTimerLbl.TextSize, FMTotalTimerLbl.TextColor3, FMTotalTimerLbl.TextXAlignment, FMTotalTimerLbl.ZIndex, FMTotalTimerLbl.Parent = UDim2.new(1, -20, 0, 18), UDim2.new(0, 10, 0, 83), 1, L("FMTotalInit"), Enum.Font.GothamMedium, 10.5, Color3.fromRGB(205, 205, 215), Enum.TextXAlignment.Left, 11, FullMoonCard
+
+    local FMAdviceLbl = Instance.new("TextLabel")
+    FMAdviceLbl.Size, FMAdviceLbl.Position, FMAdviceLbl.BackgroundTransparency, FMAdviceLbl.Text, FMAdviceLbl.Font, FMAdviceLbl.TextSize, FMAdviceLbl.TextColor3, FMAdviceLbl.TextXAlignment, FMAdviceLbl.ZIndex, FMAdviceLbl.Parent = UDim2.new(1, -20, 0, 18), UDim2.new(0, 10, 0, 103), 1, L("FMAdviceInit"), Enum.Font.GothamBold, 10.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 11, FullMoonCard
+
+    UIRefs.SetAutoFMHopToggle = UI.Toggle(HomePage, L("TogAutoFMHop"), false, function(v)
+        State.AutoFullMoonHop = v
+    end, "AutoFullMoonHop")
 
     UI.Button(HomePage, L("BtnFlyFruit"), FlyToSpawnedFruit)
 
@@ -1705,7 +1767,7 @@ local function BuildMainHub(selectedLang)
     local RadarLbl4 = UI.InfoLabel(HomePage, "...")
 
     UIRefs.DataLbl, UIRefs.PerfLbl = DataLbl, PerfLbl
-    UIRefs.FMStageLbl, UIRefs.FMBarFill, UIRefs.FMNightTimerLbl, UIRefs.FMTotalTimerLbl = FMStageLbl, FMBarFill, FMNightTimerLbl, FMTotalTimerLbl
+    UIRefs.FMStageLbl, UIRefs.FMLunarStripLbl, UIRefs.FMBarFill, UIRefs.FMNightTimerLbl, UIRefs.FMTotalTimerLbl, UIRefs.FMAdviceLbl = FMStageLbl, FMLunarStripLbl, FMBarFill, FMNightTimerLbl, FMTotalTimerLbl, FMAdviceLbl
     UIRefs.RadarLbl1, UIRefs.RadarLbl2, UIRefs.RadarLbl3, UIRefs.RadarLbl4 = RadarLbl1, RadarLbl2, RadarLbl3, RadarLbl4
 
     UI.Section(HomePage, L("SecHop"))
@@ -2124,7 +2186,6 @@ local function BuildMainHub(selectedLang)
     end)
 
     UI.Section(SettingsPage, L("SecPerf"))
-    -- تم إصلاح RemoveFog حتى لا يغير ClockTime فيبقى مؤقت الفل مون مضبوطاً 100%
     UI.Toggle(SettingsPage, L("TogFullbright"), false, function(v)
         State.RemoveFog = v
         Services.Lighting.FogEnd = v and 100000 or 2500
@@ -2156,159 +2217,211 @@ local function BuildMainHub(selectedLang)
 end
 
 -- ====================================================================
--- شاشة اختيار اللغة الترحيبية بصورة غوجو عند بدء السكربت (Gojo Splash)
+-- شاشة اختيار اللغة الترحيبية بصورة غوجو (واضحة وممركزة 100%)
 -- ====================================================================
 local function ShowLanguageSplash()
-    local SplashOverlay = Instance.new("Frame")
-    SplashOverlay.Name = "GojoLanguageSplash"
-    SplashOverlay.Size = UDim2.new(0, 0, 0, 0)
-    SplashOverlay.Position = UDim2.new(0.5, -215, 0.5, -145)
-    SplashOverlay.BackgroundColor3 = Color3.fromRGB(10, 10, 13)
-    SplashOverlay.ClipsDescendants = true
-    SplashOverlay.ZIndex = 50
-    SplashOverlay.Parent = ScreenGui
-    Corner(SplashOverlay, 16)
+    local Backdrop = Instance.new("Frame")
+    Backdrop.Name = "GojoSplashBackdrop"
+    Backdrop.Size = UDim2.new(1, 0, 1, 0)
+    Backdrop.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    Backdrop.BackgroundTransparency = 0.45
+    Backdrop.BorderSizePixel = 0
+    Backdrop.ZIndex = 49
+    Backdrop.Parent = ScreenGui
 
-    local SplashStroke = Stroke(SplashOverlay, 2.2, Color3.fromRGB(255, 255, 255), 0)
+    local SplashCard = Instance.new("Frame")
+    SplashCard.Name = "GojoLanguageSplash"
+    SplashCard.AnchorPoint = Vector2.new(0.5, 0.5)
+    SplashCard.Position = UDim2.new(0.5, 0, 0.5, 0)
+    SplashCard.Size = UDim2.new(0, 0, 0, 0)
+    SplashCard.BackgroundColor3 = Color3.fromRGB(10, 10, 14)
+    SplashCard.ClipsDescendants = true
+    SplashCard.ZIndex = 50
+    SplashCard.Parent = ScreenGui
+    Corner(SplashCard, 18)
+
+    local SplashStroke = Stroke(SplashCard, 2.5, Color3.fromRGB(255, 255, 255), 0)
     local SplashGrad = Instance.new("UIGradient")
     SplashGrad.Color = ColorSequence.new({
         ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(70, 70, 80)),
+        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(75, 75, 85)),
         ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))
     })
     SplashGrad.Parent = SplashStroke
 
-    local GojoSplashBg = Instance.new("ImageLabel")
-    GojoSplashBg.Size = UDim2.new(1, 0, 1, 0)
-    GojoSplashBg.BackgroundTransparency = 1
-    GojoSplashBg.Image = "rbxthumb://type=Asset&id=" .. Config.SplashGojoId .. "&w=420&h=420"
-    GojoSplashBg.ScaleType = Enum.ScaleType.Crop
-    GojoSplashBg.ImageTransparency = 0.12
-    GojoSplashBg.ZIndex = 51
-    GojoSplashBg.Parent = SplashOverlay
+    -- بنر صورة غوجو العلوي الواضح بدون تغطية
+    local GojoBanner = Instance.new("Frame")
+    GojoBanner.Size = UDim2.new(1, 0, 0, 138)
+    GojoBanner.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+    GojoBanner.BorderSizePixel = 0
+    GojoBanner.ClipsDescendants = true
+    GojoBanner.ZIndex = 51
+    GojoBanner.Parent = SplashCard
 
-    local SplashShade = Instance.new("Frame")
-    SplashShade.Size = UDim2.new(1, 0, 1, 0)
-    SplashShade.BackgroundColor3 = Color3.fromRGB(8, 8, 12)
-    SplashShade.BackgroundTransparency = 0.42
-    SplashShade.BorderSizePixel = 0
-    SplashShade.ZIndex = 52
-    SplashShade.Parent = SplashOverlay
+    local GojoArt = Instance.new("ImageLabel")
+    GojoArt.Size = UDim2.new(1, 0, 1.25, 0)
+    GojoArt.Position = UDim2.new(0, 0, -0.08, 0)
+    GojoArt.BackgroundTransparency = 1
+    GojoArt.Image = "rbxthumb://type=Asset&id=" .. Config.SplashGojoId .. "&w=420&h=420"
+    GojoArt.ScaleType = Enum.ScaleType.Crop
+    GojoArt.ZIndex = 52
+    GojoArt.Parent = GojoBanner
 
-    local TopBadge = Instance.new("TextLabel")
-    TopBadge.Size = UDim2.new(1, -24, 0, 24)
-    TopBadge.Position = UDim2.new(0, 12, 0, 18)
-    TopBadge.BackgroundTransparency = 1
-    TopBadge.Text = "❖  GOJO × SUKUNA  |  BLOX FRUITS  ❖"
-    TopBadge.Font = Enum.Font.GothamBlack
-    TopBadge.TextSize = 13
-    TopBadge.TextColor3 = Color3.fromRGB(255, 255, 255)
-    TopBadge.ZIndex = 53
-    TopBadge.Parent = SplashOverlay
+    local BannerGradient = Instance.new("Frame")
+    BannerGradient.Size = UDim2.new(1, 0, 1, 0)
+    BannerGradient.BackgroundColor3 = Color3.fromRGB(10, 10, 14)
+    BannerGradient.BorderSizePixel = 0
+    BannerGradient.ZIndex = 53
+    BannerGradient.Parent = GojoBanner
+    local FadeGrad = Instance.new("UIGradient")
+    FadeGrad.Rotation = 90
+    FadeGrad.Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 0.78),
+        NumberSequenceKeypoint.new(0.65, 0.45),
+        NumberSequenceKeypoint.new(1, 0.0)
+    })
+    FadeGrad.Parent = BannerGradient
 
-    local PromptAr = Instance.new("TextLabel")
-    PromptAr.Size = UDim2.new(1, -24, 0, 26)
-    PromptAr.Position = UDim2.new(0, 12, 0, 56)
-    PromptAr.BackgroundTransparency = 1
-    PromptAr.Text = "اختر لغة السكربت المفضلة"
-    PromptAr.Font = Enum.Font.GothamBlack
-    PromptAr.TextSize = 17
-    PromptAr.TextColor3 = Color3.fromRGB(255, 255, 255)
-    PromptAr.ZIndex = 53
-    PromptAr.Parent = SplashOverlay
+    local TopPill = Instance.new("TextLabel")
+    TopPill.AnchorPoint = Vector2.new(0.5, 0)
+    TopPill.Position = UDim2.new(0.5, 0, 0, 10)
+    TopPill.Size = UDim2.new(0, 265, 0, 24)
+    TopPill.BackgroundColor3 = Color3.fromRGB(10, 10, 14)
+    TopPill.BackgroundTransparency = 0.2
+    TopPill.Text = "❖  GOJO × SUKUNA  |  BLOX FRUITS  ❖"
+    TopPill.Font = Enum.Font.GothamBlack
+    TopPill.TextSize = 11
+    TopPill.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TopPill.ZIndex = 54
+    TopPill.Parent = GojoBanner
+    Corner(TopPill, 12)
+    Stroke(TopPill, 1, Color3.fromRGB(255, 255, 255), 0.35)
 
-    local PromptEn = Instance.new("TextLabel")
-    PromptEn.Size = UDim2.new(1, -24, 0, 20)
-    PromptEn.Position = UDim2.new(0, 12, 0, 84)
-    PromptEn.BackgroundTransparency = 1
-    PromptEn.Text = "Choose Your Preferred Script Language"
-    PromptEn.Font = Enum.Font.GothamBold
-    PromptEn.TextSize = 12
-    PromptEn.TextColor3 = Color3.fromRGB(215, 215, 225)
-    PromptEn.ZIndex = 53
-    PromptEn.Parent = SplashOverlay
+    local TitleAr = Instance.new("TextLabel")
+    TitleAr.Size = UDim2.new(1, -24, 0, 26)
+    TitleAr.Position = UDim2.new(0, 12, 0, 134)
+    TitleAr.BackgroundTransparency = 1
+    TitleAr.Text = "اختر لغة السكربت للبدء"
+    TitleAr.Font = Enum.Font.GothamBlack
+    TitleAr.TextSize = 17
+    TitleAr.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TitleAr.ZIndex = 54
+    TitleAr.Parent = SplashCard
 
-    local function MakeLangBtn(titleTxt, subTxt, posX)
-        local Btn = Instance.new("TextButton")
-        Btn.Size = UDim2.new(0, 178, 0, 74)
-        Btn.Position = UDim2.new(0, posX, 0, 126)
-        Btn.BackgroundColor3 = Color3.fromRGB(16, 16, 22)
-        Btn.BackgroundTransparency = 0.14
-        Btn.Text = ""
-        Btn.AutoButtonColor = false
-        Btn.ZIndex = 54
-        Btn.Parent = SplashOverlay
-        Corner(Btn, 12)
-        local st = Stroke(Btn, 1.5, Color3.fromRGB(255, 255, 255), 0.35)
+    local TitleEn = Instance.new("TextLabel")
+    TitleEn.Size = UDim2.new(1, -24, 0, 18)
+    TitleEn.Position = UDim2.new(0, 12, 0, 160)
+    TitleEn.BackgroundTransparency = 1
+    TitleEn.Text = "Select Script Language to Continue"
+    TitleEn.Font = Enum.Font.GothamBold
+    TitleEn.TextSize = 11.5
+    TitleEn.TextColor3 = Color3.fromRGB(190, 190, 200)
+    TitleEn.ZIndex = 54
+    TitleEn.Parent = SplashCard
 
-        local MainT = Instance.new("TextLabel")
-        MainT.Size = UDim2.new(1, -10, 0, 30)
-        MainT.Position = UDim2.new(0, 5, 0, 12)
-        MainT.BackgroundTransparency = 1
-        MainT.Text = titleTxt
-        MainT.Font = Enum.Font.GothamBlack
-        MainT.TextSize = 16
-        MainT.TextColor3 = Color3.fromRGB(255, 255, 255)
-        MainT.ZIndex = 55
-        MainT.Parent = Btn
+    local function MakeChoiceCard(badgeTxt, mainTxt, subTxt, actionTxt, posX)
+        local CardBtn = Instance.new("TextButton")
+        CardBtn.Size = UDim2.new(0, 192, 0, 114)
+        CardBtn.Position = UDim2.new(0, posX, 0, 188)
+        CardBtn.BackgroundColor3 = Color3.fromRGB(18, 18, 24)
+        CardBtn.Text = ""
+        CardBtn.AutoButtonColor = false
+        CardBtn.ZIndex = 55
+        CardBtn.Parent = SplashCard
+        Corner(CardBtn, 12)
+        local CardStroke = Stroke(CardBtn, 1.8, Color3.fromRGB(255, 255, 255), 0.3)
 
-        local SubT = Instance.new("TextLabel")
-        SubT.Size = UDim2.new(1, -10, 0, 18)
-        SubT.Position = UDim2.new(0, 5, 0, 44)
-        SubT.BackgroundTransparency = 1
-        SubT.Text = subTxt
-        SubT.Font = Enum.Font.GothamMedium
-        SubT.TextSize = 10.5
-        SubT.TextColor3 = Color3.fromRGB(195, 195, 205)
-        SubT.ZIndex = 55
-        SubT.Parent = Btn
+        local Badge = Instance.new("TextLabel")
+        Badge.AnchorPoint = Vector2.new(0.5, 0)
+        Badge.Position = UDim2.new(0.5, 0, 0, 10)
+        Badge.Size = UDim2.new(0, 56, 0, 22)
+        Badge.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        Badge.Text = badgeTxt
+        Badge.Font = Enum.Font.GothamBlack
+        Badge.TextSize = 11
+        Badge.TextColor3 = Color3.fromRGB(10, 10, 14)
+        Badge.ZIndex = 56
+        Badge.Parent = CardBtn
+        Corner(Badge, 6)
 
-        Btn.MouseEnter:Connect(function()
-            Services.TweenService:Create(Btn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(255, 255, 255), BackgroundTransparency = 0.05}):Play()
-            MainT.TextColor3 = Color3.fromRGB(10, 10, 12)
-            SubT.TextColor3 = Color3.fromRGB(45, 45, 55)
-            st.Transparency = 0
+        local MainLbl = Instance.new("TextLabel")
+        MainLbl.Size = UDim2.new(1, -12, 0, 26)
+        MainLbl.Position = UDim2.new(0, 6, 0, 36)
+        MainLbl.BackgroundTransparency = 1
+        MainLbl.Text = mainTxt
+        MainLbl.Font = Enum.Font.GothamBlack
+        MainLbl.TextSize = 17
+        MainLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+        MainLbl.ZIndex = 56
+        MainLbl.Parent = CardBtn
+
+        local SubLbl = Instance.new("TextLabel")
+        SubLbl.Size = UDim2.new(1, -12, 0, 16)
+        SubLbl.Position = UDim2.new(0, 6, 0, 62)
+        SubLbl.BackgroundTransparency = 1
+        SubLbl.Text = subTxt
+        SubLbl.Font = Enum.Font.GothamMedium
+        SubLbl.TextSize = 10
+        SubLbl.TextColor3 = Color3.fromRGB(185, 185, 195)
+        SubLbl.ZIndex = 56
+        SubLbl.Parent = CardBtn
+
+        local ActionPill = Instance.new("TextLabel")
+        ActionPill.AnchorPoint = Vector2.new(0.5, 0)
+        ActionPill.Position = UDim2.new(0.5, 0, 0, 84)
+        ActionPill.Size = UDim2.new(1, -24, 0, 22)
+        ActionPill.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        ActionPill.Text = actionTxt
+        ActionPill.Font = Enum.Font.GothamBlack
+        ActionPill.TextSize = 11
+        ActionPill.TextColor3 = Color3.fromRGB(10, 10, 14)
+        ActionPill.ZIndex = 56
+        ActionPill.Parent = CardBtn
+        Corner(ActionPill, 6)
+
+        CardBtn.MouseEnter:Connect(function()
+            Services.TweenService:Create(CardBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(28, 28, 36)}):Play()
+            CardStroke.Transparency = 0
         end)
-        Btn.MouseLeave:Connect(function()
-            Services.TweenService:Create(Btn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(16, 16, 22), BackgroundTransparency = 0.14}):Play()
-            MainT.TextColor3 = Color3.fromRGB(255, 255, 255)
-            SubT.TextColor3 = Color3.fromRGB(195, 195, 205)
-            st.Transparency = 0.35
+        CardBtn.MouseLeave:Connect(function()
+            Services.TweenService:Create(CardBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(18, 18, 24)}):Play()
+            CardStroke.Transparency = 0.3
         end)
-        return Btn
+        return CardBtn
     end
 
-    local ArabicBtn = MakeLangBtn("العربية", "واجهة عربية بالكامل", 26)
-    local EnglishBtn = MakeLangBtn("English", "100% English Interface", 226)
+    local ArabicBtn = MakeChoiceCard("عربي", "العربية", "واجهة عربية بالكامل", "اختيار العربية ➔", 22)
+    local EnglishBtn = MakeChoiceCard("EN", "English", "100% English Interface", "SELECT ENGLISH ➔", 236)
 
     local FooterCredit = Instance.new("TextLabel")
     FooterCredit.Size = UDim2.new(1, -24, 0, 18)
-    FooterCredit.Position = UDim2.new(0, 12, 1, -28)
+    FooterCredit.Position = UDim2.new(0, 12, 1, -24)
     FooterCredit.BackgroundTransparency = 1
-    FooterCredit.Text = "BY @" .. Config.RobloxUser .. "  •  " .. Config.TikTokHandle
+    FooterCredit.Text = "DEVELOPED BY @" .. Config.RobloxUser .. "  •  " .. Config.TikTokHandle
     FooterCredit.Font = Enum.Font.GothamBold
-    FooterCredit.TextSize = 10.5
-    FooterCredit.TextColor3 = Color3.fromRGB(185, 185, 195)
-    FooterCredit.ZIndex = 53
-    FooterCredit.Parent = SplashOverlay
+    FooterCredit.TextSize = 10
+    FooterCredit.TextColor3 = Color3.fromRGB(165, 165, 175)
+    FooterCredit.ZIndex = 54
+    FooterCredit.Parent = SplashCard
 
     task.spawn(function()
-        while SplashOverlay and SplashOverlay.Parent do
+        while SplashCard and SplashCard.Parent do
             SplashGrad.Rotation = (SplashGrad.Rotation + 2.2) % 360
             task.wait(0.03)
         end
     end)
 
-    Services.TweenService:Create(SplashOverlay, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = UDim2.new(0, 430, 0, 265)}):Play()
+    Services.TweenService:Create(SplashCard, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = UDim2.new(0, 450, 0, 336)}):Play()
 
     local chosen = false
     local function ChooseLanguage(langCode)
         if chosen then return end
         chosen = true
-        local tw = Services.TweenService:Create(SplashOverlay, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Size = UDim2.new(0, 0, 0, 0)})
+        local tw = Services.TweenService:Create(SplashCard, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Size = UDim2.new(0, 0, 0, 0)})
         tw:Play()
         tw.Completed:Wait()
-        SplashOverlay:Destroy()
+        if Backdrop then Backdrop:Destroy() end
+        SplashCard:Destroy()
         ConfigReady = true
         BuildMainHub(langCode)
         Notify(L("NotifWelcome"), 4)
@@ -2319,10 +2432,10 @@ local function ShowLanguageSplash()
 end
 
 -- ====================================================================
--- حلقة تحديث الرادار والفل مون الحية (تعمل باستمرار مع الواجهة)
+-- حلقة تحديث الرادار والفل مون الحية + البحث التلقائي عن سيرفر فل مون
 -- ====================================================================
 task.spawn(function()
-    local last, frames, FullMoonAlerted = tick(), 0, false
+    local last, frames, FullMoonAlerted, HopCheckStarted = tick(), 0, false, nil
     table.insert(Connections, Services.RunService.RenderStepped:Connect(function()
         frames = frames + 1
         if tick() - last >= 1 then
@@ -2345,17 +2458,41 @@ task.spawn(function()
                 end
             end)
 
-            local stageLine, nightLine, totalLine, stageNum, isFullMoonNow, shortRadar = GetFullMoonDetailed()
+            local stageLine, nightLine, totalLine, adviceLine, lunarStrip, stageNum, isFullMoonNow, shortRadar = GetFullMoonDetailed()
             UIRefs.FMStageLbl.Text = stageLine
+            UIRefs.FMLunarStripLbl.Text = lunarStrip
             UIRefs.FMNightTimerLbl.Text = nightLine
             UIRefs.FMTotalTimerLbl.Text = totalLine
+            UIRefs.FMAdviceLbl.Text = adviceLine
             UIRefs.FMBarFill.Size = UDim2.new(math.clamp(stageNum / 5, 0, 1), 0, 1, 0)
 
             if isFullMoonNow and not FullMoonAlerted then
                 FullMoonAlerted = true
+                PlayChime()
                 Notify(L("NotifFM"), 6)
             elseif not isFullMoonNow then
                 FullMoonAlerted = false
+            end
+
+            -- منطق البحث التلقائي عن سيرفر فل مون (4/5 أو 5/5)
+            if State.AutoFullMoonHop then
+                if stageNum >= 4 then
+                    State.AutoFullMoonHop = false
+                    HopCheckStarted = nil
+                    if UIRefs.SetAutoFMHopToggle then UIRefs.SetAutoFMHopToggle(false) end
+                    PlayChime()
+                    Notify(string.format(L("NotifFMFound"), stageNum), 6)
+                else
+                    if not HopCheckStarted then
+                        HopCheckStarted = tick()
+                        Notify(string.format(L("NotifFMHopNext"), stageNum), 3)
+                    elseif tick() - HopCheckStarted >= 3.2 then
+                        HopCheckStarted = tick() + 99
+                        ServerHop(false)
+                    end
+                end
+            else
+                HopCheckStarted = nil
             end
 
             local fruitObj = FindSpawnedFruit()
