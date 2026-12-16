@@ -1,6 +1,6 @@
 --[[
     ====================================================================
-      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V7.8 FULL)
+      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V7.9 FULL)
       Owner & Developer: Mohammed
       Roblox: @Hmodii33  |  TikTok: @im_zinger
       Discord: https://discord.gg/mVVx48aTKb
@@ -8,9 +8,9 @@
 ]]
 
 local Config = {
-    Title = "GOJO × SUKUNA  |  BLOX FRUITS V7.8",
+    Title = "GOJO × SUKUNA  |  BLOX FRUITS V7.9",
     ToggleKey = Enum.KeyCode.RightControl,
-    SaveFileName = "GojoSukuna_BF_V78_Config.json",
+    SaveFileName = "GojoSukuna_BF_V79_Config.json",
     OwnerName = "Mohammed",
     RobloxUser = "Hmodii33",
     TikTokHandle = "@im_zinger",
@@ -99,7 +99,7 @@ do
     HeaderBadge.Size, HeaderBadge.Position, HeaderBadge.BackgroundColor3, HeaderBadge.BackgroundTransparency, HeaderBadge.ZIndex, HeaderBadge.Parent = UDim2.new(0, 260, 0, 26), UDim2.new(0.5, -130, 0, 16), Color3.fromRGB(255, 255, 255), 0.08, 3, Card
     Corner(HeaderBadge, 13)
     local BadgeTxt = Instance.new("TextLabel")
-    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V7.8  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
+    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V7.9  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
 
     local TitleMain = Instance.new("TextLabel")
     TitleMain.Size, TitleMain.Position, TitleMain.BackgroundTransparency, TitleMain.Text, TitleMain.Font, TitleMain.TextSize, TitleMain.TextColor3, TitleMain.ZIndex, TitleMain.Parent = UDim2.new(1, -24, 0, 30), UDim2.new(0, 12, 0, 50), 1, "SELECT HUB LANGUAGE", Enum.Font.GothamBlack, 15.5, Color3.fromRGB(255, 255, 255), 3, Card
@@ -319,7 +319,86 @@ local function FlyToDestination(targetCF, onArrived)
 end
 
 -- ====================================================================
--- GOJO x SUKUNA MONOCHROME HUB V7.8
+-- Deep Spawned Fruit Detector (Finds all dropped fruits in the map)
+-- ====================================================================
+local KnownFruitNames = {
+    "rocket", "spin", "chop", "blade", "spring", "bomb", "smoke", "spike",
+    "flame", "falcon", "eagle", "ice", "sand", "dark", "diamond", "light",
+    "rubber", "barrier", "creation", "ghost", "magma", "quake", "buddha",
+    "love", "spider", "sound", "phoenix", "portal", "rumble", "pain",
+    "blizzard", "gravity", "mammoth", "t-rex", "trex", "dough", "shadow",
+    "venom", "control", "gas", "spirit", "leopard", "yeti", "kitsune", "dragon"
+}
+
+local function IsSpawnedWorldFruit(obj)
+    if not obj or not obj.Parent then return false, nil end
+    if not (obj:IsA("Tool") or obj:IsA("Model")) then return false, nil end
+
+    -- Ignore anything inside a player's character or backpack
+    local anc = obj.Parent
+    while anc and anc ~= workspace do
+        if anc:IsA("Backpack") or anc:IsA("StarterGear") or Services.Players:GetPlayerFromCharacter(anc) then
+            return false, nil
+        end
+        anc = anc.Parent
+    end
+
+    local ln = obj.Name:lower()
+    if ln:find("tree", 1, true) or ln:find("dealer", 1, true) or ln:find("cousin", 1, true) or ln:find("gacha", 1, true) or ln:find("npc", 1, true) then
+        return false, nil
+    end
+
+    local isFruit = false
+    if ln:find("fruit", 1, true) or obj:FindFirstChild("Fruit") then
+        isFruit = true
+    elseif obj:IsA("Tool") then
+        for _, fn in ipairs(KnownFruitNames) do
+            if ln == fn or ln:find(fn, 1, true) then
+                isFruit = true
+                break
+            end
+        end
+    end
+
+    if not isFruit then return false, nil end
+
+    local handle = obj:FindFirstChild("Handle") or obj:FindFirstChild("Fruit") or obj.PrimaryPart or obj:FindFirstChildWhichIsA("BasePart")
+    if not handle or not handle:IsA("BasePart") then return false, nil end
+    if handle.Transparency >= 1 then return false, nil end
+
+    return true, handle
+end
+
+local function FindAllSpawnedFruits()
+    local list = {}
+    local seen = {}
+    for _, obj in ipairs(workspace:GetDescendants()) do
+        if not seen[obj] then
+            local ok, handle = IsSpawnedWorldFruit(obj)
+            if ok and handle then
+                seen[obj] = true
+                table.insert(list, {Model = obj, Handle = handle, Name = obj.Name})
+            end
+        end
+    end
+    return list
+end
+
+local function FindNearestSpawnedFruit(myPos)
+    local fruits = FindAllSpawnedFruits()
+    local best, bestDist = nil, math.huge
+    for _, item in ipairs(fruits) do
+        local d = myPos and (item.Handle.Position - myPos).Magnitude or 0
+        if d < bestDist then
+            bestDist = d
+            best = item
+        end
+    end
+    return best, bestDist
+end
+
+-- ====================================================================
+-- GOJO x SUKUNA MONOCHROME HUB V7.9
 -- ====================================================================
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name, ScreenGui.ResetOnSpawn, ScreenGui.ZIndexBehavior, ScreenGui.Parent = "GojoSukuna_BF_Hub", false, Enum.ZIndexBehavior.Sibling, SafeParent
@@ -932,10 +1011,10 @@ task.spawn(function()
                 FullMoonAlerted = false
             end
 
-            local fruitFound = L("لا يوجد", "None")
-            for _, obj in ipairs(workspace:GetChildren()) do
-                if (obj:IsA("Tool") or obj:IsA("Model")) and obj.Name:lower():find("fruit", 1, true) then fruitFound = "✅ " .. obj.Name break end
-            end
+            local _, hrp = GetCharParts()
+            local nearestFruit, fDist = FindNearestSpawnedFruit(hrp and hrp.Position)
+            local fruitFound = nearestFruit and ("✅ " .. nearestFruit.Name .. " (" .. math.floor(fDist) .. "m)") or L("لا يوجد", "None")
+
             RadarLbl1.Text = L(
                 "   🏝️ ميراج: " .. (FindMirage() and "✅ موجودة!" or "❌ لا") .. "   |   🌋 البركان: " .. (FindPrehistoric() and "✅ موجود!" or "❌ لا"),
                 "   🏝️ Mirage: " .. (FindMirage() and "✅ Spawned!" or "❌ No") .. "   |   🌋 Prehistoric: " .. (FindPrehistoric() and "✅ Spawned!" or "❌ No")
@@ -1252,7 +1331,8 @@ local function DisableConflictingFarms(exceptKey)
         "AutoSea1Secrets", "AutoDojoQuests",
         "AutoRaceV2", "AutoRaceV3", "AutoKenV2Quest", "AutoSoulGuitar",
         "AutoCDKQuest", "AutoDoughKing", "AutoKitsuneShrine", "AutoRainbowHaki", "AutoTushitaQuest",
-        "AutoChests", "AutoVolcanoEvent", "AutoAzureEmbers", "AutoFactoryRaid", "AutoCastleRaid"
+        "AutoChests", "AutoVolcanoEvent", "AutoAzureEmbers", "AutoFactoryRaid", "AutoCastleRaid",
+        "AutoGrabFruit"
     }
     for _, k in ipairs(keys) do
         if k ~= exceptKey then State[k] = false if ConfigControls[k] then ConfigControls[k](false) end end
@@ -1448,8 +1528,23 @@ end, "AutoRaid")
 UI.Toggle(BossRaidPage, L("✨ إيقاظ الفاكهة تلقائياً بعد الرايد (Auto Awaken)", "✨ Auto Awaken Fruit After Raid"), false, function(v) State.AutoAwaken = v end, "AutoAwaken")
 
 UI.Section(BossRaidPage, L("🍏 الفواكه والعظام والأكواد والصيد", "🍏 Fruits, Bones, Codes & Fishing"))
+local FruitStatusLbl = UI.InfoLabel(BossRaidPage, L("🍏 حالة الفواكه: جاري فحص الماب...", "🍏 Fruit Radar: Scanning map..."))
 UI.Toggle(BossRaidPage, L("كشف الفواكه المرسبنة (Fruit ESP)", "Fruit ESP"), false, function(v) State.FruitESP = v end, "FruitESP")
-UI.Toggle(BossRaidPage, L("🧲 أوتو التقاط الفواكه المرسبنة (Auto Grab Fruit)", "🧲 Auto Grab Spawned Fruits"), false, function(v) State.AutoGrabFruit = v if not v then StopHoverAndTween() end end, "AutoGrabFruit")
+local SetAutoGrabFruitToggle = UI.Toggle(BossRaidPage, L("🧲 أوتو التقاط الفواكه المرسبنة (Auto Grab Fruit)", "🧲 Auto Grab Spawned Fruits"), false, function(v)
+    State.AutoGrabFruit = v
+    if v then
+        DisableConflictingFarms("AutoGrabFruit")
+        local _, hrp = GetCharParts()
+        local f = FindNearestSpawnedFruit(hrp and hrp.Position)
+        if f then
+            Notify(L("صيد الفواكه", "Fruit Grabber"), L("جاري الطيران إلى: " .. f.Name, "Flying to spawned fruit: " .. f.Name), 3)
+        else
+            Notify(L("صيد الفواكه", "Fruit Grabber"), L("لا توجد فاكهة طايحة حالياً — سيلتقطها تلقائياً أول ما ترسبن!", "No fruit on ground right now — will grab automatically when spawned!"), 3)
+        end
+    else
+        StopHoverAndTween()
+    end
+end, "AutoGrabFruit")
 UI.Toggle(BossRaidPage, L("تخزين الفواكه تلقائياً (Auto Store Fruit)", "Auto Store Fruits"), false, function(v) State.AutoStoreFruit = v end, "AutoStoreFruit")
 UI.Toggle(BossRaidPage, L("🎲 سحب فاكهة عشوائية (Auto Random Fruit)", "🎲 Auto Buy Random Fruit"), false, function(v) State.AutoRandomFruit = v end, "AutoRandomFruit")
 UI.Toggle(BossRaidPage, L("💀 أوتو تدوير العظام (Auto Bone Spin)", "💀 Auto Bone Surprise Spin"), false, function(v) State.AutoBoneSpin = v end, "AutoBoneSpin")
@@ -1892,9 +1987,7 @@ table.insert(Connections, Services.RunService.Heartbeat:Connect(function(dt)
         end
     end
 
-    -- ================================================================
     -- Boat Speed Boost Only (Player Controls Steering Left/Right Freely)
-    -- ================================================================
     local seat = hum.SeatPart
     if State.BoatSpeedBoost and seat and seat:IsA("VehicleSeat") then
         if ActiveBoostedSeat and ActiveBoostedSeat ~= seat then
@@ -2667,7 +2760,77 @@ task.spawn(function()
 end)
 
 -- ====================================================================
--- Fishing, ESP, Fruits, Haki, Stats & Anti-AFK Loop
+-- Fast Fruit Grabber & ESP Loop (Dedicated Loop for Instant Response)
+-- ====================================================================
+task.spawn(function()
+    local wasChasingFruit = false
+    while task.wait(0.18) do
+        if not ScreenGui or not ScreenGui.Parent then break end
+        local char, hrp, hum = GetCharParts()
+        local allFruits = FindAllSpawnedFruits()
+
+        if #allFruits > 0 then
+            local nearest, dist = FindNearestSpawnedFruit(hrp and hrp.Position)
+            if nearest then
+                FruitStatusLbl.Text = L(
+                    "   🍏 فاكهة مرسبنة: " .. nearest.Name .. " (" .. math.floor(dist) .. "m)",
+                    "   🍏 Spawned Fruit: " .. nearest.Name .. " (" .. math.floor(dist) .. "m)"
+                )
+            end
+        else
+            FruitStatusLbl.Text = L("   🍏 حالة الفواكه: لا توجد فاكهة طايحة في الماب", "   🍏 Fruit Radar: No fruits on ground")
+        end
+
+        -- Fruit ESP Highlight + Name Tag
+        for _, item in ipairs(allFruits) do
+            local obj, handle = item.Model, item.Handle
+            if State.FruitESP then
+                if not obj:FindFirstChild("FruitMangaESP") then
+                    local hl = Instance.new("Highlight")
+                    hl.Name, hl.FillColor, hl.OutlineColor, hl.FillTransparency, hl.Parent = "FruitMangaESP", Color3.fromRGB(255, 255, 255), Color3.fromRGB(0, 0, 0), 0.35, obj
+                end
+                local tag = handle:FindFirstChild("FruitTagESP")
+                if not tag then
+                    tag = Instance.new("BillboardGui")
+                    tag.Name, tag.Size, tag.StudsOffset, tag.AlwaysOnTop, tag.Parent = "FruitTagESP", UDim2.new(0, 200, 0, 34), Vector3.new(0, 2.5, 0), true, handle
+                    local lbl = Instance.new("TextLabel")
+                    lbl.Name, lbl.Size, lbl.BackgroundTransparency, lbl.Font, lbl.TextSize, lbl.TextColor3, lbl.TextStrokeTransparency, lbl.Parent = "Lbl", UDim2.new(1, 0, 1, 0), 1, Enum.Font.GothamBlack, 12, Color3.fromRGB(255, 255, 255), 0.15, tag
+                end
+                local d = hrp and math.floor((handle.Position - hrp.Position).Magnitude) or 0
+                tag.Lbl.Text = "🍏 " .. item.Name .. " [" .. d .. "m]"
+            else
+                if obj:FindFirstChild("FruitMangaESP") then obj.FruitMangaESP:Destroy() end
+                if handle:FindFirstChild("FruitTagESP") then handle.FruitTagESP:Destroy() end
+            end
+        end
+
+        -- Auto Grab Fruit
+        if State.AutoGrabFruit and hrp then
+            local nearest, dist = FindNearestSpawnedFruit(hrp.Position)
+            if nearest and nearest.Handle and nearest.Handle.Parent then
+                wasChasingFruit = true
+                if hum and hum.SeatPart then hum.Sit = false end
+                MoveToCombatPos(nearest.Handle.CFrame * CFrame.new(0, 1.5, 0), nil, false)
+                if firetouchinterest and dist <= 60 then
+                    pcall(function()
+                        firetouchinterest(hrp, nearest.Handle, 0)
+                        firetouchinterest(hrp, nearest.Handle, 1)
+                    end)
+                end
+            elseif wasChasingFruit then
+                wasChasingFruit = false
+                StopHoverAndTween()
+                Notify(L("تم التقاط الفاكهة!", "Fruit Grabbed!"), L("تم شفط الفاكهة بنجاح وتوقيف الطيران!", "Fruit collected and flight stopped!"), 4)
+            end
+        elseif wasChasingFruit then
+            wasChasingFruit = false
+            StopHoverAndTween()
+        end
+    end
+end)
+
+-- ====================================================================
+-- Fishing, Store Fruits, Haki, Stats & Anti-AFK Loop
 -- ====================================================================
 task.spawn(function()
     local isLineCast, castTimestamp, lastSellTime = false, 0, 0
@@ -2748,30 +2911,12 @@ task.spawn(function()
             pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("Cousin", "Buy") end)
         end
 
-        for _, obj in ipairs(workspace:GetChildren()) do
-            if (obj:IsA("Tool") or obj:IsA("Model")) and obj.Name:lower():find("fruit", 1, true) then
-                local handle = obj:FindFirstChild("Handle") or obj:FindFirstChildWhichIsA("BasePart")
-                if handle then
-                    if State.AutoGrabFruit and hrp then
-                        MoveToCombatPos(handle.CFrame, nil, false)
-                        if firetouchinterest then pcall(function() firetouchinterest(hrp, handle, 0) firetouchinterest(hrp, handle, 1) end) end
-                    end
-                    if State.FruitESP and not obj:FindFirstChild("FruitMangaESP") then
-                        local hl = Instance.new("Highlight")
-                        hl.Name, hl.FillColor, hl.OutlineColor, hl.Parent = "FruitMangaESP", Color3.fromRGB(255, 255, 255), Color3.fromRGB(0, 0, 0), obj
-                    elseif not State.FruitESP and obj:FindFirstChild("FruitMangaESP") then
-                        obj.FruitMangaESP:Destroy()
-                    end
-                end
-            end
-        end
-
         if State.AutoStoreFruit and char then
             pcall(function()
                 for _, container in ipairs({char, LocalPlayer:FindFirstChild("Backpack")}) do
                     if container then
                         for _, item in ipairs(container:GetChildren()) do
-                            if item:IsA("Tool") and item.Name:lower():find("fruit", 1, true) then
+                            if item:IsA("Tool") and (item.Name:lower():find("fruit", 1, true) or item:FindFirstChild("Fruit")) then
                                 local origName = item:GetAttribute("OriginalName") or item.Name:gsub(" Fruit", "")
                                 Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("StoreFruit", origName .. "-" .. origName, item)
                             end
@@ -2828,4 +2973,4 @@ end))
 ConfigReady = true
 UI.SelectTab("Home")
 Services.TweenService:Create(MainFrame, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = DefaultSize}):Play()
-Notify("GOJO × SUKUNA V7.8", L("تم تشغيل السكربت بالكامل! (@Hmodii33)", "Full Hub Loaded! (@Hmodii33)"), 4)
+Notify("GOJO × SUKUNA V7.9", L("تم تحديث نظام التقاط الفواكه بالكامل! (@Hmodii33)", "Fruit Grabber & Radar Upgraded! (@Hmodii33)"), 4)
