@@ -2,7 +2,6 @@ local Players = game:GetService("Players")
 local CoreGui = game:GetService("CoreGui")
 
 local localPlayer = Players.LocalPlayer
-
 local isRunning = true
 
 local function getTargetParent()
@@ -25,13 +24,13 @@ if not parentTarget then
 	return
 end
 
-local existingGui = parentTarget:FindFirstChild("XenoMaintenanceGui")
+local existingGui = parentTarget:FindFirstChild("MaintenanceScreenGui")
 if existingGui then
 	existingGui:Destroy()
 end
 
 local screenGui = Instance.new("ScreenGui")
-screenGui.Name = "XenoMaintenanceGui"
+screenGui.Name = "MaintenanceScreenGui"
 screenGui.IgnoreGuiInset = true
 screenGui.ResetOnSpawn = false
 screenGui.DisplayOrder = 2147483647
@@ -47,48 +46,36 @@ backdrop.BorderSizePixel = 0
 backdrop.Active = true
 backdrop.Parent = screenGui
 
-local mainText = Instance.new("TextLabel")
-mainText.Name = "MaintenanceMessage"
-mainText.Size = UDim2.new(0.85, 0, 0.22, 0)
-mainText.Position = UDim2.fromScale(0.5, 0.43)
-mainText.AnchorPoint = Vector2.new(0.5, 0.5)
-mainText.BackgroundTransparency = 1
-mainText.TextColor3 = Color3.fromRGB(255, 255, 255)
-mainText.TextScaled = true
-mainText.Font = Enum.Font.GothamBold
-mainText.Text = "SCRIPT UNDER MAINTENANCE"
-mainText.Parent = backdrop
-
-local subText = Instance.new("TextLabel")
-subText.Name = "MaintenanceSubMessage"
-subText.Size = UDim2.new(0.85, 0, 0.09, 0)
-subText.Position = UDim2.fromScale(0.5, 0.56)
-subText.AnchorPoint = Vector2.new(0.5, 0.5)
-subText.BackgroundTransparency = 1
-subText.TextColor3 = Color3.fromRGB(185, 185, 185)
-subText.TextScaled = true
-subText.Font = Enum.Font.Gotham
-subText.Text = "Please wait for an update"
-subText.Parent = backdrop
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Name = "TitleLabel"
+titleLabel.Size = UDim2.new(0.88, 0, 0.22, 0)
+titleLabel.Position = UDim2.fromScale(0.5, 0.44)
+titleLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+titleLabel.BackgroundTransparency = 1
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.TextScaled = true
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.Text = "هذا السكريبت تحت الصيانه"
+titleLabel.Parent = backdrop
 
 local closeButton = Instance.new("TextButton")
 closeButton.Name = "CloseButton"
-closeButton.Size = UDim2.new(0, 200, 0, 52)
-closeButton.Position = UDim2.fromScale(0.5, 0.72)
+closeButton.Size = UDim2.new(0, 210, 0, 56)
+closeButton.Position = UDim2.fromScale(0.5, 0.66)
 closeButton.AnchorPoint = Vector2.new(0.5, 0.5)
 closeButton.BackgroundColor3 = Color3.fromRGB(210, 35, 35)
 closeButton.BorderSizePixel = 0
 closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
 closeButton.TextScaled = true
 closeButton.Font = Enum.Font.GothamBold
-closeButton.Text = "CLOSE"
+closeButton.Text = "اغلاق"
 closeButton.Parent = backdrop
 
 local buttonCorner = Instance.new("UICorner")
 buttonCorner.CornerRadius = UDim.new(0, 10)
 buttonCorner.Parent = closeButton
 
-local function stopScript()
+local function closeMaintenance()
 	if not isRunning then
 		return
 	end
@@ -99,4 +86,4 @@ local function stopScript()
 	end
 end
 
-closeButton.MouseButton1Click:Connect(stopScript)
+closeButton.MouseButton1Click:Connect(closeMaintenance)
