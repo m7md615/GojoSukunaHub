@@ -1,7 +1,7 @@
 --[[
     ====================================================================
-      GOJO x SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V10.1 PRO)
-      Clean Menus + Auto-Aim Gun Fire + Smart Fruit M1/Skill Engine
+      GOJO x SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V10.2 PRO)
+      Fixed Startup + Clean Menus + Auto-Aim Gun + Smart Fruit M1/Skills
       Owner & Developer: Mohammed
       Roblox: @Hmodii33  |  TikTok: @im_zinger
       Discord: https://discord.gg/mVVx48aTKb
@@ -9,9 +9,9 @@
 ]]
 
 local Config = {
-    Title = "GOJO x SUKUNA  |  V10.1 PRO",
+    Title = "GOJO x SUKUNA  |  V10.2 PRO",
     ToggleKey = Enum.KeyCode.RightControl,
-    SaveFileName = "GojoSukuna_BF_V101_Config.json",
+    SaveFileName = "GojoSukuna_BF_V102_Config.json",
     OwnerName = "Mohammed",
     RobloxUser = "Hmodii33",
     TikTokHandle = "@im_zinger",
@@ -44,47 +44,17 @@ local Connections = {}
 local CachedChar, CachedHrp, CachedHum, CachedCollideParts = nil, nil, nil, {}
 
 -- ====================================================================
--- RED SCREEN FIX & GRAPHICS RESTORE
+-- SAFE GRAPHICS RESTORE (NEVER BLOCKS STARTUP)
 -- ====================================================================
-local CleanFFlagsReset = {
-    DebugForceFutureIsBrightPhase3 = "False",
-    DFFlagDebugRenderForceTechnologyVoxel = "False",
-    FFlagDebugSkyGray = "False",
-    DFFlagDebugPauseVoxelizer = "False",
-    FFlagRenderDebugCheckThreading2 = "False",
-    FFlagDebugGraphicsPreferVulkan = "False",
-    FFlagDebugGraphicsPreferOpenGL = "False",
-    FFlagDebugGraphicsPreferD3D11 = "True",
-    TaskSchedulerTargetFps = "60",
-    DFIntTaskSchedulerTargetFps = "60",
-    RenderLowQuality = "False",
-    DisablePostFx = "False",
-    FFlagEnableVSync = "True",
-    DFIntTextureQualityOverride = "3",
-    DFFlagTextureQualityOverrideEnabled = "False",
-    FIntRenderShadowIntensity = "1",
-    FFlagDisableParticleEmitters = "False",
-    FFlagGlobalWindRendering = "True",
-    FIntFRMMinGrassDistance = "100",
-    FIntFRMMaxGrassDistance = "250",
-    FIntRenderGrassDetailStrands = "1",
-    FFlagFixParticleAttachmentCulling = "False"
-}
-
 local function FixRedScreenAndResetGraphics()
-    if setfflag then
-        for flagName, defaultVal in pairs(CleanFFlagsReset) do
-            pcall(function() setfflag(flagName, tostring(defaultVal)) end)
+    pcall(function()
+        if setfpscap then
+            pcall(function() setfpscap(60) end)
         end
-    end
-    if setfpscap then
-        pcall(function() setfpscap(60) end)
-    end
-    pcall(function()
-        settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
-        settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Automatic
-    end)
-    pcall(function()
+        pcall(function()
+            settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
+            settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Automatic
+        end)
         Services.Lighting.Ambient = Color3.fromRGB(138, 138, 138)
         Services.Lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 128)
         Services.Lighting.ColorShift_Top = Color3.fromRGB(0, 0, 0)
@@ -124,7 +94,7 @@ local function FixRedScreenAndResetGraphics()
     end)
 end
 
-FixRedScreenAndResetGraphics()
+pcall(FixRedScreenAndResetGraphics)
 
 -- ====================================================================
 -- MOBILE ULTRA ANTI-LAG ENGINE
@@ -157,10 +127,8 @@ local function ApplyAntiLag(enabled)
             for _, inst in ipairs(mapFolder:GetDescendants()) do
                 if inst:IsA("ParticleEmitter") or inst:IsA("Trail") or inst:IsA("Beam") or inst:IsA("Smoke") or inst:IsA("Fire") or inst:IsA("Sparkles") then
                     inst.Enabled = not enabled
-                elseif inst:IsA("BasePart") then
-                    if enabled then
-                        inst.CastShadow = false
-                    end
+                elseif inst:IsA("BasePart") and enabled then
+                    inst.CastShadow = false
                 end
             end
         end
@@ -191,12 +159,18 @@ local function ApplyAntiLag(enabled)
 end
 
 local SafeParent = (function()
-    local ok, gui = pcall(function() return (gethui and gethui()) or game:GetService("CoreGui") end)
-    return (ok and gui) or LocalPlayer:WaitForChild("PlayerGui")
+    local ok, gui = pcall(function()
+        if gethui then return gethui() end
+        return game:GetService("CoreGui")
+    end)
+    if ok and gui then return gui end
+    return LocalPlayer:WaitForChild("PlayerGui", 10) or LocalPlayer:FindFirstChildOfClass("PlayerGui")
 end)()
 
-if SafeParent:FindFirstChild("GojoSukuna_BF_Hub") then SafeParent.GojoSukuna_BF_Hub:Destroy() end
-if SafeParent:FindFirstChild("GojoSukuna_LangPicker") then SafeParent.GojoSukuna_LangPicker:Destroy() end
+pcall(function()
+    if SafeParent:FindFirstChild("GojoSukuna_BF_Hub") then SafeParent.GojoSukuna_BF_Hub:Destroy() end
+    if SafeParent:FindFirstChild("GojoSukuna_LangPicker") then SafeParent.GojoSukuna_LangPicker:Destroy() end
+end)
 
 local function Corner(p, r)
     local c = Instance.new("UICorner")
@@ -223,7 +197,7 @@ do
     Overlay.Size, Overlay.BackgroundColor3, Overlay.BackgroundTransparency, Overlay.BorderSizePixel, Overlay.Parent = UDim2.new(1, 0, 1, 0), Color3.fromRGB(0, 0, 0), 0.45, 0, LangGui
 
     local Card = Instance.new("Frame")
-    Card.Size, Card.Position, Card.BackgroundColor3, Card.BorderSizePixel, Card.ClipsDescendants, Card.Parent = UDim2.new(0, 0, 0, 0), UDim2.new(0.5, -210, 0.5, -130), Color3.fromRGB(10, 10, 13), 0, true, LangGui
+    Card.Size, Card.Position, Card.BackgroundColor3, Card.BorderSizePixel, Card.ClipsDescendants, Card.Parent = UDim2.new(0, 420, 0, 255), UDim2.new(0.5, -210, 0.5, -127), Color3.fromRGB(10, 10, 13), 0, true, LangGui
     Corner(Card, 18)
     Stroke(Card, 2, Color3.fromRGB(255, 255, 255), 0.15)
 
@@ -240,7 +214,7 @@ do
     HeaderBadge.Size, HeaderBadge.Position, HeaderBadge.BackgroundColor3, HeaderBadge.BackgroundTransparency, HeaderBadge.ZIndex, HeaderBadge.Parent = UDim2.new(0, 265, 0, 26), UDim2.new(0.5, -132, 0, 16), Color3.fromRGB(255, 255, 255), 0.08, 3, Card
     Corner(HeaderBadge, 13)
     local BadgeTxt = Instance.new("TextLabel")
-    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "GOJO x SUKUNA V10.1 PRO", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
+    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "GOJO x SUKUNA V10.2 PRO", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
 
     local TitleMain = Instance.new("TextLabel")
     TitleMain.Size, TitleMain.Position, TitleMain.BackgroundTransparency, TitleMain.Text, TitleMain.Font, TitleMain.TextSize, TitleMain.TextColor3, TitleMain.ZIndex, TitleMain.Parent = UDim2.new(1, -24, 0, 30), UDim2.new(0, 12, 0, 50), 1, "SELECT HUB LANGUAGE", Enum.Font.GothamBlack, 15.5, Color3.fromRGB(255, 255, 255), 3, Card
@@ -272,13 +246,7 @@ do
     local Footer = Instance.new("TextLabel")
     Footer.Size, Footer.Position, Footer.BackgroundTransparency, Footer.Text, Footer.Font, Footer.TextSize, Footer.TextColor3, Footer.ZIndex, Footer.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 10, 1, -28), 1, "Developed by @" .. Config.RobloxUser .. "  |  TikTok: " .. Config.TikTokHandle, Enum.Font.Gotham, 10, Color3.fromRGB(185, 185, 195), 3, Card
 
-    Services.TweenService:Create(Card, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = UDim2.new(0, 420, 0, 255)}):Play()
-
     repeat task.wait(0.05) until SelectedLanguage ~= nil
-
-    local closeTw = Services.TweenService:Create(Card, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Size = UDim2.new(0, 0, 0, 0)})
-    closeTw:Play()
-    closeTw.Completed:Wait()
     LangGui:Destroy()
 end
 
@@ -296,8 +264,8 @@ local CoreCollideNames = {"HumanoidRootPart", "UpperTorso", "LowerTorso", "Torso
 local function RefreshCharacterCache(char)
     CachedChar, CachedCollideParts, CachedFlightBV = char, {}, nil
     if not char then CachedHrp, CachedHum = nil, nil return end
-    CachedHrp = char:FindFirstChild("HumanoidRootPart") or char:WaitForChild("HumanoidRootPart", 5)
-    CachedHum = char:FindFirstChildOfClass("Humanoid") or char:WaitForChild("Humanoid", 5)
+    CachedHrp = char:FindFirstChild("HumanoidRootPart")
+    CachedHum = char:FindFirstChildOfClass("Humanoid")
     for _, name in ipairs(CoreCollideNames) do
         local p = char:FindFirstChild(name)
         if p and p:IsA("BasePart") then
@@ -413,8 +381,8 @@ local CachedEnemies = {}
 local function RegisterEnemyModel(m)
     if not m or not m:IsA("Model") then return end
     task.spawn(function()
-        local hum = m:FindFirstChildOfClass("Humanoid") or m:WaitForChild("Humanoid", 3)
-        local root = m:FindFirstChild("HumanoidRootPart") or m.PrimaryPart or m:WaitForChild("HumanoidRootPart", 3) or m:FindFirstChildWhichIsA("BasePart")
+        local hum = m:FindFirstChildOfClass("Humanoid")
+        local root = m:FindFirstChild("HumanoidRootPart") or m.PrimaryPart or m:FindFirstChildWhichIsA("BasePart")
         if m.Parent and hum and root then
             local head = m:FindFirstChild("Head") or root
             CachedEnemies[m] = {Model = m, Hum = hum, Root = root, Head = head}
@@ -514,7 +482,7 @@ local function FlyToDestination(targetCF, onArrived)
 end
 
 -- ====================================================================
--- GOJO x SUKUNA MONOCHROME HUB V10.1 PRO (CLEAN & ORGANIZED UI)
+-- GOJO x SUKUNA MONOCHROME HUB V10.2 PRO (CLEAN & ORGANIZED UI)
 -- ====================================================================
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name, ScreenGui.ResetOnSpawn, ScreenGui.ZIndexBehavior, ScreenGui.Parent = "GojoSukuna_BF_Hub", false, Enum.ZIndexBehavior.Sibling, SafeParent
@@ -796,11 +764,11 @@ local function FindNearestChest(myPos)
 end
 
 -- ====================================================================
--- Main Window & Upgraded V10.1 PRO Chrome
+-- Main Window & Upgraded V10.2 PRO Chrome
 -- ====================================================================
 local DefaultSize, DefaultPos = UDim2.new(0, 715, 0, 460), UDim2.new(0.5, -357, 0.5, -230)
 local MainFrame = Instance.new("Frame")
-MainFrame.Name, MainFrame.Size, MainFrame.Position, MainFrame.BackgroundColor3, MainFrame.BorderSizePixel, MainFrame.ClipsDescendants, MainFrame.Parent = "MainFrame", UDim2.new(0, 0, 0, 0), DefaultPos, Color3.fromRGB(10, 10, 12), 0, true, ScreenGui
+MainFrame.Name, MainFrame.Size, MainFrame.Position, MainFrame.BackgroundColor3, MainFrame.BorderSizePixel, MainFrame.ClipsDescendants, MainFrame.Parent = "MainFrame", DefaultSize, DefaultPos, Color3.fromRGB(10, 10, 12), 0, true, ScreenGui
 Corner(MainFrame, 14)
 Stroke(MainFrame, 2, Color3.fromRGB(255, 255, 255), 0.12)
 
@@ -1399,6 +1367,13 @@ local RadarLbl2 = UI.InfoLabel(HomePage, L("Kitsune: Scanning...  |   Frozen Dim
 local RadarLbl3 = UI.InfoLabel(HomePage, L("Moon: Scanning...     |   Current Race: ...", "Moon: Scanning...     |   Current Race: ..."))
 local RadarLbl4 = UI.InfoLabel(HomePage, L("Fruits Spawned: Scanning... | Players: ...", "Fruits Spawned: Scanning... | Players: ..."))
 
+local LastRadarFps = 60
+table.insert(Connections, Services.RunService.RenderStepped:Connect(function(dt)
+    if dt > 0 then
+        LastRadarFps = math.clamp(math.floor(1 / dt), 1, 240)
+    end
+end))
+
 task.spawn(function()
     local FullMoonAlerted = false
     local seaName = (game.PlaceId == 2753915549 and "1st Sea") or (game.PlaceId == 4442272183 and "2nd Sea") or "3rd Sea"
@@ -1406,7 +1381,7 @@ task.spawn(function()
         if not ScreenGui or not ScreenGui.Parent then break end
         local ping = 0
         pcall(function() ping = math.floor(game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValue()) end)
-        local fps = math.clamp(math.floor(1 / math.max(Services.RunService.RenderStepped:Wait(), 0.008)), 1, 240)
+        local fps = LastRadarFps
         local activeStyle = tostring(State.SelectedWeapon or "Melee"):upper()
         local isFarmingNow = (State.AutoFarmLevel or State.AutoMastery or State.AutoMaterialFarm or State.AutoFarmNearest or State.AutoFarmBoss or State.AutoAllBosses or State.AutoRaid)
         LiveStatusTxt.Text = (isFarmingNow and "FARMING" or "READY") .. "  |  " .. activeStyle .. "  |  " .. fps .. " FPS"
@@ -3359,11 +3334,8 @@ pcall(function()
     end)
 end)
 
--- Startup Animation
+-- Startup Ready
 UI.SelectTab("Home")
-Services.TweenService:Create(MainFrame, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = DefaultSize}):Play()
-task.delay(0.35, function()
-    ConfigReady = true
-    FixRedScreenAndResetGraphics()
-    Notify("GOJO x SUKUNA V10.1 PRO", L("Clean menus, no confusing weapon list, auto gun & fruit M1/skills ready!", "Clean menus, no confusing weapon list, auto gun & fruit M1/skills ready!"), 4.5)
-end)
+ConfigReady = true
+pcall(FixRedScreenAndResetGraphics)
+Notify("GOJO x SUKUNA V10.2 PRO", L("Hub started cleanly! Ready to use.", "Hub started cleanly! Ready to use."), 4.5)
