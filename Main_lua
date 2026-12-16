@@ -1,6 +1,6 @@
 --[[
     ====================================================================
-      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V9.1)
+      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V9.2)
       Owner & Developer: Mohammed
       Roblox: @Hmodii33  |  TikTok: @im_zinger
       Discord: https://discord.gg/mVVx48aTKb
@@ -8,9 +8,9 @@
 ]]
 
 local Config = {
-    Title = "GOJO × SUKUNA  |  BLOX FRUITS V9.1",
+    Title = "GOJO × SUKUNA  |  BLOX FRUITS V9.2",
     ToggleKey = Enum.KeyCode.RightControl,
-    SaveFileName = "GojoSukuna_BF_V91_Config.json",
+    SaveFileName = "GojoSukuna_BF_V92_Config.json",
     OwnerName = "Mohammed",
     RobloxUser = "Hmodii33",
     TikTokHandle = "@im_zinger",
@@ -41,6 +41,78 @@ local Services = {
 local LocalPlayer = Services.Players.LocalPlayer
 local Connections = {}
 local CachedChar, CachedHrp, CachedHum, CachedCharParts = nil, nil, nil, {}
+
+-- ====================================================================
+-- ULTRA-LIGHTWEIGHT GRAPHICS & FFLAG CLEANUP (Zero Red Tint, Zero Lag)
+-- ====================================================================
+local DefaultFFlagFallbacks = {
+    TaskSchedulerTargetFps = "60",
+    DFIntTaskSchedulerTargetFps = "60",
+    DebugForceFutureIsBrightPhase3 = "True",
+    RenderLowQuality = "False",
+    DisablePostFx = "False",
+    FFlagEnableVSync = "True",
+    DFIntTextureQualityOverride = "3",
+    DFFlagTextureQualityOverrideEnabled = "False",
+    FIntRenderShadowIntensity = "1",
+    DFFlagDebugPauseVoxelizer = "False",
+    FFlagDisableParticleEmitters = "False",
+    FFlagGlobalWindRendering = "True",
+    FIntFRMMinGrassDistance = "100",
+    FIntFRMMaxGrassDistance = "250",
+    FIntRenderGrassDetailStrands = "1",
+    FFlagFixParticleAttachmentCulling = "False"
+}
+
+local DisabledParticlesCache = {}
+
+local function RestoreCachedParticles()
+    if next(DisabledParticlesCache) == nil then return end
+    task.spawn(function()
+        local c = 0
+        for obj, _ in pairs(DisabledParticlesCache) do
+            if obj and obj.Parent then
+                pcall(function() obj.Enabled = true end)
+            end
+            DisabledParticlesCache[obj] = nil
+            c = c + 1
+            if c % 500 == 0 then task.wait() end
+        end
+    end)
+end
+
+local function ForceRestoreNormalGraphics()
+    if setfflag then
+        for flagName, defaultVal in pairs(DefaultFFlagFallbacks) do
+            pcall(function() setfflag(flagName, tostring(defaultVal)) end)
+        end
+    end
+    if setfpscap then
+        pcall(function() setfpscap(60) end)
+    end
+    pcall(function()
+        settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
+        settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Automatic
+    end)
+    pcall(function()
+        Services.Lighting.GlobalShadows = true
+        Services.Lighting.ShadowSoftness = 0.2
+        Services.Lighting.EnvironmentDiffuseScale = 1
+        Services.Lighting.EnvironmentSpecularScale = 1
+        Services.Lighting.FogEnd = 100000
+        for _, eff in ipairs(Services.Lighting:GetChildren()) do
+            if eff:IsA("PostEffect") then
+                eff.Enabled = true
+            elseif eff:IsA("Atmosphere") then
+                eff.Density = 0.3
+            end
+        end
+    end)
+    RestoreCachedParticles()
+end
+
+-- Instant lightweight reset on launch (no heavy workspace scan!)
+ForceRestoreNormalGraphics()
 
 local SafeParent = (function()
     local ok, gui = pcall(function() return (gethui and gethui()) or game:GetService("CoreGui") end)
@@ -100,7 +172,7 @@ do
     HeaderBadge.Size, HeaderBadge.Position, HeaderBadge.BackgroundColor3, HeaderBadge.BackgroundTransparency, HeaderBadge.ZIndex, HeaderBadge.Parent = UDim2.new(0, 260, 0, 26), UDim2.new(0.5, -130, 0, 16), Color3.fromRGB(255, 255, 255), 0.08, 3, Card
     Corner(HeaderBadge, 13)
     local BadgeTxt = Instance.new("TextLabel")
-    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V9.1  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
+    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V9.2  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
 
     local TitleMain = Instance.new("TextLabel")
     TitleMain.Size, TitleMain.Position, TitleMain.BackgroundTransparency, TitleMain.Text, TitleMain.Font, TitleMain.TextSize, TitleMain.TextColor3, TitleMain.ZIndex, TitleMain.Parent = UDim2.new(1, -24, 0, 30), UDim2.new(0, 12, 0, 50), 1, "SELECT HUB LANGUAGE", Enum.Font.GothamBlack, 15.5, Color3.fromRGB(255, 255, 255), 3, Card
@@ -155,7 +227,7 @@ local function L(ar, en)
 end
 
 -- ====================================================================
--- Character Cache & Config System
+-- Character Cache & Config System (FFlags NEVER Auto-Load)
 -- ====================================================================
 local function RefreshCharacterCache(char)
     CachedChar, CachedCharParts = char, {}
@@ -211,7 +283,7 @@ local DefaultState = {
     WalkSpeed = 75, InfiniteJump = false,
     AutoStats = false, SelectedStat = "Melee", SelectedIsland = nil,
     RemoveFog = false, WhiteScreen = false, AutoRejoin = true, AntiAFK = true,
-    FFlagFPSBoost = false, FFlagLowRender = false, FFlagNoShadows = false, FFlagDisableParticles = false, FFlagFastPhysics = false
+    FFlagSmoothFPS = false, FFlagLiteTextures = false, FFlagNoGrassCull = false, FFlagDisableParticles = false
 }
 
 local State = {}
@@ -219,7 +291,12 @@ for k, v in pairs(DefaultState) do State[k] = v end
 
 local ConfigReady, HasSavedConfig, SaveQueued = false, false, false
 local ConfigControls = {}
-local TransientKeys = {SelectedBoss = true, SelectedPlayer = true, SelectedIsland = true, Spectating = true, WhiteScreen = true, AutoRaid = true}
+local TransientKeys = {
+    SelectedBoss = true, SelectedPlayer = true, SelectedIsland = true,
+    Spectating = true, WhiteScreen = true, AutoRaid = true, RemoveFog = true,
+    FFlagSmoothFPS = true, FFlagLiteTextures = true, FFlagNoGrassCull = true,
+    FFlagDisableParticles = true
+}
 
 local function WriteConfigNow()
     pcall(function()
@@ -260,28 +337,14 @@ pcall(function()
             end
             HasSavedConfig = true
         end
+        WriteConfigNow()
     end
 end)
 
 -- ====================================================================
--- Fast Flags (FFlags) & Graphics Engine
+-- Silky-Smooth Zero-Lag Fast Flags (FFlags) Engine
 -- ====================================================================
 local OriginalFFlags = {}
-local DefaultFFlagFallbacks = {
-    TaskSchedulerTargetFps = "60",
-    DebugForceFutureIsBrightPhase3 = "True",
-    RenderLowQuality = "False",
-    DisablePostFx = "False",
-    FFlagEnableVSync = "True",
-    DFIntTextureQualityOverride = "3",
-    DFFlagTextureQualityOverrideEnabled = "False",
-    FIntRenderShadowIntensity = "1",
-    DFFlagDebugPauseVoxelizer = "False",
-    FFlagDisableParticleEmitters = "False",
-    DFIntS2PhysicsSenderRate = "60",
-    DFIntInterpolationDtLimitMs = "50",
-    FFlagFixParticleAttachmentCulling = "False"
-}
 
 local function SafeSetFFlag(flagName, value)
     if OriginalFFlags[flagName] == nil and getfflag then
@@ -302,19 +365,6 @@ local function RestoreSingleFFlag(flagName)
     end
 end
 
-local function RestoreWorkspaceParticles()
-    task.spawn(function()
-        local c = 0
-        for _, v in ipairs(workspace:GetDescendants()) do
-            if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") or v:IsA("Sparkles") then
-                v.Enabled = true
-            end
-            c = c + 1
-            if c % 3500 == 0 then task.wait() end
-        end
-    end)
-end
-
 local function ResetAllFFlags()
     for flagName, _ in pairs(DefaultFFlagFallbacks) do
         RestoreSingleFFlag(flagName)
@@ -322,54 +372,43 @@ local function ResetAllFFlags()
     for flagName, _ in pairs(OriginalFFlags) do
         RestoreSingleFFlag(flagName)
     end
-    pcall(function()
-        settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
-        settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Automatic
-        Services.Lighting.GlobalShadows = true
-        Services.Lighting.ShadowSoftness = 0.2
-        for _, eff in ipairs(Services.Lighting:GetChildren()) do
-            if eff:IsA("PostEffect") then
-                eff.Enabled = true
-            end
-        end
-    end)
-    RestoreWorkspaceParticles()
+    ForceRestoreNormalGraphics()
 end
 
 local function ApplyFFlags()
-    if State.FFlagFPSBoost then
-        SafeSetFFlag("TaskSchedulerTargetFps", "999")
-        SafeSetFFlag("DebugForceFutureIsBrightPhase3", "False")
-        SafeSetFFlag("RenderLowQuality", "True")
-        SafeSetFFlag("DisablePostFx", "True")
+    -- Lock safe color/lighting flags so the screen NEVER turns red
+    SafeSetFFlag("DebugForceFutureIsBrightPhase3", "True")
+    SafeSetFFlag("DFFlagDebugPauseVoxelizer", "False")
+    SafeSetFFlag("RenderLowQuality", "False")
+    SafeSetFFlag("DisablePostFx", "False")
+
+    if State.FFlagSmoothFPS then
+        SafeSetFFlag("TaskSchedulerTargetFps", "240")
+        SafeSetFFlag("DFIntTaskSchedulerTargetFps", "240")
         SafeSetFFlag("FFlagEnableVSync", "False")
-        pcall(function()
-            settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
-            Services.Lighting.GlobalShadows = false
-            for _, eff in ipairs(Services.Lighting:GetChildren()) do
-                if eff:IsA("PostEffect") or eff:IsA("BloomEffect") or eff:IsA("BlurEffect") or eff:IsA("SunRaysEffect") or eff:IsA("DepthOfFieldEffect") then
-                    eff.Enabled = false
-                end
-            end
-        end)
+        if setfpscap then
+            pcall(function() setfpscap(240) end)
+        end
     end
 
-    if State.FFlagLowRender then
+    if State.FFlagLiteTextures then
         SafeSetFFlag("DFIntTextureQualityOverride", "1")
         SafeSetFFlag("DFFlagTextureQualityOverrideEnabled", "True")
         SafeSetFFlag("FIntRenderShadowIntensity", "0")
         pcall(function()
-            settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Level01
-        end)
-    end
-
-    if State.FFlagNoShadows then
-        SafeSetFFlag("FIntRenderShadowIntensity", "0")
-        SafeSetFFlag("DFFlagDebugPauseVoxelizer", "True")
-        pcall(function()
+            settings().Rendering.QualityLevel = Enum.QualityLevel.Level03
+            settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Level02
             Services.Lighting.GlobalShadows = false
             Services.Lighting.ShadowSoftness = 0
         end)
+    end
+
+    if State.FFlagNoGrassCull then
+        SafeSetFFlag("FFlagGlobalWindRendering", "False")
+        SafeSetFFlag("FIntFRMMinGrassDistance", "0")
+        SafeSetFFlag("FIntFRMMaxGrassDistance", "0")
+        SafeSetFFlag("FIntRenderGrassDetailStrands", "0")
+        SafeSetFFlag("FFlagFixParticleAttachmentCulling", "True")
     end
 
     if State.FFlagDisableParticles then
@@ -377,19 +416,15 @@ local function ApplyFFlags()
         task.spawn(function()
             local c = 0
             for _, v in ipairs(workspace:GetDescendants()) do
-                if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") or v:IsA("Sparkles") then
+                if not State.FFlagDisableParticles then break end
+                if (v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") or v:IsA("Sparkles")) and v.Enabled then
                     v.Enabled = false
+                    DisabledParticlesCache[v] = true
                 end
                 c = c + 1
-                if c % 3500 == 0 then task.wait() end
+                if c % 1500 == 0 then task.wait() end
             end
         end)
-    end
-
-    if State.FFlagFastPhysics then
-        SafeSetFFlag("DFIntS2PhysicsSenderRate", "15")
-        SafeSetFFlag("DFIntInterpolationDtLimitMs", "100")
-        SafeSetFFlag("FFlagFixParticleAttachmentCulling", "True")
     end
 end
 
@@ -459,7 +494,7 @@ local function FlyToDestination(targetCF, onArrived)
 end
 
 -- ====================================================================
--- GOJO x SUKUNA MONOCHROME HUB V9.1 (Top-Right Notifications + Image!)
+-- GOJO x SUKUNA MONOCHROME HUB V9.2
 -- ====================================================================
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name, ScreenGui.ResetOnSpawn, ScreenGui.ZIndexBehavior, ScreenGui.Parent = "GojoSukuna_BF_Hub", false, Enum.ZIndexBehavior.Sibling, SafeParent
@@ -470,7 +505,6 @@ local function CopyText(txt)
     return false
 end
 
--- Top-Right Notification Stack (Always visible at Top Right!)
 local NotifHolder = Instance.new("Frame")
 NotifHolder.Size, NotifHolder.Position, NotifHolder.BackgroundTransparency, NotifHolder.ZIndex, NotifHolder.Parent = UDim2.new(0, 305, 1, -24), UDim2.new(1, -320, 0, 14), 1, 80, ScreenGui
 local NotifList = Instance.new("UIListLayout")
@@ -552,7 +586,7 @@ local function Notify(title, msg, dur, imageUrl)
 end
 
 -- ====================================================================
--- LIVE AUTO-REFRESHING ENGINE for Chests & Spawned/Dropped Fruits
+-- ZERO-LAG EVENT-DRIVEN ENGINE for Chests & Spawned/Dropped Fruits
 -- ====================================================================
 local KnownFruitNames = {
     "rocket", "spin", "chop", "blade", "spring", "bomb", "smoke", "spike",
@@ -565,6 +599,7 @@ local KnownFruitNames = {
 
 local CachedFruits = {}
 local AlertedFruits = {}
+local ActiveFruitESP = {}
 local CachedChests = {}
 local ChestBlacklist = {}
 
@@ -650,12 +685,12 @@ local function CheckAndRegisterChest(obj)
     end
 end
 
-local function FullScanWorkspaceItems()
+local function QuickScanWorkspaceItems()
     for _, obj in ipairs(workspace:GetChildren()) do
         CheckAndRegisterFruit(obj, false)
         CheckAndRegisterChest(obj)
     end
-    for _, folderName in ipairs({"Fruits", "DroppedFruits", "Items", "_WorldOrigin", "Map"}) do
+    for _, folderName in ipairs({"Fruits", "DroppedFruits", "Items"}) do
         local folder = workspace:FindFirstChild(folderName)
         if folder then
             for _, obj in ipairs(folder:GetChildren()) do
@@ -671,19 +706,18 @@ local function FullScanWorkspaceItems()
     end)
 end
 
--- Initial async scan
+-- Initial one-time yield-based scan so startup has zero lag spike
 task.spawn(function()
     local count = 0
     for _, obj in ipairs(workspace:GetDescendants()) do
         CheckAndRegisterFruit(obj, false)
         CheckAndRegisterChest(obj)
         count = count + 1
-        if count % 2500 == 0 then task.wait() end
+        if count % 2000 == 0 then task.wait() end
     end
-    FullScanWorkspaceItems()
+    QuickScanWorkspaceItems()
 end)
 
--- Real-time listener for newly dropped / spawned fruits
 table.insert(Connections, workspace.DescendantAdded:Connect(function(obj)
     CheckAndRegisterFruit(obj, true)
     CheckAndRegisterChest(obj)
@@ -695,13 +729,19 @@ end))
 table.insert(Connections, workspace.DescendantRemoving:Connect(function(obj)
     CachedFruits[obj] = nil
     CachedChests[obj] = nil
+    if ActiveFruitESP[obj] then
+        pcall(function()
+            if ActiveFruitESP[obj].hl then ActiveFruitESP[obj].hl:Destroy() end
+            if ActiveFruitESP[obj].tag then ActiveFruitESP[obj].tag:Destroy() end
+        end)
+        ActiveFruitESP[obj] = nil
+    end
 end))
 
--- Automatic periodic refresh loop every 2 seconds so dropped fruits never get missed!
 task.spawn(function()
-    while task.wait(2) do
+    while task.wait(5) do
         if not ScreenGui or not ScreenGui.Parent then break end
-        FullScanWorkspaceItems()
+        QuickScanWorkspaceItems()
     end
 end)
 
@@ -800,10 +840,10 @@ local MiniHitbox = Instance.new("TextButton")
 MiniHitbox.Size, MiniHitbox.BackgroundTransparency, MiniHitbox.Text, MiniHitbox.ZIndex, MiniHitbox.Parent = UDim2.new(1, 0, 1, 0), 1, "", 35, RestoreSquare
 
 task.spawn(function()
-    while task.wait(0.05) do
+    while task.wait(0.06) do
         if not ScreenGui or not ScreenGui.Parent then break end
-        if MainFrame.Visible then StrokeGrad.Rotation = (StrokeGrad.Rotation + 2.0) % 360 end
-        if RestoreSquare.Visible then MiniGrad.Rotation = (MiniGrad.Rotation + 3.5) % 360 end
+        if MainFrame.Visible then StrokeGrad.Rotation = (StrokeGrad.Rotation + 2.2) % 360 end
+        if RestoreSquare.Visible then MiniGrad.Rotation = (MiniGrad.Rotation + 3.8) % 360 end
     end
 end)
 
@@ -967,7 +1007,9 @@ function UI.Toggle(page, text, defaultVal, callback, stateKey)
     Row.MouseButton1Click:Connect(function() Set(not on) end)
     if stateKey then
         ConfigControls[stateKey] = function(v) Set(v, true) end
-        if HasSavedConfig and on ~= (defaultVal or false) and callback then task.defer(function() callback(on) end) end
+        if HasSavedConfig and not TransientKeys[stateKey] and on ~= (defaultVal or false) and callback then
+            task.defer(function() callback(on) end)
+        end
     end
     return Set
 end
@@ -1478,7 +1520,7 @@ local function AttackTarget(targetMob, isRangedMode)
 end
 
 task.spawn(function()
-    while task.wait(0.08) do
+    while task.wait(0.1) do
         if not ScreenGui or not ScreenGui.Parent then break end
         if State.FastAttack and IsCombatHoverMode and HoverTargetCF and not IsMasteryFinishing then
             PerformFastHit()
@@ -1711,7 +1753,6 @@ UI.Slider(FarmingPage, L("الكمية المطلوبة (Target Count)", "Target
 end, "TargetMaterialCount")
 UI.Toggle(FarmingPage, L("بدء تجميع المورد المختار (Auto Farm Material)", "Start Auto Farm Material"), false, function(v) if not v then StopHoverAndTween() end end, "AutoMaterialFarm")
 
--- Auto Next Sea & Account Setup Logic
 local LastSeaCheck, LastAbilityBuy = 0, 0
 local function RunSmartAccountSetup()
     local lvl = 1
@@ -1777,7 +1818,7 @@ end
 
 task.spawn(function()
     local LastChestHopCheck = 0
-    while task.wait(0.1) do
+    while task.wait(0.14) do
         if not ScreenGui or not ScreenGui.Parent then break end
         if State.AutoChests then
             local char, hrp = GetCharParts()
@@ -1810,10 +1851,9 @@ task.spawn(function()
     end
 end)
 
--- Main Farm, Mastery & Material Loop
 task.spawn(function()
     local LastMatCountCheck = 0
-    while task.wait(0.12) do
+    while task.wait(0.14) do
         if not ScreenGui or not ScreenGui.Parent then break end
         local char, hrp = GetCharParts()
         if not char or not hrp then continue end
@@ -1951,7 +1991,7 @@ UI.Toggle(SeaPage, L("بيع السمك تلقائياً (Auto Sell Fish)", "Aut
 
 task.spawn(function()
     local LastFishSell = 0
-    while task.wait(0.25) do
+    while task.wait(0.28) do
         if not ScreenGui or not ScreenGui.Parent then break end
         if State.AutoFishing then
             local char = LocalPlayer.Character
@@ -1970,15 +2010,19 @@ task.spawn(function()
 end)
 
 task.spawn(function()
-    while task.wait(0.2) do
+    while task.wait(0.25) do
         if not ScreenGui or not ScreenGui.Parent then break end
         local char, hrp = GetCharParts()
         if not char or not hrp then continue end
 
         if State.AutoAzureEmbers then
+            local kit = FindKitsune()
+            local searchRoot = kit or workspace
             local foundEmber = nil
-            for _, v in ipairs(workspace:GetDescendants()) do
-                if v:IsA("BasePart") and (v.Name:lower():find("ember") or v.Name:lower():find("azure")) then foundEmber = v break end
+            for _, v in ipairs(searchRoot:GetChildren()) do
+                if v:IsA("BasePart") and (v.Name:lower():find("ember") or v.Name:lower():find("azure")) then
+                    foundEmber = v break
+                end
             end
             if foundEmber then MoveToCombatPos(foundEmber.CFrame, nil, false) end
         end
@@ -2072,7 +2116,7 @@ UI.Toggle(BossRaidPage, L("إيقاظ مهارات الفاكهة تلقائيا
 
 task.spawn(function()
     local LastAwakenCheck = 0
-    while task.wait(0.2) do
+    while task.wait(0.22) do
         if not ScreenGui or not ScreenGui.Parent then break end
         if State.AutoAllBosses then
             local enemies = workspace:FindFirstChild("Enemies")
@@ -2138,7 +2182,7 @@ task.spawn(function()
 end)
 
 -- ====================================================================
--- [ 5. RACE & SECRET QUESTS TAB (Fixed Dojo Quests & Clean!) ]
+-- [ 5. RACE & SECRET QUESTS TAB ]
 -- ====================================================================
 UI.Section(QuestsPage, L("🐉 مهام الدوجو والحزام الأسود (Dragon Dojo Quests - مُصلحة)", "🐉 Dragon Dojo & Black Belt Quests (Fixed)"))
 local DojoStatusLbl = UI.InfoLabel(QuestsPage, L("حالة الدوجو: جاهز (يدعم التعرف التلقائي + تسليم الفاكهة)", "Dojo Status: Ready (Supports Auto Detect + Fruit Turn-In)"), 34)
@@ -2185,7 +2229,6 @@ UI.Toggle(QuestsPage, L("مهمة سيف توشيتا (Auto Tushita Torch Quest)
 UI.Toggle(QuestsPage, L("مهمة سيف شانكس (Auto Saber Quest - Sea 1)", "Auto Saber Quest (1st Sea)"), false, function(v) if not v then StopHoverAndTween() end end, "AutoSaberQuest")
 UI.Toggle(QuestsPage, L("شراء ألوان الهاكي النادرة تلقائياً (Barista Cousin)", "Auto Buy Rare Haki Colors (Barista)"), false, nil, "AutoBuyHakiColor")
 
--- Fixed Dojo Quest Execution Engine (With Real Quest GUI Detection + Fruit Drop for Blue Belt!)
 local function DetectActiveDojoTask()
     local detected = nil
     pcall(function()
@@ -2220,7 +2263,7 @@ end
 task.spawn(function()
     local LastDojoClaim = 0
     local DojoTrainerCF = CFrame.new(5863, 1208, 872)
-    while task.wait(0.25) do
+    while task.wait(0.28) do
         if not ScreenGui or not ScreenGui.Parent then break end
         if State.AutoDojoQuests then
             local char, hrp = GetCharParts()
@@ -2347,10 +2390,9 @@ task.spawn(function()
     end
 end)
 
--- Race V2/V3 & Secret Quests Loop
 task.spawn(function()
     local LastRemCall = 0
-    while task.wait(0.25) do
+    while task.wait(0.28) do
         if not ScreenGui or not ScreenGui.Parent then break end
         local char, hrp = GetCharParts()
         if not char or not hrp then continue end
@@ -2600,124 +2642,71 @@ task.spawn(function()
 end)
 
 -- ====================================================================
--- [ 6. VIDEO QUALITY & FAST FLAGS TAB ]
+-- [ 6. VIDEO QUALITY & ZERO-LAG FAST FLAGS TAB ]
 -- ====================================================================
-UI.Section(QualityPage, L("🚀 الفاست فلاقات الحقيقية (Real FFlags - رفع الفريمات والبينغ)", "🚀 Real Fast Flags (FFlags - Max FPS & Low Ping)"))
-UI.InfoLabel(QualityPage, L("تعمل على محرك روبلوكس مباشرة لتقليل اللاج ورفع FPS لأقصى حد", "Modifies Roblox engine flags directly to maximize FPS & reduce lag"), 28)
+UI.Section(QualityPage, L("⚡ فاست فلاقات السلاسة ورفع الفريمات (Zero-Lag FFlags)", "⚡ Silky-Smooth Zero-Lag Fast Flags (FFlags)"))
+UI.InfoLabel(QualityPage, L("فلاغات خفيفة وسلسة بدون تقطيع شبكة أو ألوان حمراء (مطفأة افتراضياً)", "Lag-free FFlags with clean colors & 60Hz network (OFF by default)"), 28)
 
-local SetFFlagFPS = UI.Toggle(QualityPage, L("فاست فلاق فتح الفريمات (Unlock 999 FPS + Low Quality)", "FFlag: Unlock 999 FPS & Low Render Mode"), false, function(v)
+local SetFFlagFPS = UI.Toggle(QualityPage, L("فريمات سلسة وثابتة بدون ضغط (Smooth 240 FPS Cap)", "FFlag: Silky-Smooth 240 FPS Unlock"), false, function(v)
     if v then
         ApplyFFlags()
     else
         RestoreSingleFFlag("TaskSchedulerTargetFps")
-        RestoreSingleFFlag("DebugForceFutureIsBrightPhase3")
-        RestoreSingleFFlag("RenderLowQuality")
-        RestoreSingleFFlag("DisablePostFx")
+        RestoreSingleFFlag("DFIntTaskSchedulerTargetFps")
         RestoreSingleFFlag("FFlagEnableVSync")
-        pcall(function()
-            settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
-            Services.Lighting.GlobalShadows = true
-            for _, eff in ipairs(Services.Lighting:GetChildren()) do
-                if eff:IsA("PostEffect") then eff.Enabled = true end
-            end
-        end)
+        if setfpscap then pcall(function() setfpscap(60) end) end
     end
-end, "FFlagFPSBoost")
+end, "FFlagSmoothFPS")
 
-local SetFFlagTextures = UI.Toggle(QualityPage, L("فاست فلاق تقليل دقة الخامات (Low Texture Quality = 1)", "FFlag: Force Low Texture Quality (Level 1)"), false, function(v)
+local SetFFlagTextures = UI.Toggle(QualityPage, L("تخفيف الخامات والظلال لرفع الفريمات (Lite Textures & No Shadows)", "FFlag: Lite Textures & Disable Shadows"), false, function(v)
     if v then
         ApplyFFlags()
     else
         RestoreSingleFFlag("DFIntTextureQualityOverride")
         RestoreSingleFFlag("DFFlagTextureQualityOverrideEnabled")
-        pcall(function()
-            settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Automatic
-        end)
-    end
-end, "FFlagLowRender")
-
-local SetFFlagShadows = UI.Toggle(QualityPage, L("فاست فلاق إزالة الظلال بالكامل (Disable All Shadows)", "FFlag: Disable Global & Voxel Shadows"), false, function(v)
-    if v then
-        ApplyFFlags()
-    else
         RestoreSingleFFlag("FIntRenderShadowIntensity")
-        RestoreSingleFFlag("DFFlagDebugPauseVoxelizer")
         pcall(function()
+            settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
+            settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Automatic
             Services.Lighting.GlobalShadows = true
             Services.Lighting.ShadowSoftness = 0.2
         end)
     end
-end, "FFlagNoShadows")
+end, "FFlagLiteTextures")
 
-local SetFFlagParticles = UI.Toggle(QualityPage, L("فاست فلاق إيقاف الجزيئات والدخان (Disable Particles)", "FFlag: Disable Particle Emitters & Trails"), false, function(v)
+local SetFFlagGrass = UI.Toggle(QualityPage, L("إزالة العشب والرياح لمنع التقطيع (Disable Grass & Wind)", "FFlag: Remove Grass & Wind Micro-Stutter"), false, function(v)
+    if v then
+        ApplyFFlags()
+    else
+        RestoreSingleFFlag("FFlagGlobalWindRendering")
+        RestoreSingleFFlag("FIntFRMMinGrassDistance")
+        RestoreSingleFFlag("FIntFRMMaxGrassDistance")
+        RestoreSingleFFlag("FIntRenderGrassDetailStrands")
+        RestoreSingleFFlag("FFlagFixParticleAttachmentCulling")
+    end
+end, "FFlagNoGrassCull")
+
+local SetFFlagParticles = UI.Toggle(QualityPage, L("تخفيف الجزيئات والدخان الثقيل (Disable Heavy Particles)", "FFlag: Disable Heavy Particles & Trails"), false, function(v)
     if v then
         ApplyFFlags()
     else
         RestoreSingleFFlag("FFlagDisableParticleEmitters")
-        RestoreWorkspaceParticles()
+        RestoreCachedParticles()
     end
 end, "FFlagDisableParticles")
 
-local SetFFlagPhysics = UI.Toggle(QualityPage, L("فاست فلاق تسريع الفيزياء والشبكة (Fast Physics & Net)", "FFlag: Fast Physics Sender & Network Cull"), false, function(v)
-    if v then
-        ApplyFFlags()
-    else
-        RestoreSingleFFlag("DFIntS2PhysicsSenderRate")
-        RestoreSingleFFlag("DFIntInterpolationDtLimitMs")
-        RestoreSingleFFlag("FFlagFixParticleAttachmentCulling")
-    end
-end, "FFlagFastPhysics")
-
-UI.Button(QualityPage, L("🛑 إطفاء جميع الفاست فلاقات (Turn Off All FFlags)", "🛑 Turn Off & Reset All Fast Flags"), function()
+UI.Button(QualityPage, L("✨ إطفاء كل الفلاغات واستعادة الجودة الطبيعية 100%", "✨ Turn Off All FFlags & Restore Natural Quality"), function()
     SetFFlagFPS(false)
     SetFFlagTextures(false)
-    SetFFlagShadows(false)
+    SetFFlagGrass(false)
     SetFFlagParticles(false)
-    SetFFlagPhysics(false)
     ResetAllFFlags()
     SaveConfig(true)
-    Notify("Fast Flags Off", L("تم إطفاء جميع الفاست فلاقات وحفظ الإعداد بنجاح!", "All Fast Flags turned off & saved!"), 4)
-end)
-
-UI.Section(QualityPage, L("🎛️ أوضاع جودة الفيديو الجاهزة (One-Click Presets)", "🎛️ One-Click Video Quality Presets"))
-UI.Button(QualityPage, L("🥔 وضع البطاطس الخارق (Ultra FPS / تفعيل كل الفاست فلاقات)", "🥔 Ultra FPS / Potato Mode (Enable All FFlags)"), function()
-    SetFFlagFPS(true)
-    SetFFlagTextures(true)
-    SetFFlagShadows(true)
-    SetFFlagParticles(true)
-    SetFFlagPhysics(true)
-    ApplyFFlags()
-    SaveConfig(true)
-    Notify("Ultra FPS Mode", L("تم تفعيل جميع الفاست فلاقات ووضع البطاطس بنجاح!", "All FFlags & Ultra FPS Mode activated!"), 4)
-end)
-
-UI.Button(QualityPage, L("⚖️ وضع اللعب المتوازن (Balanced Quality & Smooth FPS)", "⚖️ Balanced Mode (Smooth FPS + Clean View)"), function()
-    SetFFlagFPS(false)
-    SetFFlagTextures(false)
-    SetFFlagShadows(true)
-    SetFFlagParticles(false)
-    SetFFlagPhysics(true)
-    pcall(function()
-        settings().Rendering.QualityLevel = Enum.QualityLevel.Level04
-        Services.Lighting.GlobalShadows = false
-    end)
-    SaveConfig(true)
-    Notify("Balanced Mode", L("تم ضبط الجودة المتوازنة!", "Balanced Video Quality applied!"), 3)
-end)
-
-UI.Button(QualityPage, L("✨ استعادة الجرافيكس الأصلي العالي (Restore High Quality)", "✨ Restore Original High Graphics"), function()
-    SetFFlagFPS(false)
-    SetFFlagTextures(false)
-    SetFFlagShadows(false)
-    SetFFlagParticles(false)
-    SetFFlagPhysics(false)
-    ResetAllFFlags()
-    SaveConfig(true)
-    Notify("High Quality", L("تمت استعادة الجرافيكس الأصلي بنجاح!", "Original graphics restored!"), 3)
+    Notify("Quality Restored", L("تم إطفاء جميع الفلاغات واستعادة الجودة الطبيعية بنجاح!", "All FFlags turned off & natural graphics restored!"), 4)
 end)
 
 UI.Section(QualityPage, L("🌫️ تحسينات الشاشة والضباب (Display Optimizations)", "🌫️ Display & Fog Optimizations"))
-UI.Toggle(QualityPage, L("إزالة الضباب والغيوم لرؤية واضحة (Remove Fog)", "Remove Fog & Atmosphere"), false, function(v)
+UI.Toggle(QualityPage, L("إزالة الضباب لرؤية واضحة (Remove Fog)", "Remove Fog"), false, function(v)
     pcall(function()
         Services.Lighting.FogEnd = v and 100000 or 2500
         for _, c in ipairs(Services.Lighting:GetChildren()) do if c:IsA("Atmosphere") then c.Density = v and 0 or 0.3 end end
@@ -2731,36 +2720,43 @@ end, "WhiteScreen")
 -- [ 7. PVP, ESP, FRUITS & SKILLS TAB ]
 -- ====================================================================
 local function ClearFruitESP()
-    for _, v in ipairs(workspace:GetDescendants()) do
-        if v.Name == "MangaFruitESP" or v.Name == "MangaFruitTag" then v:Destroy() end
+    for obj, data in pairs(ActiveFruitESP) do
+        pcall(function()
+            if data.hl then data.hl:Destroy() end
+            if data.tag then data.tag:Destroy() end
+        end)
+        ActiveFruitESP[obj] = nil
     end
 end
 
 local function RefreshFruitESP()
     if not State.FruitESP then ClearFruitESP() return end
     local validSet = {}
+    local _, hrp = GetCharParts()
     for _, item in ipairs(GetValidFruitsList()) do
         local obj, handle = item.Model, item.Handle
         validSet[obj] = true
-        if not obj:FindFirstChild("MangaFruitESP") then
+        local entry = ActiveFruitESP[obj]
+        if not entry then
             local hl = Instance.new("Highlight")
             hl.Name, hl.FillColor, hl.OutlineColor, hl.FillTransparency, hl.Parent = "MangaFruitESP", Color3.fromRGB(255, 255, 255), Color3.fromRGB(10, 10, 12), 0.25, obj
-        end
-        local tag = handle:FindFirstChild("MangaFruitTag")
-        if not tag then
-            tag = Instance.new("BillboardGui")
+            local tag = Instance.new("BillboardGui")
             tag.Name, tag.Size, tag.StudsOffset, tag.AlwaysOnTop, tag.Parent = "MangaFruitTag", UDim2.new(0, 180, 0, 32), Vector3.new(0, 2.5, 0), true, handle
             local lbl = Instance.new("TextLabel")
             lbl.Name, lbl.Size, lbl.BackgroundTransparency, lbl.Font, lbl.TextSize, lbl.TextColor3, lbl.TextStrokeTransparency, lbl.Parent = "Lbl", UDim2.new(1, 0, 1, 0), 1, Enum.Font.GothamBlack, 12, Color3.fromRGB(255, 255, 255), 0, tag
+            entry = {hl = hl, tag = tag, lbl = lbl}
+            ActiveFruitESP[obj] = entry
         end
-        local _, hrp = GetCharParts()
         local dist = hrp and math.floor((handle.Position - hrp.Position).Magnitude) or 0
-        local lbl = tag:FindFirstChild("Lbl")
-        if lbl then lbl.Text = "🍏 " .. obj.Name .. " [" .. dist .. "m]" end
+        if entry.lbl then entry.lbl.Text = "🍏 " .. obj.Name .. " [" .. dist .. "m]" end
     end
-    for _, v in ipairs(workspace:GetDescendants()) do
-        if (v.Name == "MangaFruitESP" and not validSet[v.Parent]) or (v.Name == "MangaFruitTag" and (not v.Parent or not validSet[v.Parent.Parent])) then
-            v:Destroy()
+    for obj, entry in pairs(ActiveFruitESP) do
+        if not validSet[obj] then
+            pcall(function()
+                if entry.hl then entry.hl:Destroy() end
+                if entry.tag then entry.tag:Destroy() end
+            end)
+            ActiveFruitESP[obj] = nil
         end
     end
 end
@@ -2768,7 +2764,7 @@ end
 UI.Section(PvPPage, L("🍏 الفواكه والرادار (Fruits & Auto Grab)", "🍏 Devil Fruits ESP & Auto Grab"))
 UI.Toggle(PvPPage, L("إشعار أعلى اليمين مع الصورة عند رسبنة فاكهة", "Top-Right Alert with Icon on Fruit Spawn"), true, nil, "FruitSpawnAlert")
 UI.Toggle(PvPPage, L("كشف الفواكه المرسبنة في الماب (Fruit ESP)", "Spawned Fruits ESP (Real-Time)"), false, function(v)
-    if v then FullScanWorkspaceItems() RefreshFruitESP() else ClearFruitESP() end
+    if v then QuickScanWorkspaceItems() RefreshFruitESP() else ClearFruitESP() end
 end, "FruitESP")
 UI.Toggle(PvPPage, L("الطيران وأخذ الفاكهة المرسبنة تلقائياً (Auto Grab Fruit)", "Auto Grab Spawned Fruits"), false, function(v) if not v then StopHoverAndTween() end end, "AutoGrabFruit")
 UI.Toggle(PvPPage, L("تخزين الفواكه في الحقيبة تلقائياً (Auto Store Fruit)", "Auto Store Fruits in Inventory"), false, nil, "AutoStoreFruit")
@@ -3005,7 +3001,7 @@ UI.Button(CreditsPage, L("💬 نسخ رابط سيرفر الديسكورد (Di
 end)
 
 -- ====================================================================
--- Core Physics Loop (Safe Flight, Manual-Steer Boat Speed & Magnet)
+-- Ultra-Optimized Physics Loop (Zero Frame Drops)
 -- ====================================================================
 table.insert(Connections, Services.RunService.Stepped:Connect(function(_, dt)
     local char, hrp, hum = GetCharParts()
@@ -3020,7 +3016,8 @@ table.insert(Connections, Services.RunService.Stepped:Connect(function(_, dt)
     if State.AntiStun and hum then
         pcall(function()
             if hum.PlatformStand then hum.PlatformStand = false end
-            if hum:GetState() == Enum.HumanoidStateType.Physics or hum:GetState() == Enum.HumanoidStateType.Ragdoll or hum:GetState() == Enum.HumanoidStateType.FallingDown then
+            local st = hum:GetState()
+            if st == Enum.HumanoidStateType.Physics or st == Enum.HumanoidStateType.Ragdoll or st == Enum.HumanoidStateType.FallingDown then
                 hum:ChangeState(Enum.HumanoidStateType.Running)
             end
         end)
@@ -3071,7 +3068,6 @@ table.insert(Connections, Services.RunService.Stepped:Connect(function(_, dt)
         end
     end
 
-    -- Boat Speed Boost with FULL Manual Steering (Mouse / WASD)
     if State.BoatSpeedBoost and hum and hum.SeatPart then
         local seat = hum.SeatPart
         if seat and seat:IsA("BasePart") then
@@ -3146,7 +3142,7 @@ table.insert(Connections, Services.UserInputService.JumpRequest:Connect(function
 end))
 
 task.spawn(function()
-    while task.wait(0.4) do
+    while task.wait(0.45) do
         if not ScreenGui or not ScreenGui.Parent then break end
         if State.AutoStats then
             pcall(function()
@@ -3173,11 +3169,11 @@ pcall(function()
     end)
 end)
 
--- Startup Animation
+-- Startup Animation (Clean graphics, zero lag)
 UI.SelectTab("Home")
 Services.TweenService:Create(MainFrame, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = DefaultSize}):Play()
 task.delay(0.4, function()
     ConfigReady = true
-    ApplyFFlags()
-    Notify("GOJO × SUKUNA V9.1", L("أهلاً بك يا " .. Config.OwnerName .. " (@" .. Config.RobloxUser .. ")! تم تفعيل رادار الفواكه التلقائي!", "Welcome " .. Config.OwnerName .. " (@" .. Config.RobloxUser .. ")! Live Fruit Radar Activated!"), 4)
+    ForceRestoreNormalGraphics()
+    Notify("GOJO × SUKUNA V9.2", L("تم إزالة اللاق وإرجاع الجودة الطبيعية 100%!", "Lag removed & natural graphics restored!"), 4)
 end)
