@@ -1,21 +1,20 @@
 --[[
     ====================================================================
-      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V7.6 BILINGUAL)
-      Owner & Developer: محمد (Mohammed)
-      Roblox: @Hmodii33  |  TikTok: @im_zinger (زينجر)
+      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V7.7 FULL)
+      Owner & Developer: Mohammed
+      Roblox: @Hmodii33  |  TikTok: @im_zinger
       Discord: https://discord.gg/mVVx48aTKb
     ====================================================================
 ]]
 
 local Config = {
-    Title = "GOJO × SUKUNA  |  BLOX FRUITS V7.6",
+    Title = "GOJO × SUKUNA  |  BLOX FRUITS V7.7",
     ToggleKey = Enum.KeyCode.RightControl,
-    SaveFileName = "GojoSukuna_BF_V76_Config.json",
-    OwnerName = "محمد (Mohammed)",
+    SaveFileName = "GojoSukuna_BF_V77_Config.json",
+    OwnerName = "Mohammed",
     RobloxUser = "Hmodii33",
     TikTokHandle = "@im_zinger",
     TikTokCopy = "im_zinger",
-    TikTokArabic = "زينجر",
     DiscordLink = "https://discord.gg/mVVx48aTKb",
     Presets = {
         ["Gojo vs Sukuna (Classic)"] = {Gojo = "15134244566", Sukuna = "6158538335"},
@@ -50,7 +49,13 @@ end)()
 if SafeParent:FindFirstChild("GojoSukuna_BF_Hub") then SafeParent.GojoSukuna_BF_Hub:Destroy() end
 if SafeParent:FindFirstChild("GojoSukuna_LangPicker") then SafeParent.GojoSukuna_LangPicker:Destroy() end
 
-local function Corner(p, r) local c = Instance.new("UICorner") c.CornerRadius = UDim.new(0, r) c.Parent = p return c end
+local function Corner(p, r)
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, r)
+    c.Parent = p
+    return c
+end
+
 local function Stroke(p, t, col, tr)
     local s = Instance.new("UIStroke")
     s.Thickness, s.Color, s.Transparency, s.ApplyStrokeMode, s.Parent = t or 1, col or Color3.fromRGB(255, 255, 255), tr or 0, Enum.ApplyStrokeMode.Border, p
@@ -58,7 +63,7 @@ local function Stroke(p, t, col, tr)
 end
 
 -- ====================================================================
--- شاشة اختيار اللغة الفخمة (UICorner Language Selector)
+-- Language Picker UI
 -- ====================================================================
 local SelectedLanguage = nil
 do
@@ -94,13 +99,13 @@ do
     HeaderBadge.Size, HeaderBadge.Position, HeaderBadge.BackgroundColor3, HeaderBadge.BackgroundTransparency, HeaderBadge.ZIndex, HeaderBadge.Parent = UDim2.new(0, 260, 0, 26), UDim2.new(0.5, -130, 0, 16), Color3.fromRGB(255, 255, 255), 0.08, 3, Card
     Corner(HeaderBadge, 13)
     local BadgeTxt = Instance.new("TextLabel")
-    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V7.6  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
+    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V7.7  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
 
     local TitleMain = Instance.new("TextLabel")
-    TitleMain.Size, TitleMain.Position, TitleMain.BackgroundTransparency, TitleMain.Text, TitleMain.Font, TitleMain.TextSize, TitleMain.TextColor3, TitleMain.ZIndex, TitleMain.Parent = UDim2.new(1, -24, 0, 30), UDim2.new(0, 12, 0, 50), 1, "اختر لغة السكربت  •  SELECT LANGUAGE", Enum.Font.GothamBlack, 15.5, Color3.fromRGB(255, 255, 255), 3, Card
+    TitleMain.Size, TitleMain.Position, TitleMain.BackgroundTransparency, TitleMain.Text, TitleMain.Font, TitleMain.TextSize, TitleMain.TextColor3, TitleMain.ZIndex, TitleMain.Parent = UDim2.new(1, -24, 0, 30), UDim2.new(0, 12, 0, 50), 1, "SELECT HUB LANGUAGE", Enum.Font.GothamBlack, 15.5, Color3.fromRGB(255, 255, 255), 3, Card
 
     local SubTitle = Instance.new("TextLabel")
-    SubTitle.Size, SubTitle.Position, SubTitle.BackgroundTransparency, SubTitle.Text, SubTitle.Font, SubTitle.TextSize, SubTitle.TextColor3, SubTitle.ZIndex, SubTitle.Parent = UDim2.new(1, -24, 0, 22), UDim2.new(0, 12, 0, 78), 1, "سيتم تشغيل كامل الواجهة والمهام السرية باللغة التي تختارها", Enum.Font.GothamMedium, 11.5, Color3.fromRGB(215, 215, 225), 3, Card
+    SubTitle.Size, SubTitle.Position, SubTitle.BackgroundTransparency, SubTitle.Text, SubTitle.Font, SubTitle.TextSize, SubTitle.TextColor3, SubTitle.ZIndex, SubTitle.Parent = UDim2.new(1, -24, 0, 22), UDim2.new(0, 12, 0, 78), 1, "Choose Arabic or English interface mode", Enum.Font.GothamMedium, 11.5, Color3.fromRGB(215, 215, 225), 3, Card
 
     local function CreateLangChoiceBtn(titleText, descText, posUDim, isPrimary, langCode)
         local Btn = Instance.new("TextButton")
@@ -120,8 +125,8 @@ do
         return Btn
     end
 
-    CreateLangChoiceBtn("العربية", "تشغيل السكربت بالكامل باللغة العربية", UDim2.new(0, 20, 0, 114), true, "AR")
-    CreateLangChoiceBtn("English", "Run entire hub in English", UDim2.new(1, -202, 0, 114), false, "EN")
+    CreateLangChoiceBtn("Arabic Mode", "Run Hub in Arabic", UDim2.new(0, 20, 0, 114), true, "AR")
+    CreateLangChoiceBtn("English Mode", "Run Hub in English", UDim2.new(1, -202, 0, 114), false, "EN")
 
     local Footer = Instance.new("TextLabel")
     Footer.Size, Footer.Position, Footer.BackgroundTransparency, Footer.Text, Footer.Font, Footer.TextSize, Footer.TextColor3, Footer.ZIndex, Footer.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 10, 1, -28), 1, "Developed by @" .. Config.RobloxUser .. "  |  TikTok: " .. Config.TikTokHandle, Enum.Font.Gotham, 10, Color3.fromRGB(185, 185, 195), 3, Card
@@ -149,7 +154,7 @@ local function L(ar, en)
 end
 
 -- ====================================================================
--- نظام الكاش للشخصية والإعدادات المحفوظة
+-- Character Cache & Config System
 -- ====================================================================
 local function RefreshCharacterCache(char)
     CachedChar, CachedCharParts = char, {}
@@ -183,7 +188,7 @@ local DefaultState = {
     MasteryCategory = "Blox Fruit", MasterySpecificTool = "AutoByCategory",
     AutoFruitSkills = true, MasteryKillHP = 35,
     AutoSea1Secrets = false,
-    AutoDojoQuests = false, SelectedDojoQuest = "Auto Detect / تلقائي",
+    AutoDojoQuests = false, SelectedDojoQuest = "Auto Detect",
     AutoRaceV2 = false, AutoRaceV3 = false,
     AutoKenV2Quest = false, AutoFarmKenDodges = false,
     AutoBuyLegendarySword = false, AutoSoulGuitar = false, AutoEliteHunter = false,
@@ -195,7 +200,7 @@ local DefaultState = {
     AutoRaid = false, AutoAwaken = false, SelectedRaidChip = "Flame",
     AutoFishing = false, AutoSellFish = false,
     AutoSailSeaHunt = false, AutoDriveForward = false, BoatRockAvoidance = true, AutoBuyBoat = true,
-    SelectedBoat = "Guardian", BoatSpeed = 245,
+    SelectedBoat = "Guardian", BoatSpeed = 260,
     AutoVolcanoEvent = false, AutoAzureEmbers = false, AutoLeviathan = false,
     AutoSeaBeasts = false, AutoSeaEvents = false, AutoShipRaids = false,
     AutoFarmBoss = false, AutoAllBosses = false, SelectedBoss = nil,
@@ -250,7 +255,7 @@ pcall(function()
 end)
 
 -- ====================================================================
--- نظام الطيران والتمركز فوق البوتات + تنظيف محرك القارب
+-- Flight, Hover & Autonomous Boat Engine
 -- ====================================================================
 local HoverTargetCF, ActiveFlightCallback = nil, nil
 local IsCombatHoverMode, LockCameraToTarget, IsMasteryFinishing = false, false, false
@@ -258,23 +263,28 @@ local CurrentAimTargetPos, FlightToken = nil, 0
 local ActiveMagnetTarget, ActiveMagnetFilter, ActiveMagnetRadius = nil, nil, 320
 local ActiveDrivenSeat = nil
 local ActiveSeaTarget = nil
+local LockedBoatSeaY = nil
 
 local function CleanupBoatMovers(seatPart)
+    LockedBoatSeaY = nil
     if not seatPart then return end
     pcall(function()
         if seatPart:IsA("VehicleSeat") then
             seatPart.ThrottleFloat = 0
             seatPart.SteerFloat = 0
+            seatPart.Throttle = 0
+            seatPart.Steer = 0
         end
         for _, name in ipairs({"GojoBoatVel", "GojoBoatGyro"}) do
             local obj = seatPart:FindFirstChild(name)
             if obj then obj:Destroy() end
         end
         local model = seatPart:FindFirstAncestorOfClass("Model")
-        if model and model.PrimaryPart then
-            for _, name in ipairs({"GojoBoatVel", "GojoBoatGyro"}) do
-                local obj = model.PrimaryPart:FindFirstChild(name)
-                if obj then obj:Destroy() end
+        if model then
+            for _, desc in ipairs(model:GetDescendants()) do
+                if desc.Name == "GojoBoatVel" or desc.Name == "GojoBoatGyro" then
+                    desc:Destroy()
+                end
             end
         end
     end)
@@ -321,7 +331,7 @@ local function FlyToDestination(targetCF, onArrived)
 end
 
 -- ====================================================================
--- واجهة GOJO × SUKUNA MONOCHROME HUB V7.6
+-- GOJO x SUKUNA MONOCHROME HUB V7.7
 -- ====================================================================
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name, ScreenGui.ResetOnSpawn, ScreenGui.ZIndexBehavior, ScreenGui.Parent = "GojoSukuna_BF_Hub", false, Enum.ZIndexBehavior.Sibling, SafeParent
@@ -492,7 +502,7 @@ table.insert(Connections, Services.UserInputService.InputBegan:Connect(function(
 end))
 
 -- ====================================================================
--- مكتبة عناصر الواجهة
+-- UI Controls Library
 -- ====================================================================
 local Sidebar = Instance.new("ScrollingFrame")
 Sidebar.Size, Sidebar.Position, Sidebar.BackgroundColor3, Sidebar.BackgroundTransparency, Sidebar.BorderSizePixel, Sidebar.ScrollBarThickness, Sidebar.AutomaticCanvasSize, Sidebar.CanvasSize, Sidebar.ZIndex, Sidebar.Parent = UDim2.new(0, 156, 1, -42), UDim2.new(0, 0, 0, 42), Color3.fromRGB(10, 10, 12), 0.25, 0, 2, Enum.AutomaticSize.Y, UDim2.new(0, 0, 0, 0), 8, MainFrame
@@ -660,7 +670,7 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
 end
 
 -- ====================================================================
--- التبويبات الثمانية
+-- Tabs Creation
 -- ====================================================================
 local HomePage     = UI.CreateTab("Home", L("الرئيسية", "Home"), "🏠", 1)
 local FarmingPage  = UI.CreateTab("Main Farm", L("التلفيل", "Main Farm"), "⚔️", 2)
@@ -672,7 +682,7 @@ local SettingsPage = UI.CreateTab("Settings", L("الإعدادات", "Settings"
 local CreditsPage  = UI.CreateTab("Credits", L("الحقوق", "Credits"), "👑", 8)
 
 -- ====================================================================
--- دوال الأسلحة والريس والبحث وفحص الفل مون
+-- Weapons, Race & Full Moon Helpers
 -- ====================================================================
 local IgnoredTools = {["pilot helmet"] = true, ["awakening"] = true, ["last resort"] = true, ["agility"] = true, ["water body"] = true, ["heavenly blood"] = true, ["energy core"] = true, ["heightened senses"] = true, ["fishing rod"] = true, ["basic rod"] = true, ["gold rod"] = true, ["shark rod"] = true, ["shell rod"] = true}
 local MeleeKeywords = {"combat", "dark step", "electric", "water kung fu", "dragon breath", "superhuman", "death step", "sharkman", "electric claw", "dragon talon", "godhuman", "sanguine"}
@@ -975,7 +985,7 @@ end, "SelectedBgPreset")
 UI.Slider(HomePage, L("وضوح صورة الخلفية (%)", "Background Shade Opacity (%)"), 20, 100, 62, function(val) SoftShade.BackgroundTransparency = math.clamp(val / 100, 0.15, 0.92) end, "BgBrightness")
 
 -- ====================================================================
--- محرك التدميج الصامت النظيف
+-- Silent Fast Attack & Combat Positioning Engine
 -- ====================================================================
 local function GetMobRoot(mob)
     return mob and (mob:FindFirstChild("HumanoidRootPart") or mob.PrimaryPart or mob:FindFirstChild("UpperTorso") or mob:FindFirstChild("Torso") or mob:FindFirstChildWhichIsA("BasePart"))
@@ -1101,7 +1111,7 @@ local function MagnetEnemies(centerHrp, filterName, radius)
 end
 
 -- ====================================================================
--- جدول المهام (1 -> 2800) + الماتيريال
+-- Quests & Materials Data
 -- ====================================================================
 local MaterialsDB = {
     ["Bones"] = {Mobs = {"Reborn Skeleton", "Living Zombie", "Demonic Soul", "Posessed Mummy"}, Spot = CFrame.new(-9500, 155, 5780)},
@@ -1335,12 +1345,12 @@ end, "AutoChests")
 UI.Toggle(FarmingPage, L("🔀 سيرفر هوب تلقائي إذا خلصت الصناديق", "🔀 Auto Server Hop When Chests Empty"), false, function(v) State.AutoChestHop = v end, "AutoChestHop")
 
 -- ====================================================================
--- [ 3. SEA & BOAT TAB (أوتو القارب المصلح + صيد وحوش البحر المتكامل) ]
+-- [ 3. SEA & BOAT TAB ]
 -- ====================================================================
 UI.Section(SeaPage, L("⛵ قيادة القارب التلقائية وصيد وحوش البحر (Auto Boat + Sea Beasts)", "⛵ Auto Boat Sail & Sea Beasts Hunt"))
 local BoatStatusLbl = UI.InfoLabel(SeaPage, L("⛵ حالة القارب والبحر: جاهز للإبحار وصيد وحوش البحر", "⛵ Boat & Sea Status: Ready to sail & hunt Sea Beasts"))
 
-UI.Toggle(SeaPage, L("🚢 أوتو قيادة القارب لصيد وحوش البحر (يبحر + يدعس وحوش البحر تلقائياً)", "🚢 Auto Sail Boat & Hunt Sea Beasts (Auto Drive + Auto Kill)"), false, function(v)
+UI.Toggle(SeaPage, L("🚢 أوتو قيادة القارب لصيد وحوش البحر (يركب ويبحر ويدعس تلقائي)", "🚢 Auto Sail Boat & Hunt Sea Beasts (Auto Drive + Auto Kill)"), false, function(v)
     State.AutoSailSeaHunt = v
     if v then
         DisableConflictingFarms("AutoSailSeaHunt")
@@ -1348,7 +1358,7 @@ UI.Toggle(SeaPage, L("🚢 أوتو قيادة القارب لصيد وحوش ا
         State.AutoBuyBoat = true
         if ConfigControls["AutoSeaBeasts"] then ConfigControls["AutoSeaBeasts"](true) end
         if ConfigControls["AutoBuyBoat"] then ConfigControls["AutoBuyBoat"](true) end
-        Notify("Sea Beasts Hunt", L("تم تشغيل الإبحار التلقائي! يركب القارب ويبحر ويدعس وحوش البحر تلقائياً!", "Auto Sail started! Boards boat, sails open sea, and hunts Sea Beasts!"), 4)
+        Notify("Sea Beasts Hunt", L("تم تشغيل الإبحار التلقائي! يركب القارب ويبحر من نفسه ويدعس وحوش البحر!", "Auto Sail started! Boards boat, drives automatically, and hunts Sea Beasts!"), 4)
     else
         CleanupBoatMovers(ActiveDrivenSeat)
         ActiveDrivenSeat = nil
@@ -1377,15 +1387,15 @@ UI.Toggle(SeaPage, L("🐉 أوتو قتل الليفاياثان (Auto Kill Lev
     if not v and not State.AutoSeaBeasts and not State.AutoSeaEvents and not State.AutoShipRaids then StopHoverAndTween() end
 end, "AutoLeviathan")
 
-UI.Section(SeaPage, L("🧭 إعدادات القارب والقيادة الحرة", "🧭 Boat Settings & Manual Camera Drive"))
+UI.Section(SeaPage, L("🧭 إعدادات القارب والقيادة الذاتية", "🧭 Boat Settings & Autonomous Drive"))
 UI.Dropdown(SeaPage, L("نوع القارب للشراء التلقائي", "Auto Buy Boat Type"), {"Guardian", "Sentinel", "Lantern", "Miracle", "Beast Hunter", "Sloop"}, function(b) State.SelectedBoat = b end, "SelectedBoat")
 UI.Toggle(SeaPage, L("🛒 شراء القارب تلقائياً إذا لم تملك قارب", "🛒 Auto Buy Boat If Missing"), true, function(v) State.AutoBuyBoat = v end, "AutoBuyBoat")
-UI.Toggle(SeaPage, L("🧭 قيادة حرة باتجاه نظرك (Camera Boat Drive)", "🧭 Free Boat Drive (Follows Camera)"), false, function(v)
+UI.Toggle(SeaPage, L("🧭 قيادة ذاتية مستمرة للقارب (يمشي القارب من نفسه بالبحر)", "🧭 Autonomous Boat Cruise (Drives Boat By Itself)"), false, function(v)
     State.AutoDriveForward = v
     if not v and not State.AutoSailSeaHunt then CleanupBoatMovers(ActiveDrivenSeat) ActiveDrivenSeat = nil end
 end, "AutoDriveForward")
 UI.Toggle(SeaPage, L("🪨 تفادي الصخور والجزر تلقائياً أثناء القيادة", "🪨 Auto Avoid Rocks & Islands"), true, function(v) State.BoatRockAvoidance = v end, "BoatRockAvoidance")
-UI.Slider(SeaPage, L("سرعة القارب", "Boat Speed"), 80, 380, 245, function(v) State.BoatSpeed = v end, "BoatSpeed")
+UI.Slider(SeaPage, L("سرعة القارب", "Boat Speed"), 80, 380, 260, function(v) State.BoatSpeed = v end, "BoatSpeed")
 
 UI.Section(SeaPage, L("🏝️ الجزر النادرة والبركان وكيتسوني", "🏝️ Rare Islands, Volcano & Kitsune"))
 UI.Button(SeaPage, L("🏝️ الطيران إلى جزيرة ميراج (Mirage Island)", "🏝️ Fly to Mirage Island"), function()
@@ -1793,14 +1803,14 @@ UI.Button(SettingsPage, L("❌ إغلاق السكربت بالكامل", "❌ D
 -- ====================================================================
 UI.Section(CreditsPage, L("👑 حقوق التطوير والتصميم الرسمي", "👑 Official Developer & Design Credits"))
 UI.InfoLabel(CreditsPage, L(
-    "👑 المطور: " .. Config.OwnerName .. "\n🎮 روبلوكس: @" .. Config.RobloxUser .. "\n🎵 تيك توك: " .. Config.TikTokHandle .. " (" .. Config.TikTokArabic .. ")\n💬 ديسكورد: " .. Config.DiscordLink,
-    "👑 Developer: " .. Config.OwnerName .. "\n🎮 Roblox: @" .. Config.RobloxUser .. "\n🎵 TikTok: " .. Config.TikTokHandle .. " (" .. Config.TikTokArabic .. ")\n💬 Discord: " .. Config.DiscordLink
+    "👑 المطور: " .. Config.OwnerName .. "\n🎮 روبلوكس: @" .. Config.RobloxUser .. "\n🎵 تيك توك: " .. Config.TikTokHandle .. "\n💬 ديسكورد: " .. Config.DiscordLink,
+    "👑 Developer: " .. Config.OwnerName .. "\n🎮 Roblox: @" .. Config.RobloxUser .. "\n🎵 TikTok: " .. Config.TikTokHandle .. "\n💬 Discord: " .. Config.DiscordLink
 ), 86)
 UI.Button(CreditsPage, L("📋 نسخ رابط الديسكورد", "📋 Copy Discord Link"), function() if CopyText(Config.DiscordLink) then Notify(L("تم النسخ", "Copied"), L("تم نسخ رابط الديسكورد!", "Discord link copied!"), 3) end end)
 UI.Button(CreditsPage, L("🎵 نسخ حساب تيك توك", "🎵 Copy TikTok Handle"), function() if CopyText(Config.TikTokCopy) then Notify("TikTok", L("تم نسخ حساب التيك توك!", "TikTok handle copied!"), 3) end end)
 
 -- ====================================================================
--- المحرك الفيزيائي للطيران + تجميع الوحوش + القيادة المصلحة للقارب
+-- Physics Engine, Mob Magnet & Guaranteed Autonomous Boat Steering
 -- ====================================================================
 local SeaWaypoints = {
     [2753915549] = {Vector3.new(-3500, 10, 6200), Vector3.new(3800, 10, 6800), Vector3.new(4200, 10, -2500), Vector3.new(-3800, 10, -3200)},
@@ -1812,7 +1822,7 @@ local SeaWaypointIdx = 1
 local function FindMyOwnedBoat(hrp)
     local boats = workspace:FindFirstChild("Boats")
     if not boats then return nil end
-    local bestBoat, bestDist = nil, 4000
+    local bestBoat, bestDist = nil, 4500
     for _, b in ipairs(boats:GetChildren()) do
         local owner = b:FindFirstChild("Owner")
         local seat = b:FindFirstChildWhichIsA("VehicleSeat", true)
@@ -1927,7 +1937,7 @@ table.insert(Connections, Services.RunService.Heartbeat:Connect(function(dt)
     end
 
     -- ================================================================
-    -- محرك قيادة القارب المصلح (VehicleSeat Direct CFrame + Velocity)
+    -- Autonomous Boat Movement (Drives Boat By Itself & Locks Sea Level)
     -- ================================================================
     local shouldDriveBoat = (State.AutoDriveForward or (State.AutoSailSeaHunt and not ActiveSeaTarget))
     local seat = hum.SeatPart
@@ -1935,68 +1945,70 @@ table.insert(Connections, Services.RunService.Heartbeat:Connect(function(dt)
         if ActiveDrivenSeat and ActiveDrivenSeat ~= seat then
             CleanupBoatMovers(ActiveDrivenSeat)
         end
-        ActiveDrivenSeat = seat
+        if ActiveDrivenSeat ~= seat then
+            ActiveDrivenSeat = seat
+            LockedBoatSeaY = seat.Position.Y
+        end
+        if not LockedBoatSeaY then LockedBoatSeaY = seat.Position.Y end
 
         local boatModel = seat:FindFirstAncestorOfClass("Model")
-        local dir
-
-        if State.AutoSailSeaHunt and not State.AutoDriveForward then
-            local wps = SeaWaypoints[game.PlaceId] or SeaWaypoints[7449423635]
-            local targetWp = wps[SeaWaypointIdx]
-            local flatVec = Vector3.new(targetWp.X - seat.Position.X, 0, targetWp.Z - seat.Position.Z)
-            if flatVec.Magnitude < 220 then
-                SeaWaypointIdx = (SeaWaypointIdx % #wps) + 1
-                targetWp = wps[SeaWaypointIdx]
-                flatVec = Vector3.new(targetWp.X - seat.Position.X, 0, targetWp.Z - seat.Position.Z)
-            end
-            dir = flatVec.Magnitude > 0.1 and flatVec.Unit or seat.CFrame.LookVector
-        else
-            local look = workspace.CurrentCamera.CFrame.LookVector
-            local flatLook = Vector3.new(look.X, 0, look.Z)
-            dir = flatLook.Magnitude > 0.1 and flatLook.Unit or Vector3.new(seat.CFrame.LookVector.X, 0, seat.CFrame.LookVector.Z).Unit
+        local wps = SeaWaypoints[game.PlaceId] or SeaWaypoints[7449423635]
+        local targetWp = wps[SeaWaypointIdx]
+        local flatVec = Vector3.new(targetWp.X - seat.Position.X, 0, targetWp.Z - seat.Position.Z)
+        if flatVec.Magnitude < 250 then
+            SeaWaypointIdx = (SeaWaypointIdx % #wps) + 1
+            targetWp = wps[SeaWaypointIdx]
+            flatVec = Vector3.new(targetWp.X - seat.Position.X, 0, targetWp.Z - seat.Position.Z)
         end
+        local dir = flatVec.Magnitude > 0.1 and flatVec.Unit or Vector3.new(seat.CFrame.LookVector.X, 0, seat.CFrame.LookVector.Z).Unit
 
         if State.BoatRockAvoidance then
             local params = RaycastParams.new()
             params.FilterDescendantsInstances = {char, boatModel or seat}
             params.FilterType = Enum.RaycastFilterType.Exclude
-            local hit = workspace:Raycast(seat.Position + Vector3.new(0, 8, 0), dir * 130, params)
+            local hit = workspace:Raycast(seat.Position + Vector3.new(0, 8, 0), dir * 150, params)
             if hit then
-                dir = (CFrame.Angles(0, math.rad(70), 0) * dir).Unit
-                if State.AutoSailSeaHunt then
-                    local wps = SeaWaypoints[game.PlaceId] or SeaWaypoints[7449423635]
-                    SeaWaypointIdx = (SeaWaypointIdx % #wps) + 1
-                end
+                dir = (CFrame.Angles(0, math.rad(75), 0) * dir).Unit
+                SeaWaypointIdx = (SeaWaypointIdx % #wps) + 1
             end
         end
 
-        local spd = State.BoatSpeed or 245
+        local spd = State.BoatSpeed or 260
         pcall(function()
             seat.ThrottleFloat = 1
+            seat.Throttle = 1
             seat.SteerFloat = 0
+            seat.Steer = 0
+
+            for _, part in ipairs((boatModel and boatModel:GetDescendants()) or {seat}) do
+                if part:IsA("BasePart") then
+                    part.Anchored = false
+                end
+            end
+
             local bv = seat:FindFirstChild("GojoBoatVel") or Instance.new("BodyVelocity")
             bv.Name = "GojoBoatVel"
-            bv.MaxForce = Vector3.new(9e9, 0, 9e9)
-            bv.Velocity = dir * spd
+            bv.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+            bv.Velocity = Vector3.new(dir.X * spd, 0, dir.Z * spd)
             bv.Parent = seat
 
             local bg = seat:FindFirstChild("GojoBoatGyro") or Instance.new("BodyGyro")
             bg.Name = "GojoBoatGyro"
-            bg.MaxTorque = Vector3.new(0, 9e9, 0)
-            bg.P = 4000
+            bg.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+            bg.P = 5000
             bg.CFrame = CFrame.lookAt(seat.Position, seat.Position + dir)
             bg.Parent = seat
 
-            -- تحريك ناعم مضمون مع فيزياء السيرفر
-            local stepMove = dir * (spd * dt * 0.85)
-            local newSeatCF = CFrame.lookAt(seat.Position + stepMove, seat.Position + stepMove + dir)
-            if boatModel and boatModel.PrimaryPart then
-                local offset = boatModel.PrimaryPart.CFrame:ToObjectSpace(seat.CFrame)
-                boatModel:PivotTo(newSeatCF * offset:Inverse())
+            local nextPos = Vector3.new(seat.Position.X + dir.X * spd * dt, LockedBoatSeaY, seat.Position.Z + dir.Z * spd * dt)
+            local newSeatCF = CFrame.lookAt(nextPos, nextPos + dir)
+            if boatModel then
+                local pivot = boatModel:GetPivot()
+                local rel = pivot:ToObjectSpace(seat.CFrame)
+                boatModel:PivotTo(newSeatCF * rel:Inverse())
             else
                 seat.CFrame = newSeatCF
             end
-            seat.AssemblyLinearVelocity = dir * spd
+            seat.AssemblyLinearVelocity = Vector3.new(dir.X * spd, 0, dir.Z * spd)
             seat.AssemblyAngularVelocity = Vector3.zero
         end)
     elseif ActiveDrivenSeat then
@@ -2006,7 +2018,7 @@ table.insert(Connections, Services.RunService.Heartbeat:Connect(function(dt)
 end))
 
 -- ====================================================================
--- حلقة الفارم الأساسية (Level 1->700->2800 / Nearest / Mastery / Material / Chests)
+-- Main Farm Loop (Level / Nearest / Mastery / Material / Chests)
 -- ====================================================================
 local function FindNearestMob(filterList, maxDist)
     local _, hrp = GetCharParts()
@@ -2222,7 +2234,7 @@ task.spawn(function()
 end)
 
 -- ====================================================================
--- حلقة البوسات + الرايد + القارب وأحداث البحر + أسرار العالم الأول + الدوجو
+-- Bosses, Raids, Autonomous Boat Sea Hunt & Secret Quests Loop
 -- ====================================================================
 task.spawn(function()
     local rainbowOrder = {"Stone", "Island Empress", "Kilo Admiral", "Captain Elephant", "Beautiful Pirate"}
@@ -2247,7 +2259,7 @@ task.spawn(function()
         local char, hrp, hum = GetCharParts()
         if not char or not hrp then continue end
 
-        -- البوسات
+        -- Bosses
         if State.AutoFarmBoss or State.AutoAllBosses or State.AutoEliteHunter or State.AutoCastleRaid or State.AutoFactoryRaid then
             local targetBoss = nil
             local enemies = workspace:FindFirstChild("Enemies")
@@ -2281,7 +2293,7 @@ task.spawn(function()
             end
         end
 
-        -- الرايد
+        -- Raids
         if State.AutoRaid then
             local wo = workspace:FindFirstChild("_WorldOrigin")
             local locs = wo and wo:FindFirstChild("Locations")
@@ -2362,27 +2374,29 @@ task.spawn(function()
             end
         end
 
-        -- أحداث البحر + قيادة القارب التلقائية لصيد وحوش البحر
+        -- Sea Events & Autonomous Boat Steering
         ActiveSeaTarget = nil
-        if State.AutoSeaBeasts or State.AutoSeaEvents or State.AutoShipRaids or State.AutoLeviathan or State.AutoSailSeaHunt then
+        if State.AutoSeaBeasts or State.AutoSeaEvents or State.AutoShipRaids or State.AutoLeviathan or State.AutoSailSeaHunt or State.AutoDriveForward then
             local seaTarget = nil
-            for _, folder in ipairs({workspace:FindFirstChild("SeaBeasts"), workspace:FindFirstChild("Enemies")}) do
-                if folder then
-                    for _, obj in ipairs(folder:GetChildren()) do
-                        local humObj = obj:FindFirstChildOfClass("Humanoid")
-                        local root = GetMobRoot(obj)
-                        if root and (not humObj or humObj.Health > 0) then
-                            local ln = obj.Name:lower()
-                            if ((State.AutoSeaBeasts or State.AutoSailSeaHunt) and ln:find("seabeast", 1, true))
-                            or (State.AutoSeaEvents and (ln:find("terror", 1, true) or ln:find("piranha", 1, true)))
-                            or (State.AutoShipRaids and (ln:find("ship", 1, true) or ln:find("brigade", 1, true)))
-                            or (State.AutoLeviathan and ln:find("leviathan", 1, true)) then
-                                seaTarget = obj break
+            if State.AutoSeaBeasts or State.AutoSeaEvents or State.AutoShipRaids or State.AutoLeviathan or State.AutoSailSeaHunt then
+                for _, folder in ipairs({workspace:FindFirstChild("SeaBeasts"), workspace:FindFirstChild("Enemies")}) do
+                    if folder then
+                        for _, obj in ipairs(folder:GetChildren()) do
+                            local humObj = obj:FindFirstChildOfClass("Humanoid")
+                            local root = GetMobRoot(obj)
+                            if root and (not humObj or humObj.Health > 0) then
+                                local ln = obj.Name:lower()
+                                if ((State.AutoSeaBeasts or State.AutoSailSeaHunt) and ln:find("seabeast", 1, true))
+                                or (State.AutoSeaEvents and (ln:find("terror", 1, true) or ln:find("piranha", 1, true)))
+                                or (State.AutoShipRaids and (ln:find("ship", 1, true) or ln:find("brigade", 1, true)))
+                                or (State.AutoLeviathan and ln:find("leviathan", 1, true)) then
+                                    seaTarget = obj break
+                                end
                             end
                         end
                     end
+                    if seaTarget then break end
                 end
-                if seaTarget then break end
             end
 
             ActiveSeaTarget = seaTarget
@@ -2395,7 +2409,7 @@ task.spawn(function()
                 EquipWeapon(State.SelectedWeapon, true)
                 MoveToCombatPos(CFrame.new(sRoot.Position + Vector3.new(0, 28, 0)), sRoot.Position, true)
                 AttackTarget(seaTarget, true)
-            elseif State.AutoSailSeaHunt then
+            elseif State.AutoSailSeaHunt or State.AutoDriveForward then
                 local myBoat = FindMyOwnedBoat(hrp)
                 if not myBoat then
                     BoatStatusLbl.Text = L("   ⛵ جاري شراء قارب (" .. State.SelectedBoat .. ")...", "   ⛵ Buying Boat (" .. State.SelectedBoat .. ")...")
@@ -2416,7 +2430,7 @@ task.spawn(function()
                             end
                         else
                             StopHoverAndTween()
-                            BoatStatusLbl.Text = L("   🧭 إبحار تلقائي في البحر المفتوح لرسبنة وحوش البحر...", "   🧭 Auto Sailing Open Sea to Spawn Sea Beasts...")
+                            BoatStatusLbl.Text = L("   🧭 القارب يبحر من نفسه بالبحر الآن...", "   🧭 Boat Cruising Autonomously...")
                         end
                     end
                 end
@@ -2463,7 +2477,7 @@ task.spawn(function()
             end
         end
 
-        -- مهام العالم الأول السرية (Update 30 — Lvl 2800 -> 3000)
+        -- First Sea Island Secrets
         if State.AutoSea1Secrets then
             if game.PlaceId ~= 2753915549 then
                 Sea1SecretLbl.Text = L("   ⭐ جاري الانتقال للعالم الأول...", "   ⭐ Traveling to 1st Sea...")
@@ -2504,7 +2518,7 @@ task.spawn(function()
             end
         end
 
-        -- مهام الدوجو والأحزمة الثمانية (Dragon Dojo Quests)
+        -- Dragon Dojo Quests
         if State.AutoDojoQuests then
             pcall(function()
                 Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("DojoTrainer", "RequestQuest")
@@ -2585,7 +2599,7 @@ task.spawn(function()
             end
         end
 
-        -- المهام النادرة (CDK / Dough King / Rainbow Haki / Tushita)
+        -- CDK / Dough King / Rainbow Haki / Tushita
         if State.AutoCDKQuest then
             pcall(function()
                 Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("CDKQuest", "Progress", "Good")
@@ -2683,7 +2697,7 @@ task.spawn(function()
             end
         end
 
-        -- الريس V2 & V3 & التنبؤ V2 & جيتار بروك & سايبر
+        -- Race V2 / V3 / Ken V2 / Soul Guitar / Saber
         if State.AutoRaceV2 then
             pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("Alchemist", "1") Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("Alchemist", "2") end)
             local foundFlower = nil
@@ -2764,7 +2778,7 @@ task.spawn(function()
 end)
 
 -- ====================================================================
--- حلقة الصيد + ESP + الفواكه والهاكي والنقاط + Anti-AFK
+-- Fishing, ESP, Fruits, Haki, Stats & Anti-AFK Loop
 -- ====================================================================
 task.spawn(function()
     local isLineCast, castTimestamp, lastSellTime = false, 0, 0
@@ -2907,7 +2921,7 @@ task.spawn(function()
 end)
 
 -- ====================================================================
--- حماية Anti-AFK وإعادة الدخول التلقائية + تشغيل الواجهة
+-- Anti-AFK, Auto Rejoin & Launch
 -- ====================================================================
 table.insert(Connections, LocalPlayer.Idled:Connect(function()
     if State.AntiAFK then
@@ -2928,4 +2942,4 @@ end))
 ConfigReady = true
 UI.SelectTab("Home")
 Services.TweenService:Create(MainFrame, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = DefaultSize}):Play()
-Notify("GOJO × SUKUNA V7.6", L("تم تشغيل السكربت باللغة العربية! (@Hmodii33)", "Hub loaded in English! (@Hmodii33)"), 4)
+Notify("GOJO × SUKUNA V7.7", L("تم تشغيل السكربت بالكامل! (@Hmodii33)", "Full Hub Loaded! (@Hmodii33)"), 4)
