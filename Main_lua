@@ -1,6 +1,7 @@
 --[[
     ====================================================================
-      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V9.4)
+      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V9.5)
+      Mobile Ultra-Lite & Zero-Lag Edition
       Owner & Developer: Mohammed
       Roblox: @Hmodii33  |  TikTok: @im_zinger
       Discord: https://discord.gg/mVVx48aTKb
@@ -8,7 +9,7 @@
 ]]
 
 local Config = {
-    Title = "GOJO × SUKUNA  |  BLOX FRUITS V9.4",
+    Title = "GOJO × SUKUNA  |  BLOX FRUITS V9.5",
     ToggleKey = Enum.KeyCode.RightControl,
     SaveFileName = "GojoSukuna_BF_V92_Config.json",
     OwnerName = "Mohammed",
@@ -40,7 +41,7 @@ local Services = {
 
 local LocalPlayer = Services.Players.LocalPlayer
 local Connections = {}
-local CachedChar, CachedHrp, CachedHum, CachedCharParts = nil, nil, nil, {}
+local CachedChar, CachedHrp, CachedHum, CachedCollideParts = nil, nil, nil, {}
 
 -- ====================================================================
 -- RED SCREEN FIX & GRAPHICS RESTORE
@@ -105,6 +106,8 @@ local function FixRedScreenAndResetGraphics()
                 eff.Color = Color3.fromRGB(199, 199, 199)
                 eff.Decay = Color3.fromRGB(106, 112, 125)
                 eff.Density = 0.3
+            elseif eff:IsA("BloomEffect") or eff:IsA("BlurEffect") or eff:IsA("SunRaysEffect") or eff:IsA("DepthOfFieldEffect") then
+                eff.Enabled = true
             end
         end
 
@@ -123,9 +126,24 @@ end
 
 FixRedScreenAndResetGraphics()
 
+-- ====================================================================
+-- MOBILE ULTRA ANTI-LAG ENGINE
+-- ====================================================================
+local AntiLagOriginConn = nil
+
 local function ApplyAntiLag(enabled)
     pcall(function()
+        settings().Rendering.QualityLevel = enabled and Enum.QualityLevel.Level01 or Enum.QualityLevel.Automatic
         Services.Lighting.GlobalShadows = not enabled
+        Services.Lighting.EnvironmentDiffuseScale = enabled and 0 or 1
+        Services.Lighting.EnvironmentSpecularScale = enabled and 0 or 1
+
+        for _, eff in ipairs(Services.Lighting:GetChildren()) do
+            if eff:IsA("BloomEffect") or eff:IsA("BlurEffect") or eff:IsA("SunRaysEffect") or eff:IsA("DepthOfFieldEffect") then
+                eff.Enabled = not enabled
+            end
+        end
+
         local terrain = workspace:FindFirstChildOfClass("Terrain")
         if terrain then
             terrain.WaterWaveSize = enabled and 0 or 0.15
@@ -133,12 +151,40 @@ local function ApplyAntiLag(enabled)
             terrain.WaterReflectance = enabled and 0 or 1
             terrain.WaterTransparency = enabled and 0 or 0.3
         end
+
         local mapFolder = workspace:FindFirstChild("Map")
         if mapFolder then
             for _, inst in ipairs(mapFolder:GetDescendants()) do
                 if inst:IsA("ParticleEmitter") or inst:IsA("Trail") or inst:IsA("Beam") or inst:IsA("Smoke") or inst:IsA("Fire") or inst:IsA("Sparkles") then
                     inst.Enabled = not enabled
+                elseif inst:IsA("BasePart") then
+                    if enabled then
+                        inst.CastShadow = false
+                    end
                 end
+            end
+        end
+
+        if AntiLagOriginConn then
+            AntiLagOriginConn:Disconnect()
+            AntiLagOriginConn = nil
+        end
+
+        if enabled then
+            local wo = workspace:FindFirstChild("_WorldOrigin")
+            if wo then
+                for _, child in ipairs(wo:GetChildren()) do
+                    if child.Name == "DamageCounter" or child.Name == "HitEffect" or child.Name == "Slash" then
+                        child:Destroy()
+                    end
+                end
+                AntiLagOriginConn = wo.ChildAdded:Connect(function(child)
+                    if child.Name == "DamageCounter" or child.Name == "HitEffect" or child.Name == "Slash" then
+                        task.defer(function()
+                            if child and child.Parent then child:Destroy() end
+                        end)
+                    end
+                end)
             end
         end
     end)
@@ -166,7 +212,7 @@ local function Stroke(p, t, col, tr)
 end
 
 -- ====================================================================
--- Language Picker UI
+-- Language Picker UI (Lightweight for Mobile)
 -- ====================================================================
 local SelectedLanguage = nil
 do
@@ -177,23 +223,15 @@ do
     Overlay.Size, Overlay.BackgroundColor3, Overlay.BackgroundTransparency, Overlay.BorderSizePixel, Overlay.Parent = UDim2.new(1, 0, 1, 0), Color3.fromRGB(0, 0, 0), 0.45, 0, LangGui
 
     local Card = Instance.new("Frame")
-    Card.Size, Card.Position, Card.BackgroundColor3, Card.BorderSizePixel, Card.ClipsDescendants, Card.Parent = UDim2.new(0, 0, 0, 0), UDim2.new(0.5, -210, 0.5, -135), Color3.fromRGB(10, 10, 13), 0, true, LangGui
+    Card.Size, Card.Position, Card.BackgroundColor3, Card.BorderSizePixel, Card.ClipsDescendants, Card.Parent = UDim2.new(0, 0, 0, 0), UDim2.new(0.5, -210, 0.5, -130), Color3.fromRGB(10, 10, 13), 0, true, LangGui
     Corner(Card, 18)
-
-    local CardStroke = Stroke(Card, 2.2, Color3.fromRGB(255, 255, 255), 0)
-    local CardGrad = Instance.new("UIGradient")
-    CardGrad.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(60, 60, 68)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))
-    })
-    CardGrad.Parent = CardStroke
+    Stroke(Card, 2, Color3.fromRGB(255, 255, 255), 0.15)
 
     local pDefault = Config.Presets["Gojo vs Sukuna (Classic)"]
     local BgGojo = Instance.new("ImageLabel")
-    BgGojo.Size, BgGojo.BackgroundTransparency, BgGojo.Image, BgGojo.ScaleType, BgGojo.ImageTransparency, BgGojo.ZIndex, BgGojo.Parent = UDim2.new(0.505, 0, 1, 0), 1, "rbxthumb://type=Asset&id=" .. pDefault.Gojo .. "&w=420&h=420", Enum.ScaleType.Crop, 0.25, 1, Card
+    BgGojo.Size, BgGojo.BackgroundTransparency, BgGojo.Image, BgGojo.ScaleType, BgGojo.ImageTransparency, BgGojo.ZIndex, BgGojo.Parent = UDim2.new(0.505, 0, 1, 0), 1, "rbxthumb://type=Asset&id=" .. pDefault.Gojo .. "&w=150&h=150", Enum.ScaleType.Crop, 0.25, 1, Card
     local BgSukuna = Instance.new("ImageLabel")
-    BgSukuna.Size, BgSukuna.Position, BgSukuna.BackgroundTransparency, BgSukuna.Image, BgSukuna.ScaleType, BgSukuna.ImageTransparency, BgSukuna.ZIndex, BgSukuna.Parent = UDim2.new(0.505, 0, 1, 0), UDim2.new(0.495, 0, 0, 0), 1, "rbxthumb://type=Asset&id=" .. pDefault.Sukuna .. "&w=420&h=420", Enum.ScaleType.Crop, 0.25, 1, Card
+    BgSukuna.Size, BgSukuna.Position, BgSukuna.BackgroundTransparency, BgSukuna.Image, BgSukuna.ScaleType, BgSukuna.ImageTransparency, BgSukuna.ZIndex, BgSukuna.Parent = UDim2.new(0.505, 0, 1, 0), UDim2.new(0.495, 0, 0, 0), 1, "rbxthumb://type=Asset&id=" .. pDefault.Sukuna .. "&w=150&h=150", Enum.ScaleType.Crop, 0.25, 1, Card
 
     local Shade = Instance.new("Frame")
     Shade.Size, Shade.BackgroundColor3, Shade.BackgroundTransparency, Shade.BorderSizePixel, Shade.ZIndex, Shade.Parent = UDim2.new(1, 0, 1, 0), Color3.fromRGB(8, 8, 11), 0.38, 0, 2, Card
@@ -202,7 +240,7 @@ do
     HeaderBadge.Size, HeaderBadge.Position, HeaderBadge.BackgroundColor3, HeaderBadge.BackgroundTransparency, HeaderBadge.ZIndex, HeaderBadge.Parent = UDim2.new(0, 260, 0, 26), UDim2.new(0.5, -130, 0, 16), Color3.fromRGB(255, 255, 255), 0.08, 3, Card
     Corner(HeaderBadge, 13)
     local BadgeTxt = Instance.new("TextLabel")
-    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V9.4  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
+    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V9.5  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
 
     local TitleMain = Instance.new("TextLabel")
     TitleMain.Size, TitleMain.Position, TitleMain.BackgroundTransparency, TitleMain.Text, TitleMain.Font, TitleMain.TextSize, TitleMain.TextColor3, TitleMain.ZIndex, TitleMain.Parent = UDim2.new(1, -24, 0, 30), UDim2.new(0, 12, 0, 50), 1, "SELECT HUB LANGUAGE", Enum.Font.GothamBlack, 15.5, Color3.fromRGB(255, 255, 255), 3, Card
@@ -234,18 +272,11 @@ do
     local Footer = Instance.new("TextLabel")
     Footer.Size, Footer.Position, Footer.BackgroundTransparency, Footer.Text, Footer.Font, Footer.TextSize, Footer.TextColor3, Footer.ZIndex, Footer.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 10, 1, -28), 1, "Developed by @" .. Config.RobloxUser .. "  |  TikTok: " .. Config.TikTokHandle, Enum.Font.Gotham, 10, Color3.fromRGB(185, 185, 195), 3, Card
 
-    Services.TweenService:Create(Card, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = UDim2.new(0, 420, 0, 255)}):Play()
-
-    task.spawn(function()
-        while LangGui and LangGui.Parent and not SelectedLanguage do
-            CardGrad.Rotation = (CardGrad.Rotation + 2.2) % 360
-            task.wait(0.05)
-        end
-    end)
+    Services.TweenService:Create(Card, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = UDim2.new(0, 420, 0, 255)}):Play()
 
     repeat task.wait(0.05) until SelectedLanguage ~= nil
 
-    local closeTw = Services.TweenService:Create(Card, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Size = UDim2.new(0, 0, 0, 0)})
+    local closeTw = Services.TweenService:Create(Card, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Size = UDim2.new(0, 0, 0, 0)})
     closeTw:Play()
     closeTw.Completed:Wait()
     LangGui:Destroy()
@@ -260,14 +291,18 @@ end
 -- Character Cache & Config System (Auto-Loads Saved Config)
 -- ====================================================================
 local CachedFlightBV = nil
+local CoreCollideNames = {"HumanoidRootPart", "UpperTorso", "LowerTorso", "Torso", "Head"}
 
 local function RefreshCharacterCache(char)
-    CachedChar, CachedCharParts, CachedFlightBV = char, {}, nil
+    CachedChar, CachedCollideParts, CachedFlightBV = char, {}, nil
     if not char then CachedHrp, CachedHum = nil, nil return end
     CachedHrp = char:FindFirstChild("HumanoidRootPart") or char:WaitForChild("HumanoidRootPart", 5)
     CachedHum = char:FindFirstChildOfClass("Humanoid") or char:WaitForChild("Humanoid", 5)
-    for _, obj in ipairs(char:GetDescendants()) do
-        if obj:IsA("BasePart") then table.insert(CachedCharParts, obj) end
+    for _, name in ipairs(CoreCollideNames) do
+        local p = char:FindFirstChild(name)
+        if p and p:IsA("BasePart") then
+            table.insert(CachedCollideParts, p)
+        end
     end
 end
 
@@ -286,8 +321,9 @@ table.insert(Connections, LocalPlayer.CharacterAdded:Connect(function(c) task.wa
 local DefaultState = {
     FlightSpeed = 295, HoverHeight = 16, SafeSkyFlight = true,
     SelectedBgPreset = "Gojo vs Sukuna (Classic)", BgBrightness = 62,
+    SelectedWeapon = "Melee",
     AutoFarmLevel = false, StopAt700 = false, AutoNextSea = true, SmartAccountStats = true, AutoBuyAbilities = true,
-    AutoFarmNearest = false, BringMobs = true, FastAttack = true, SelectedWeapon = "Melee",
+    AutoFarmNearest = false, BringMobs = true, FastAttack = true,
     AutoChests = false, AutoChestHop = false,
     AutoMastery = false, MasteryMode = "Smart",
     MasteryCategory = "Blox Fruit", MasterySpecificTool = "AutoByCategory",
@@ -370,7 +406,7 @@ pcall(function()
 end)
 
 -- ====================================================================
--- ZERO-STUTTER ENEMY CACHE (Eliminates FindFirstChild Loop Lag)
+-- ZERO-STUTTER ENEMY CACHE
 -- ====================================================================
 local CachedEnemies = {}
 
@@ -452,9 +488,8 @@ local function StopHoverAndTween()
             hrp.AssemblyAngularVelocity = Vector3.zero
         end
         if char and not State.NoClip then
-            for _, partName in ipairs({"HumanoidRootPart", "UpperTorso", "LowerTorso", "Torso"}) do
-                local p = char:FindFirstChild(partName)
-                if p and p:IsA("BasePart") then p.CanCollide = true end
+            for _, p in ipairs(CachedCollideParts) do
+                if p and p.Parent then p.CanCollide = true end
             end
         end
     end)
@@ -479,7 +514,7 @@ local function FlyToDestination(targetCF, onArrived)
 end
 
 -- ====================================================================
--- GOJO x SUKUNA MONOCHROME HUB V9.4
+-- GOJO x SUKUNA MONOCHROME HUB V9.5 (MOBILE ZERO-LAG)
 -- ====================================================================
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name, ScreenGui.ResetOnSpawn, ScreenGui.ZIndexBehavior, ScreenGui.Parent = "GojoSukuna_BF_Hub", false, Enum.ZIndexBehavior.Sibling, SafeParent
@@ -548,7 +583,6 @@ local function Notify(title, msg, dur, imageUrl)
             local IconBox = Instance.new("Frame")
             IconBox.Size, IconBox.Position, IconBox.BackgroundColor3, IconBox.ZIndex, IconBox.Parent = UDim2.new(0, 48, 0, 48), UDim2.new(0, 15, 0.5, -24), Color3.fromRGB(22, 22, 28), 82, Card
             Corner(IconBox, 8)
-            Stroke(IconBox, 1, Color3.fromRGB(255, 255, 255), 0.45)
 
             local IconImg = Instance.new("ImageLabel")
             IconImg.Size, IconImg.Position, IconImg.BackgroundTransparency, IconImg.Image, IconImg.ScaleType, IconImg.ZIndex, IconImg.Parent = UDim2.new(1, -6, 1, -6), UDim2.new(0, 3, 0, 3), 1, imageUrl, Enum.ScaleType.Fit, 83, IconBox
@@ -563,16 +597,13 @@ local function Notify(title, msg, dur, imageUrl)
 
         task.wait(dur or 4)
         if Card and Card.Parent then
-            Services.TweenService:Create(Card, TweenInfo.new(0.25), {BackgroundTransparency = 1}):Play()
-            task.wait(0.26)
             Card:Destroy()
         end
     end)
 end
 
 -- ====================================================================
--- ZERO-LAG TOP-LEVEL & TAG-BASED ENGINE for Chests & Spawned Fruits
--- (No workspace.DescendantAdded spam during combat!)
+-- PURE EVENT-DRIVEN FRUIT & CHEST TRACKER (ZERO PERIODIC SCANS)
 -- ====================================================================
 local KnownFruitNames = {
     "rocket", "spin", "chop", "blade", "spring", "bomb", "smoke", "spike",
@@ -716,13 +747,6 @@ pcall(function()
     end))
 end)
 
-task.spawn(function()
-    while task.wait(6) do
-        if not ScreenGui or not ScreenGui.Parent then break end
-        QuickScanWorkspaceItems()
-    end
-end)
-
 local function GetValidFruitsList()
     local list = {}
     for obj, handle in pairs(CachedFruits) do
@@ -772,24 +796,20 @@ local function FindNearestChest(myPos)
 end
 
 -- ====================================================================
--- Main Window & Chrome
+-- Main Window & Mobile-Optimized Chrome (Zero Gradient Loop Overhead)
 -- ====================================================================
 local DefaultSize, DefaultPos = UDim2.new(0, 695, 0, 445), UDim2.new(0.5, -347, 0.5, -222)
 local MainFrame = Instance.new("Frame")
 MainFrame.Name, MainFrame.Size, MainFrame.Position, MainFrame.BackgroundColor3, MainFrame.BorderSizePixel, MainFrame.ClipsDescendants, MainFrame.Parent = "MainFrame", UDim2.new(0, 0, 0, 0), DefaultPos, Color3.fromRGB(10, 10, 12), 0, true, ScreenGui
 Corner(MainFrame, 12)
-
-local MainStroke = Stroke(MainFrame, 2, Color3.fromRGB(255, 255, 255), 0)
-local StrokeGrad = Instance.new("UIGradient")
-StrokeGrad.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(65, 65, 70)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))})
-StrokeGrad.Parent = MainStroke
+Stroke(MainFrame, 1.8, Color3.fromRGB(255, 255, 255), 0.15)
 
 local initPreset = Config.Presets[State.SelectedBgPreset] or Config.Presets["Gojo vs Sukuna (Classic)"]
 local GojoImg = Instance.new("ImageLabel")
-GojoImg.Size, GojoImg.BackgroundTransparency, GojoImg.Image, GojoImg.ScaleType, GojoImg.ImageTransparency, GojoImg.ZIndex, GojoImg.Parent = UDim2.new(0.505, 0, 1, 0), 1, "rbxthumb://type=Asset&id=" .. initPreset.Gojo .. "&w=420&h=420", Enum.ScaleType.Crop, 0.08, 1, MainFrame
+GojoImg.Size, GojoImg.BackgroundTransparency, GojoImg.Image, GojoImg.ScaleType, GojoImg.ImageTransparency, GojoImg.ZIndex, GojoImg.Parent = UDim2.new(0.505, 0, 1, 0), 1, "rbxthumb://type=Asset&id=" .. initPreset.Gojo .. "&w=150&h=150", Enum.ScaleType.Crop, 0.1, 1, MainFrame
 
 local SukunaImg = Instance.new("ImageLabel")
-SukunaImg.Size, SukunaImg.Position, SukunaImg.BackgroundTransparency, SukunaImg.Image, SukunaImg.ScaleType, SukunaImg.ImageTransparency, SukunaImg.ZIndex, SukunaImg.Parent = UDim2.new(0.505, 0, 1, 0), UDim2.new(0.495, 0, 0, 0), 1, "rbxthumb://type=Asset&id=" .. initPreset.Sukuna .. "&w=420&h=420", Enum.ScaleType.Crop, 0.08, 1, MainFrame
+SukunaImg.Size, SukunaImg.Position, SukunaImg.BackgroundTransparency, SukunaImg.Image, SukunaImg.ScaleType, SukunaImg.ImageTransparency, SukunaImg.ZIndex, SukunaImg.Parent = UDim2.new(0.505, 0, 1, 0), UDim2.new(0.495, 0, 0, 0), 1, "rbxthumb://type=Asset&id=" .. initPreset.Sukuna .. "&w=150&h=150", Enum.ScaleType.Crop, 0.1, 1, MainFrame
 
 local SoftShade = Instance.new("Frame")
 SoftShade.Size, SoftShade.BackgroundColor3, SoftShade.BackgroundTransparency, SoftShade.BorderSizePixel, SoftShade.ZIndex, SoftShade.Parent = UDim2.new(1, 0, 1, 0), Color3.fromRGB(8, 8, 10), math.clamp((State.BgBrightness or 62) / 100, 0.15, 0.92), 0, 2, MainFrame
@@ -802,20 +822,17 @@ TitleLbl.Size, TitleLbl.Position, TitleLbl.BackgroundTransparency, TitleLbl.Text
 
 local function MakeTopBtn(text, offsetX, textSize)
     local b = Instance.new("TextButton")
-    b.Size, b.Position, b.BackgroundColor3, b.Text, b.Font, b.TextSize, b.TextColor3, b.AutoButtonColor, b.ZIndex, b.Parent = UDim2.new(0, 30, 0, 26), UDim2.new(1, offsetX, 0.5, -13), Color3.fromRGB(20, 20, 24), text, Enum.Font.GothamBold, textSize or 14, Color3.fromRGB(255, 255, 255), false, 7, TopBar
-    Corner(b, 6) Stroke(b, 1, Color3.fromRGB(255, 255, 255), 0.55)
+    b.Size, b.Position, b.BackgroundColor3, b.Text, b.Font, b.TextSize, b.TextColor3, b.AutoButtonColor, b.ZIndex, b.Parent = UDim2.new(0, 30, 0, 26), UDim2.new(1, offsetX, 0.5, -13), Color3.fromRGB(24, 24, 30), text, Enum.Font.GothamBold, textSize or 14, Color3.fromRGB(255, 255, 255), false, 7, TopBar
+    Corner(b, 6)
     return b
 end
 
 local CloseBtn, FullBtn, MinBtn = MakeTopBtn("X", -38, 13), MakeTopBtn("□", -74, 14), MakeTopBtn("-", -110, 17)
 
 local RestoreSquare = Instance.new("Frame")
-RestoreSquare.Size, RestoreSquare.Position, RestoreSquare.BackgroundColor3, RestoreSquare.Visible, RestoreSquare.ClipsDescendants, RestoreSquare.ZIndex, RestoreSquare.Parent = UDim2.new(0, 66, 0, 66), UDim2.new(0, 22, 0.5, -33), Color3.fromRGB(10, 10, 12), false, true, 30, ScreenGui
+RestoreSquare.Size, RestoreSquare.Position, RestoreSquare.BackgroundColor3, RestoreSquare.Visible, RestoreSquare.ClipsDescendants, RestoreSquare.ZIndex, RestoreSquare.Parent = UDim2.new(0, 64, 0, 64), UDim2.new(0, 22, 0.5, -32), Color3.fromRGB(10, 10, 12), false, true, 30, ScreenGui
 Corner(RestoreSquare, 16)
-local MiniStroke = Stroke(RestoreSquare, 2.4, Color3.fromRGB(255, 255, 255), 0)
-local MiniGrad = Instance.new("UIGradient")
-MiniGrad.Color = StrokeGrad.Color
-MiniGrad.Parent = MiniStroke
+Stroke(RestoreSquare, 2, Color3.fromRGB(255, 255, 255), 0.1)
 
 local MiniGojo = Instance.new("ImageLabel")
 MiniGojo.Size, MiniGojo.BackgroundTransparency, MiniGojo.Image, MiniGojo.ScaleType, MiniGojo.ZIndex, MiniGojo.Parent = UDim2.new(0.5, 0, 1, 0), 1, "rbxthumb://type=Asset&id=" .. initPreset.Gojo .. "&w=150&h=150", Enum.ScaleType.Crop, 31, RestoreSquare
@@ -823,14 +840,6 @@ local MiniSukuna = Instance.new("ImageLabel")
 MiniSukuna.Size, MiniSukuna.Position, MiniSukuna.BackgroundTransparency, MiniSukuna.Image, MiniSukuna.ScaleType, MiniSukuna.ZIndex, MiniSukuna.Parent = UDim2.new(0.5, 0, 1, 0), UDim2.new(0.5, 0, 0, 0), 1, "rbxthumb://type=Asset&id=" .. initPreset.Sukuna .. "&w=150&h=150", Enum.ScaleType.Crop, 31, RestoreSquare
 local MiniHitbox = Instance.new("TextButton")
 MiniHitbox.Size, MiniHitbox.BackgroundTransparency, MiniHitbox.Text, MiniHitbox.ZIndex, MiniHitbox.Parent = UDim2.new(1, 0, 1, 0), 1, "", 35, RestoreSquare
-
-task.spawn(function()
-    while task.wait(0.12) do
-        if not ScreenGui or not ScreenGui.Parent then break end
-        if MainFrame.Visible then StrokeGrad.Rotation = (StrokeGrad.Rotation + 4.0) % 360 end
-        if RestoreSquare.Visible then MiniGrad.Rotation = (MiniGrad.Rotation + 6.5) % 360 end
-    end
-end)
 
 local IsFullscreen, IsMinimized, SavedSize, SavedPos = false, false, DefaultSize, DefaultPos
 local function EnableCleanDrag(handle, target, onClick, blockFs)
@@ -860,25 +869,23 @@ EnableCleanDrag(TopBar, MainFrame, nil, true)
 local function MinimizeUI()
     if IsMinimized then return end
     IsMinimized = true
-    local tw = Services.TweenService:Create(MainFrame, TweenInfo.new(0.18), {Size = UDim2.new(0, 0, 0, 0)})
-    tw:Play() tw.Completed:Wait()
     MainFrame.Visible, RestoreSquare.Visible = false, true
 end
 local function RestoreUI()
     if not IsMinimized then return end
     IsMinimized = false
     RestoreSquare.Visible, MainFrame.Visible = false, true
-    Services.TweenService:Create(MainFrame, TweenInfo.new(0.24, Enum.EasingStyle.Back), {Size = IsFullscreen and UDim2.new(1, -24, 1, -24) or SavedSize}):Play()
+    MainFrame.Size = IsFullscreen and UDim2.new(1, -24, 1, -24) or SavedSize
 end
 local function ToggleFullscreen()
     if IsMinimized then return end
     IsFullscreen = not IsFullscreen
     if IsFullscreen then
         SavedSize, SavedPos, FullBtn.Text = MainFrame.Size, MainFrame.Position, "❐"
-        Services.TweenService:Create(MainFrame, TweenInfo.new(0.24), {Size = UDim2.new(1, -24, 1, -24), Position = UDim2.new(0, 12, 0, 12)}):Play()
+        MainFrame.Size, MainFrame.Position = UDim2.new(1, -24, 1, -24), UDim2.new(0, 12, 0, 12)
     else
         FullBtn.Text = "□"
-        Services.TweenService:Create(MainFrame, TweenInfo.new(0.24), {Size = SavedSize, Position = SavedPos}):Play()
+        MainFrame.Size, MainFrame.Position = SavedSize, SavedPos
     end
 end
 local function DestroyUI()
@@ -893,8 +900,6 @@ local function DestroyUI()
             if p.Character:FindFirstChild("Head") and p.Character.Head:FindFirstChild("MangaTag") then p.Character.Head.MangaTag:Destroy() end
         end
     end
-    local tw = Services.TweenService:Create(MainFrame, TweenInfo.new(0.18), {Size = UDim2.new(0, 0, 0, 0)})
-    tw:Play() tw.Completed:Wait()
     ScreenGui:Destroy()
 end
 
@@ -907,7 +912,7 @@ table.insert(Connections, Services.UserInputService.InputBegan:Connect(function(
 end))
 
 -- ====================================================================
--- Zero-Lag UI Controls Library (Fixed CanvasSize instead of AutomaticSize)
+-- Ultra-Light Mobile UI Library (Zero UIStroke Overdraw in Lists)
 -- ====================================================================
 local Sidebar = Instance.new("ScrollingFrame")
 Sidebar.Size, Sidebar.Position, Sidebar.BackgroundColor3, Sidebar.BackgroundTransparency, Sidebar.BorderSizePixel, Sidebar.ScrollBarThickness, Sidebar.CanvasSize, Sidebar.ZIndex, Sidebar.Parent = UDim2.new(0, 156, 1, -42), UDim2.new(0, 0, 0, 42), Color3.fromRGB(10, 10, 12), 0.25, 0, 2, UDim2.new(0, 0, 0, 0), 8, MainFrame
@@ -922,22 +927,21 @@ end)
 local ContentHolder = Instance.new("Frame")
 ContentHolder.Size, ContentHolder.Position, ContentHolder.BackgroundTransparency, ContentHolder.ZIndex, ContentHolder.Parent = UDim2.new(1, -158, 1, -42), UDim2.new(0, 158, 0, 42), 1, 8, MainFrame
 
-local UI = {Tabs = {}, Pages = {}, TabStrokes = {}}
+local UI = {Tabs = {}, Pages = {}}
 function UI.SelectTab(name)
     for tName, btn in pairs(UI.Tabs) do
         local on = (tName == name)
-        btn.BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(18, 18, 22)
-        btn.BackgroundTransparency = on and 0.04 or 0.2
+        btn.BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(20, 20, 25)
+        btn.BackgroundTransparency = on and 0.04 or 0.18
         btn.TextColor3 = on and Color3.fromRGB(10, 10, 12) or Color3.fromRGB(245, 245, 248)
-        if UI.TabStrokes[tName] then UI.TabStrokes[tName].Transparency = on and 0.1 or 0.65 end
         UI.Pages[tName].Visible = on
     end
 end
 
 function UI.CreateTab(id, displayLabel, icon, order)
     local Btn = Instance.new("TextButton")
-    Btn.Size, Btn.BackgroundColor3, Btn.BackgroundTransparency, Btn.Text, Btn.Font, Btn.TextSize, Btn.TextColor3, Btn.LayoutOrder, Btn.AutoButtonColor, Btn.ZIndex, Btn.Parent = UDim2.new(0, 138, 0, 34), Color3.fromRGB(18, 18, 22), 0.2, icon .. "  " .. displayLabel, Enum.Font.GothamBold, 11.5, Color3.fromRGB(245, 245, 248), order, false, 10, Sidebar
-    Corner(Btn, 8) UI.TabStrokes[id] = Stroke(Btn, 1, Color3.fromRGB(255, 255, 255), 0.65)
+    Btn.Size, Btn.BackgroundColor3, Btn.BackgroundTransparency, Btn.Text, Btn.Font, Btn.TextSize, Btn.TextColor3, Btn.LayoutOrder, Btn.AutoButtonColor, Btn.ZIndex, Btn.Parent = UDim2.new(0, 138, 0, 34), Color3.fromRGB(20, 20, 25), 0.18, icon .. "  " .. displayLabel, Enum.Font.GothamBold, 11.5, Color3.fromRGB(245, 245, 248), order, false, 10, Sidebar
+    Corner(Btn, 8)
     local Page = Instance.new("ScrollingFrame")
     Page.Size, Page.Position, Page.BackgroundTransparency, Page.ScrollBarThickness, Page.CanvasSize, Page.Visible, Page.ZIndex, Page.Parent = UDim2.new(1, -16, 1, -14), UDim2.new(0, 8, 0, 7), 1, 3, UDim2.new(0, 0, 0, 0), false, 9, ContentHolder
     local Layout = Instance.new("UIListLayout")
@@ -958,15 +962,15 @@ end
 
 function UI.InfoLabel(page, text, height)
     local L = Instance.new("TextLabel")
-    L.Size, L.BackgroundColor3, L.BackgroundTransparency, L.Text, L.Font, L.TextSize, L.TextColor3, L.TextXAlignment, L.TextWrapped, L.ZIndex, L.Parent = UDim2.new(1, -6, 0, height or 28), Color3.fromRGB(14, 14, 18), 0.25, "   " .. text, Enum.Font.GothamBold, 11, Color3.fromRGB(225, 225, 232), Enum.TextXAlignment.Left, true, 10, page
-    Corner(L, 6) Stroke(L, 1, Color3.fromRGB(255, 255, 255), 0.78)
+    L.Size, L.BackgroundColor3, L.BackgroundTransparency, L.Text, L.Font, L.TextSize, L.TextColor3, L.TextXAlignment, L.TextWrapped, L.ZIndex, L.Parent = UDim2.new(1, -6, 0, height or 28), Color3.fromRGB(16, 16, 22), 0.16, "   " .. text, Enum.Font.GothamBold, 11, Color3.fromRGB(225, 225, 232), Enum.TextXAlignment.Left, true, 10, page
+    Corner(L, 6)
     return L
 end
 
 function UI.Button(page, text, callback)
     local B = Instance.new("TextButton")
-    B.Size, B.BackgroundColor3, B.BackgroundTransparency, B.Text, B.Font, B.TextSize, B.TextColor3, B.TextXAlignment, B.AutoButtonColor, B.ZIndex, B.Parent = UDim2.new(1, -6, 0, 35), Color3.fromRGB(16, 16, 20), 0.22, "   " .. text, Enum.Font.GothamBold, 11, Color3.fromRGB(245, 245, 248), Enum.TextXAlignment.Left, false, 10, page
-    Corner(B, 7) Stroke(B, 1, Color3.fromRGB(255, 255, 255), 0.68)
+    B.Size, B.BackgroundColor3, B.BackgroundTransparency, B.Text, B.Font, B.TextSize, B.TextColor3, B.TextXAlignment, B.AutoButtonColor, B.ZIndex, B.Parent = UDim2.new(1, -6, 0, 35), Color3.fromRGB(20, 20, 26), 0.15, "   " .. text, Enum.Font.GothamBold, 11, Color3.fromRGB(245, 245, 248), Enum.TextXAlignment.Left, false, 10, page
+    Corner(B, 7)
     B.MouseButton1Click:Connect(function() if callback then callback() end end)
     return B
 end
@@ -974,12 +978,12 @@ end
 function UI.Toggle(page, text, defaultVal, callback, stateKey)
     local on = (stateKey and State[stateKey] ~= nil) and State[stateKey] or (defaultVal or false)
     local Row = Instance.new("TextButton")
-    Row.Size, Row.BackgroundColor3, Row.BackgroundTransparency, Row.Text, Row.AutoButtonColor, Row.ZIndex, Row.Parent = UDim2.new(1, -6, 0, 35), Color3.fromRGB(16, 16, 20), 0.22, "", false, 10, page
-    Corner(Row, 7) Stroke(Row, 1, Color3.fromRGB(255, 255, 255), 0.68)
+    Row.Size, Row.BackgroundColor3, Row.BackgroundTransparency, Row.Text, Row.AutoButtonColor, Row.ZIndex, Row.Parent = UDim2.new(1, -6, 0, 35), Color3.fromRGB(20, 20, 26), 0.15, "", false, 10, page
+    Corner(Row, 7)
     local Lbl = Instance.new("TextLabel")
     Lbl.Size, Lbl.Position, Lbl.BackgroundTransparency, Lbl.Text, Lbl.Font, Lbl.TextSize, Lbl.TextColor3, Lbl.TextXAlignment, Lbl.ZIndex, Lbl.Parent = UDim2.new(1, -62, 1, 0), UDim2.new(0, 11, 0, 0), 1, text, Enum.Font.GothamBold, 11, Color3.fromRGB(245, 245, 248), Enum.TextXAlignment.Left, 11, Row
     local Bg = Instance.new("Frame")
-    Bg.Size, Bg.Position, Bg.BackgroundColor3, Bg.ZIndex, Bg.Parent = UDim2.new(0, 38, 0, 18), UDim2.new(1, -48, 0.5, -9), on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(36, 36, 42), 11, Row
+    Bg.Size, Bg.Position, Bg.BackgroundColor3, Bg.ZIndex, Bg.Parent = UDim2.new(0, 38, 0, 18), UDim2.new(1, -48, 0.5, -9), on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(42, 42, 50), 11, Row
     Corner(Bg, 9)
     local Knob = Instance.new("Frame")
     Knob.Size, Knob.Position, Knob.BackgroundColor3, Knob.ZIndex, Knob.Parent = UDim2.new(0, 12, 0, 12), on and UDim2.new(1, -15, 0.5, -6) or UDim2.new(0, 3, 0.5, -6), on and Color3.fromRGB(10, 10, 12) or Color3.fromRGB(230, 230, 235), 12, Bg
@@ -987,7 +991,7 @@ function UI.Toggle(page, text, defaultVal, callback, stateKey)
     local function Set(val, skipSave)
         on = val
         if stateKey then State[stateKey] = on end
-        Bg.BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(36, 36, 42)
+        Bg.BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(42, 42, 50)
         Knob.Position = on and UDim2.new(1, -15, 0.5, -6) or UDim2.new(0, 3, 0.5, -6)
         Knob.BackgroundColor3 = on and Color3.fromRGB(10, 10, 12) or Color3.fromRGB(230, 230, 235)
         if callback then callback(on) end
@@ -1006,12 +1010,12 @@ end
 function UI.Slider(page, text, minV, maxV, defV, callback, stateKey)
     local val = math.clamp(math.floor((stateKey and State[stateKey] ~= nil) and State[stateKey] or (defV or minV)), minV, maxV)
     local Box = Instance.new("Frame")
-    Box.Size, Box.BackgroundColor3, Box.BackgroundTransparency, Box.ZIndex, Box.Parent = UDim2.new(1, -6, 0, 46), Color3.fromRGB(16, 16, 20), 0.22, 10, page
-    Corner(Box, 7) Stroke(Box, 1, Color3.fromRGB(255, 255, 255), 0.68)
+    Box.Size, Box.BackgroundColor3, Box.BackgroundTransparency, Box.ZIndex, Box.Parent = UDim2.new(1, -6, 0, 46), Color3.fromRGB(20, 20, 26), 0.15, 10, page
+    Corner(Box, 7)
     local T = Instance.new("TextLabel")
     T.Size, T.Position, T.BackgroundTransparency, T.Text, T.Font, T.TextSize, T.TextColor3, T.TextXAlignment, T.ZIndex, T.Parent = UDim2.new(1, -22, 0, 20), UDim2.new(0, 11, 0, 4), 1, text .. ": " .. tostring(val), Enum.Font.GothamBold, 11, Color3.fromRGB(245, 245, 248), Enum.TextXAlignment.Left, 11, Box
     local Track = Instance.new("TextButton")
-    Track.Size, Track.Position, Track.BackgroundColor3, Track.Text, Track.AutoButtonColor, Track.ZIndex, Track.Parent = UDim2.new(1, -22, 0, 8), UDim2.new(0, 11, 0, 28), Color3.fromRGB(36, 36, 42), "", false, 11, Box
+    Track.Size, Track.Position, Track.BackgroundColor3, Track.Text, Track.AutoButtonColor, Track.ZIndex, Track.Parent = UDim2.new(1, -22, 0, 8), UDim2.new(0, 11, 0, 28), Color3.fromRGB(42, 42, 50), "", false, 11, Box
     Corner(Track, 4)
     local Fill = Instance.new("Frame")
     Fill.Size, Fill.BackgroundColor3, Fill.BorderSizePixel, Fill.ZIndex, Fill.Parent = UDim2.new(math.clamp((val - minV) / (maxV - minV), 0, 1), 0, 1, 0), Color3.fromRGB(255, 255, 255), 0, 12, Track
@@ -1039,12 +1043,12 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
         for _, item in ipairs(list) do if item == State[stateKey] then current = item break end end
     end
     local Box = Instance.new("Frame")
-    Box.Size, Box.BackgroundColor3, Box.BackgroundTransparency, Box.ClipsDescendants, Box.ZIndex, Box.Parent = UDim2.new(1, -6, 0, 35), Color3.fromRGB(16, 16, 20), 0.22, true, 10, page
-    Corner(Box, 7) Stroke(Box, 1, Color3.fromRGB(255, 255, 255), 0.68)
+    Box.Size, Box.BackgroundColor3, Box.BackgroundTransparency, Box.ClipsDescendants, Box.ZIndex, Box.Parent = UDim2.new(1, -6, 0, 35), Color3.fromRGB(20, 20, 26), 0.15, true, 10, page
+    Corner(Box, 7)
     local Head = Instance.new("TextButton")
     Head.Size, Head.BackgroundTransparency, Head.Text, Head.Font, Head.TextSize, Head.TextColor3, Head.TextXAlignment, Head.ZIndex, Head.Parent = UDim2.new(1, 0, 0, 35), 1, "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  ▼", Enum.Font.GothamBold, 11, Color3.fromRGB(245, 245, 248), Enum.TextXAlignment.Left, 11, Box
     local Scroll = Instance.new("ScrollingFrame")
-    Scroll.Size, Scroll.Position, Scroll.BackgroundColor3, Scroll.ScrollBarThickness, Scroll.CanvasSize, Scroll.ZIndex, Scroll.Parent = UDim2.new(1, -12, 0, 115), UDim2.new(0, 6, 0, 37), Color3.fromRGB(10, 10, 13), 2, UDim2.new(0, 0, 0, 0), 11, Box
+    Scroll.Size, Scroll.Position, Scroll.BackgroundColor3, Scroll.ScrollBarThickness, Scroll.CanvasSize, Scroll.ZIndex, Scroll.Parent = UDim2.new(1, -12, 0, 115), UDim2.new(0, 6, 0, 37), Color3.fromRGB(12, 12, 16), 2, UDim2.new(0, 0, 0, 0), 11, Box
     Corner(Scroll, 6)
     local Lst = Instance.new("UIListLayout") Lst.Padding, Lst.Parent = UDim.new(0, 3), Scroll
     Lst:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
@@ -1068,7 +1072,7 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
         Head.Text = "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  " .. (open and "▲" or "▼")
         for _, item in ipairs(newList) do
             local Opt = Instance.new("TextButton")
-            Opt.Size, Opt.BackgroundColor3, Opt.Text, Opt.Font, Opt.TextSize, Opt.TextColor3, Opt.TextXAlignment, Opt.ZIndex, Opt.Parent = UDim2.new(1, -6, 0, 25), Color3.fromRGB(24, 24, 30), "  " .. tostring(item), Enum.Font.GothamMedium, 11, Color3.fromRGB(235, 235, 240), Enum.TextXAlignment.Left, 12, Scroll
+            Opt.Size, Opt.BackgroundColor3, Opt.Text, Opt.Font, Opt.TextSize, Opt.TextColor3, Opt.TextXAlignment, Opt.ZIndex, Opt.Parent = UDim2.new(1, -6, 0, 25), Color3.fromRGB(26, 26, 32), "  " .. tostring(item), Enum.Font.GothamMedium, 11, Color3.fromRGB(235, 235, 240), Enum.TextXAlignment.Left, 12, Scroll
             Corner(Opt, 5)
             Opt.MouseButton1Click:Connect(function() SelectItem(item, false) end)
         end
@@ -1288,8 +1292,8 @@ local function FindFrozenDim() return FindIslandObj("FrozenDimension", "Frozen D
 -- [ 1. HOME TAB ]
 -- ====================================================================
 local ProfileCard = Instance.new("Frame")
-ProfileCard.Size, ProfileCard.BackgroundColor3, ProfileCard.BackgroundTransparency, ProfileCard.ZIndex, ProfileCard.Parent = UDim2.new(1, -6, 0, 74), Color3.fromRGB(12, 12, 16), 0.35, 10, HomePage
-Corner(ProfileCard, 8) Stroke(ProfileCard, 1, Color3.fromRGB(255, 255, 255), 0.55)
+ProfileCard.Size, ProfileCard.BackgroundColor3, ProfileCard.BackgroundTransparency, ProfileCard.ZIndex, ProfileCard.Parent = UDim2.new(1, -6, 0, 74), Color3.fromRGB(16, 16, 22), 0.2, 10, HomePage
+Corner(ProfileCard, 8)
 local Avatar = Instance.new("ImageLabel")
 Avatar.Size, Avatar.Position, Avatar.BackgroundColor3, Avatar.Image, Avatar.ZIndex, Avatar.Parent = UDim2.new(0, 52, 0, 52), UDim2.new(0, 11, 0.5, -26), Color3.fromRGB(22, 22, 26), "rbxthumb://type=AvatarHeadShot&id=" .. LocalPlayer.UserId .. "&w=150&h=150", 11, ProfileCard
 Corner(Avatar, 26)
@@ -1302,8 +1306,8 @@ PerfLbl.Size, PerfLbl.Position, PerfLbl.BackgroundTransparency, PerfLbl.Text, Pe
 
 UI.Section(HomePage, L("🌕 متتبع الفل مون ومؤقت الليلة (Full Moon 0/5 → 5/5)", "🌕 Full Moon Tracker & Night Timer (0/5 → 5/5)"))
 local FullMoonCard = Instance.new("Frame")
-FullMoonCard.Size, FullMoonCard.BackgroundColor3, FullMoonCard.BackgroundTransparency, FullMoonCard.ZIndex, FullMoonCard.Parent = UDim2.new(1, -6, 0, 88), Color3.fromRGB(12, 12, 16), 0.24, 10, HomePage
-Corner(FullMoonCard, 8) Stroke(FullMoonCard, 1.2, Color3.fromRGB(255, 255, 255), 0.45)
+FullMoonCard.Size, FullMoonCard.BackgroundColor3, FullMoonCard.BackgroundTransparency, FullMoonCard.ZIndex, FullMoonCard.Parent = UDim2.new(1, -6, 0, 88), Color3.fromRGB(16, 16, 22), 0.16, 10, HomePage
+Corner(FullMoonCard, 8)
 
 local FMStageLbl = Instance.new("TextLabel")
 FMStageLbl.Size, FMStageLbl.Position, FMStageLbl.BackgroundTransparency, FMStageLbl.Text, FMStageLbl.Font, FMStageLbl.TextSize, FMStageLbl.TextColor3, FMStageLbl.TextXAlignment, FMStageLbl.ZIndex, FMStageLbl.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 10, 0, 6), 1, L("🌕 الفل مون:  [ 0 / 5 ]  ○○○○○  —  جاري الفحص...", "🌕 Full Moon:  [ 0 / 5 ]  ○○○○○  —  Scanning..."), Enum.Font.GothamBlack, 11.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 11, FullMoonCard
@@ -1328,22 +1332,15 @@ local RadarLbl2 = UI.InfoLabel(HomePage, L("🦊 كيتسوني: جاري الف
 local RadarLbl3 = UI.InfoLabel(HomePage, L("🌕 القمر: جاري الفحص...    |   🧬 الريس الحالي: ...", "🌕 Moon: Scanning...     |   🧬 Current Race: ..."))
 local RadarLbl4 = UI.InfoLabel(HomePage, L("🍏 فواكه بالأرض: جاري الفحص... | 👥 لاعبي السيرفر: ...", "🍏 Fruits Spawned: Scanning... | 👥 Players: ..."))
 
--- Background Radar & FPS Loop (Decoupled from RenderStepped to eliminate 1-second micro-stutters)
 task.spawn(function()
-    local last, frames, FullMoonAlerted = tick(), 0, false
+    local FullMoonAlerted = false
     local seaName = (game.PlaceId == 2753915549 and "1st Sea") or (game.PlaceId == 4442272183 and "2nd Sea") or "3rd Sea"
-    table.insert(Connections, Services.RunService.Heartbeat:Connect(function()
-        frames = frames + 1
-    end))
-    while task.wait(1) do
+    while task.wait(1.2) do
         if not ScreenGui or not ScreenGui.Parent then break end
-        local elapsed = math.max(tick() - last, 0.001)
-        local fps = math.floor(frames / elapsed)
-        frames, last = 0, tick()
-
-        if MainFrame.Visible then
+        if MainFrame.Visible and UI.Pages["Home"].Visible then
             local ping = 0
             pcall(function() ping = math.floor(game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValue()) end)
+            local fps = math.clamp(math.floor(1 / math.max(Services.RunService.RenderStepped:Wait(), 0.008)), 1, 240)
             PerfLbl.Text = "FPS: " .. fps .. "  •  Ping: " .. ping .. "ms  •  " .. seaName
             pcall(function()
                 local d = LocalPlayer:FindFirstChild("Data")
@@ -1397,8 +1394,8 @@ UI.Section(HomePage, L("🎨 تخصيص خلفية غوجو وسكونا", "🎨
 UI.Dropdown(HomePage, L("اختر صورة الخلفية", "Select Background Preset"), {"Gojo vs Sukuna (Classic)", "Domain Expansion Edition", "Gojo & Sukuna Alt"}, function(presetName)
     local p = Config.Presets[presetName]
     if p then
-        GojoImg.Image = "rbxthumb://type=Asset&id=" .. p.Gojo .. "&w=420&h=420"
-        SukunaImg.Image = "rbxthumb://type=Asset&id=" .. p.Sukuna .. "&w=420&h=420"
+        GojoImg.Image = "rbxthumb://type=Asset&id=" .. p.Gojo .. "&w=150&h=150"
+        SukunaImg.Image = "rbxthumb://type=Asset&id=" .. p.Sukuna .. "&w=150&h=150"
         MiniGojo.Image = "rbxthumb://type=Asset&id=" .. p.Gojo .. "&w=150&h=150"
         MiniSukuna.Image = "rbxthumb://type=Asset&id=" .. p.Sukuna .. "&w=150&h=150"
     end
@@ -1406,7 +1403,7 @@ end, "SelectedBgPreset")
 UI.Slider(HomePage, L("وضوح صورة الخلفية (%)", "Background Shade Opacity (%)"), 20, 100, 62, function(val) SoftShade.BackgroundTransparency = math.clamp(val / 100, 0.15, 0.92) end, "BgBrightness")
 
 -- ====================================================================
--- Silent Fast Attack & Combat Positioning Engine (Zero-Allocation)
+-- Silent Fast Attack & Combat Engine (Zero-Allocation Buffer)
 -- ====================================================================
 local function GetMobRoot(mob)
     if not mob then return nil end
@@ -1440,6 +1437,7 @@ end
 
 local LastActivateTime, LastSkillTime, SkillIndex = 0, 0, 1
 local SkillKeysOrder = {Enum.KeyCode.Z, Enum.KeyCode.X, Enum.KeyCode.C, Enum.KeyCode.V}
+local HitOthersBuffer = {}
 
 local function PerformFastHit()
     if IsMasteryFinishing or not IsCombatHoverMode or not HoverTargetCF then return end
@@ -1448,7 +1446,8 @@ local function PerformFastHit()
     local equipped = char:FindFirstChildOfClass("Tool")
     if not equipped or equipped.ToolTip == "Gun" then return end
 
-    local othersList, primaryPart, myPos = {}, nil, hrp.Position
+    table.clear(HitOthersBuffer)
+    local primaryPart, myPos = nil, hrp.Position
     for m, entry in pairs(CachedEnemies) do
         if not m or not m.Parent or not entry.Root or not entry.Root.Parent then
             CachedEnemies[m] = nil
@@ -1458,9 +1457,9 @@ local function PerformFastHit()
                 if not primaryPart then
                     primaryPart = mHead
                 else
-                    table.insert(othersList, {m, mHead})
+                    table.insert(HitOthersBuffer, {m, mHead})
                 end
-                if #othersList >= 15 then break end
+                if #HitOthersBuffer >= 12 then break end
             end
         end
     end
@@ -1474,7 +1473,7 @@ local function PerformFastHit()
     pcall(function()
         if InitNetRemotes() then
             CachedRegAttack:FireServer(0.1)
-            CachedRegHit:FireServer(primaryPart, othersList)
+            CachedRegHit:FireServer(primaryPart, HitOthersBuffer)
         end
     end)
 end
@@ -1498,8 +1497,8 @@ local function AttackTarget(targetMob, isRangedMode)
     local mHrp = GetMobRoot(targetMob)
     if not char or not hrp or not mHrp then return end
     local tool = char:FindFirstChildOfClass("Tool")
-    local isFruit = tool and (tool.ToolTip == "Blox Fruit")
-    local isGun = isRangedMode or (tool and tool.ToolTip == "Gun")
+    local isFruit = (State.SelectedWeapon == "Blox Fruit") or (tool and tool.ToolTip == "Blox Fruit")
+    local isGun = isRangedMode or (State.SelectedWeapon == "Gun") or (tool and tool.ToolTip == "Gun")
 
     if isFruit or isGun then
         local aimPos = mHrp.Position
@@ -1522,10 +1521,13 @@ local function AttackTarget(targetMob, isRangedMode)
 end
 
 task.spawn(function()
-    while task.wait(0.11) do
+    while true do
         if not ScreenGui or not ScreenGui.Parent then break end
         if State.FastAttack and IsCombatHoverMode and HoverTargetCF and not IsMasteryFinishing then
             PerformFastHit()
+            task.wait(0.12)
+        else
+            task.wait(0.45)
         end
     end
 end)
@@ -1535,9 +1537,9 @@ local function MagnetEnemies(centerHrp, filterName, radius)
     ActiveMagnetTarget, ActiveMagnetFilter, ActiveMagnetRadius = centerHrp, filterName, math.min(radius or 320, 350)
 end
 
--- Throttled BringMobs Loop (Runs at 12.5Hz instead of 240Hz Physics Step - 95% Less CPU Lag)
+-- Low-Network-Overhead BringMobs Loop (Only moves mobs > 2.5 studs away)
 task.spawn(function()
-    while task.wait(0.08) do
+    while true do
         if not ScreenGui or not ScreenGui.Parent then break end
         if ActiveMagnetTarget and ActiveMagnetTarget.Parent and State.BringMobs then
             local targetPos = ActiveMagnetTarget.Position
@@ -1546,7 +1548,8 @@ task.spawn(function()
                 if not m or not m.Parent or not entry.Root or not entry.Root.Parent then
                     CachedEnemies[m] = nil
                 elseif entry.Hum and entry.Root ~= ActiveMagnetTarget and entry.Hum.Health > 0 and (not ActiveMagnetFilter or m.Name:find(ActiveMagnetFilter, 1, true)) then
-                    if (entry.Root.Position - targetPos).Magnitude <= ActiveMagnetRadius then
+                    local dist = (entry.Root.Position - targetPos).Magnitude
+                    if dist <= ActiveMagnetRadius and dist > 2.5 then
                         entry.Root.CFrame = targetCF
                         entry.Root.AssemblyLinearVelocity = Vector3.zero
                         entry.Root.CanCollide = false
@@ -1554,6 +1557,9 @@ task.spawn(function()
                     end
                 end
             end
+            task.wait(0.12)
+        else
+            task.wait(0.5)
         end
     end
 end)
@@ -1729,8 +1735,13 @@ local function FindAnyMobInList(namesList)
 end
 
 -- ====================================================================
--- [ 2. MAIN FARM TAB ]
+-- [ 2. MAIN FARM TAB (Farming Style Selector Restored at the Top!) ]
 -- ====================================================================
+UI.Section(FarmingPage, L("🗡️ اختيار أسلوب التلفيل (Select Farming Style / Weapon)", "🗡️ Select Farming Style / Weapon"))
+UI.Dropdown(FarmingPage, L("أسلوب / سلاح التلفيل", "Farm Style / Weapon"), {"Melee", "Sword", "Blox Fruit", "Gun", EquippedChoiceLabel}, function(choice)
+    Notify(L("أسلوب الفارم", "Farm Style"), L("تم التحديد: " .. tostring(choice), "Selected: " .. tostring(choice)), 2)
+end, "SelectedWeapon")
+
 UI.Section(FarmingPage, L("⚔️ التلفيل الذكي الكامل (0 -> 2800 Max)", "⚔️ Smart Auto Leveling (0 -> 2800 Max)"))
 local SetAutoFarmLevel = UI.Toggle(FarmingPage, L("تلفيل تلقائي (Auto Farm Level 0 -> 2800)", "Auto Farm Level (0 -> 2800)"), false, function(v)
     if not v then StopHoverAndTween() end
@@ -1744,7 +1755,6 @@ UI.Section(FarmingPage, L("⚡ إعدادات القتال والسرعة", "⚡
 UI.Toggle(FarmingPage, L("قتل أقرب الوحوش حولك (Auto Farm Nearest)", "Auto Farm Nearest Mobs"), false, function(v) if not v then StopHoverAndTween() end end, "AutoFarmNearest")
 UI.Toggle(FarmingPage, L("تجميع الوحوش في نقطة واحدة (Bring Mobs)", "Bring / Magnet Mobs"), true, nil, "BringMobs")
 UI.Toggle(FarmingPage, L("ضرب صامت سريع وآمن (Silent Fast Attack)", "Silent Fast Attack"), true, nil, "FastAttack")
-UI.Dropdown(FarmingPage, L("سلاح التلفيل الأساسي", "Primary Farm Weapon"), {"Melee", "Sword", "Blox Fruit", "Gun", EquippedChoiceLabel}, nil, "SelectedWeapon")
 
 UI.Section(FarmingPage, L("💰 تجميع الصناديق (Auto Chests)", "💰 Auto Chests Farming"))
 UI.Toggle(FarmingPage, L("تجميع كل الصناديق بالماب تلقائياً (Auto Farm Chests)", "Auto Farm All Chests"), false, function(v) if not v then StopHoverAndTween() end end, "AutoChests")
@@ -1843,7 +1853,7 @@ end
 
 task.spawn(function()
     local LastChestHopCheck = 0
-    while task.wait(0.16) do
+    while true do
         if not ScreenGui or not ScreenGui.Parent then break end
         if State.AutoChests then
             local char, hrp = GetCharParts()
@@ -1872,16 +1882,23 @@ task.spawn(function()
                     end
                 end
             end
+            task.wait(0.18)
+        else
+            task.wait(0.85)
         end
     end
 end)
 
 task.spawn(function()
     local LastMatCountCheck = 0
-    while task.wait(0.16) do
+    while true do
         if not ScreenGui or not ScreenGui.Parent then break end
+        if not (State.AutoMaterialFarm or State.AutoMastery or State.AutoFarmLevel or State.AutoFarmNearest) then
+            task.wait(0.6)
+            continue
+        end
         local char, hrp = GetCharParts()
-        if not char or not hrp then continue end
+        if not char or not hrp then task.wait(0.25) continue end
 
         if State.AutoMaterialFarm then
             local mat = State.SelectedMaterial
@@ -1895,6 +1912,7 @@ task.spawn(function()
                         State.AutoMaterialFarm = false
                         StopHoverAndTween()
                         Notify("Material Complete!", L("تم تجميع " .. curCount .. " من " .. mat .. " بنجاح!", "Collected " .. curCount .. "x " .. mat .. "!"), 5)
+                        task.wait(0.2)
                         continue
                     end
                 end
@@ -1902,10 +1920,11 @@ task.spawn(function()
                 if mob and GetMobRoot(mob) then
                     EquipWeapon(State.SelectedWeapon)
                     local mHrp = GetMobRoot(mob)
-                    local cf, aim = GetCombatHoverCF(mHrp, State.SelectedWeapon == "Gun")
-                    MoveToCombatPos(cf, aim, State.SelectedWeapon == "Gun")
+                    local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit")
+                    local cf, aim = GetCombatHoverCF(mHrp, isRanged)
+                    MoveToCombatPos(cf, aim, isRanged)
                     MagnetEnemies(mHrp, nil, 320)
-                    AttackTarget(mob, State.SelectedWeapon == "Gun")
+                    AttackTarget(mob, isRanged)
                 else
                     ActiveMagnetTarget = nil
                     MoveToCombatPos(data.Spot, nil, false)
@@ -1950,7 +1969,7 @@ task.spawn(function()
             end
 
         elseif State.AutoFarmLevel then
-            if RunSmartAccountSetup() then continue end
+            if RunSmartAccountSetup() then task.wait(0.2) continue end
             local qName, qNum, mobName, qPos, mPos = GetBestQuest()
             local qGui = LocalPlayer.PlayerGui:FindFirstChild("Main") and LocalPlayer.PlayerGui.Main:FindFirstChild("Quest")
             if qGui and not qGui.Visible then
@@ -1965,10 +1984,11 @@ task.spawn(function()
                 if mob and GetMobRoot(mob) then
                     EquipWeapon(State.SelectedWeapon)
                     local mHrp = GetMobRoot(mob)
-                    local cf, aim = GetCombatHoverCF(mHrp, State.SelectedWeapon == "Gun")
-                    MoveToCombatPos(cf, aim, State.SelectedWeapon == "Gun")
+                    local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit")
+                    local cf, aim = GetCombatHoverCF(mHrp, isRanged)
+                    MoveToCombatPos(cf, aim, isRanged)
                     MagnetEnemies(mHrp, mobName, 320)
-                    AttackTarget(mob, State.SelectedWeapon == "Gun")
+                    AttackTarget(mob, isRanged)
                 else
                     ActiveMagnetTarget = nil
                     MoveToCombatPos(mPos, nil, false)
@@ -1980,14 +2000,16 @@ task.spawn(function()
             if mob and GetMobRoot(mob) then
                 EquipWeapon(State.SelectedWeapon)
                 local mHrp = GetMobRoot(mob)
-                local cf, aim = GetCombatHoverCF(mHrp, State.SelectedWeapon == "Gun")
-                MoveToCombatPos(cf, aim, State.SelectedWeapon == "Gun")
+                local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit")
+                local cf, aim = GetCombatHoverCF(mHrp, isRanged)
+                MoveToCombatPos(cf, aim, isRanged)
                 MagnetEnemies(mHrp, nil, 320)
-                AttackTarget(mob, State.SelectedWeapon == "Gun")
+                AttackTarget(mob, isRanged)
             else
                 ActiveMagnetTarget = nil
             end
         end
+        task.wait(0.18)
     end
 end)
 
@@ -2018,29 +2040,38 @@ UI.Toggle(SeaPage, L("بيع السمك تلقائياً (Auto Sell Fish)", "Aut
 
 task.spawn(function()
     local LastFishSell = 0
-    while task.wait(0.3) do
+    while true do
         if not ScreenGui or not ScreenGui.Parent then break end
-        if State.AutoFishing then
-            local char = LocalPlayer.Character
-            local bp = LocalPlayer:FindFirstChild("Backpack")
-            local rod = (char and char:FindFirstChildWhichIsA("Tool")) or (bp and bp:FindFirstChildWhichIsA("Tool"))
-            if rod and rod.Name:lower():find("rod") then
-                if rod.Parent == bp and char and char:FindFirstChild("Humanoid") then char.Humanoid:EquipTool(rod) end
-                pcall(function() rod:Activate() end)
+        if State.AutoFishing or State.AutoSellFish then
+            if State.AutoFishing then
+                local char = LocalPlayer.Character
+                local bp = LocalPlayer:FindFirstChild("Backpack")
+                local rod = (char and char:FindFirstChildWhichIsA("Tool")) or (bp and bp:FindFirstChildWhichIsA("Tool"))
+                if rod and rod.Name:lower():find("rod") then
+                    if rod.Parent == bp and char and char:FindFirstChild("Humanoid") then char.Humanoid:EquipTool(rod) end
+                    pcall(function() rod:Activate() end)
+                end
             end
-        end
-        if State.AutoSellFish and tick() - LastFishSell > 8 then
-            LastFishSell = tick()
-            pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("SellFish") end)
+            if State.AutoSellFish and tick() - LastFishSell > 8 then
+                LastFishSell = tick()
+                pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("SellFish") end)
+            end
+            task.wait(0.32)
+        else
+            task.wait(0.9)
         end
     end
 end)
 
 task.spawn(function()
-    while task.wait(0.28) do
+    while true do
         if not ScreenGui or not ScreenGui.Parent then break end
+        if not (State.AutoAzureEmbers or State.AutoVolcanoEvent or State.AutoLeviathan or State.AutoSeaBeasts or State.AutoShipRaids) then
+            task.wait(0.9)
+            continue
+        end
         local char, hrp = GetCharParts()
-        if not char or not hrp then continue end
+        if not char or not hrp then task.wait(0.3) continue end
 
         if State.AutoAzureEmbers then
             local kit = FindKitsune()
@@ -2105,6 +2136,7 @@ task.spawn(function()
                 AttackTarget(ship, false)
             end
         end
+        task.wait(0.28)
     end
 end)
 
@@ -2139,8 +2171,12 @@ UI.Toggle(BossRaidPage, L("إيقاظ مهارات الفاكهة تلقائيا
 
 task.spawn(function()
     local LastAwakenCheck = 0
-    while task.wait(0.24) do
+    while true do
         if not ScreenGui or not ScreenGui.Parent then break end
+        if not (State.AutoAllBosses or State.AutoFarmBoss or State.AutoRaid or State.AutoAwaken) then
+            task.wait(0.85)
+            continue
+        end
         if State.AutoAllBosses then
             local targetBoss = nil
             for m, entry in pairs(CachedEnemies) do
@@ -2195,6 +2231,7 @@ task.spawn(function()
             LastAwakenCheck = tick()
             pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("Awakener", "Awaken") end)
         end
+        task.wait(0.24)
     end
 end)
 
@@ -2280,139 +2317,151 @@ end
 task.spawn(function()
     local LastDojoClaim = 0
     local DojoTrainerCF = CFrame.new(5863, 1208, 872)
-    while task.wait(0.32) do
+    while true do
         if not ScreenGui or not ScreenGui.Parent then break end
-        if State.AutoDojoQuests then
-            local char, hrp = GetCharParts()
-            if not char or not hrp then continue end
+        if not State.AutoDojoQuests then
+            task.wait(0.95)
+            continue
+        end
+        local char, hrp = GetCharParts()
+        if not char or not hrp then task.wait(0.35) continue end
 
-            if tick() - LastDojoClaim > 6 then
-                LastDojoClaim = tick()
-                pcall(function()
-                    Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("DragonDojo", "ClaimQuest")
-                    Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("DragonDojo", "CheckQuest")
-                end)
+        if tick() - LastDojoClaim > 6 then
+            LastDojoClaim = tick()
+            pcall(function()
+                Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("DragonDojo", "ClaimQuest")
+                Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("DragonDojo", "CheckQuest")
+            end)
+        end
+
+        local qChoice = State.SelectedDojoQuest
+        if qChoice == "Auto Detect" then
+            qChoice = DetectActiveDojoTask() or "White Belt (Kill 5 NPCs)"
+        end
+
+        if qChoice:find("White Belt", 1, true) then
+            DojoStatusLbl.Text = L("   الدوجو: الحزام الأبيض (قتل 5 أعداء)...", "   Dojo: White Belt (Killing 5 NPCs)...")
+            local mob = FindMob("Pirate Millionaire") or FindMob("Pistol Billionaire") or FindMob(nil)
+            if mob and GetMobRoot(mob) then
+                EquipWeapon(State.SelectedWeapon)
+                local mHrp = GetMobRoot(mob)
+                local cf, aim = GetCombatHoverCF(mHrp, false)
+                MoveToCombatPos(cf, aim, false)
+                MagnetEnemies(mHrp, nil, 300)
+                AttackTarget(mob, false)
+            else
+                MoveToCombatPos(CFrame.new(-290, 42, 5581), nil, false)
             end
 
-            local qChoice = State.SelectedDojoQuest
-            if qChoice == "Auto Detect" then
-                qChoice = DetectActiveDojoTask() or "White Belt (Kill 5 NPCs)"
+        elseif qChoice:find("Green Belt", 1, true) then
+            DojoStatusLbl.Text = L("   الدوجو: الحزام الأخضر (وحوش Tiki Outpost)...", "   Dojo: Green Belt (Tiki Outlaws)...")
+            local mob = FindAnyMobInList({"Isle Outlaw", "Island Boy", "Sun-kissed Warrior", "Isle Champion"})
+            if mob and GetMobRoot(mob) then
+                EquipWeapon(State.SelectedWeapon)
+                local mHrp = GetMobRoot(mob)
+                local cf, aim = GetCombatHoverCF(mHrp, false)
+                MoveToCombatPos(cf, aim, false)
+                MagnetEnemies(mHrp, nil, 320)
+                AttackTarget(mob, false)
+            else
+                MoveToCombatPos(CFrame.new(-16547, 61, -173), nil, false)
             end
 
-            if qChoice:find("White Belt", 1, true) then
-                DojoStatusLbl.Text = L("   الدوجو: الحزام الأبيض (قتل 5 أعداء)...", "   Dojo: White Belt (Killing 5 NPCs)...")
-                local mob = FindMob("Pirate Millionaire") or FindMob("Pistol Billionaire") or FindMob(nil)
-                if mob and GetMobRoot(mob) then
-                    EquipWeapon(State.SelectedWeapon)
-                    local mHrp = GetMobRoot(mob)
-                    local cf, aim = GetCombatHoverCF(mHrp, false)
-                    MoveToCombatPos(cf, aim, false)
-                    MagnetEnemies(mHrp, nil, 300)
-                    AttackTarget(mob, false)
-                else
-                    MoveToCombatPos(CFrame.new(-290, 42, 5581), nil, false)
-                end
-
-            elseif qChoice:find("Green Belt", 1, true) then
-                DojoStatusLbl.Text = L("   الدوجو: الحزام الأخضر (وحوش Tiki Outpost)...", "   Dojo: Green Belt (Tiki Outlaws)...")
-                local mob = FindAnyMobInList({"Isle Outlaw", "Island Boy", "Sun-kissed Warrior", "Isle Champion"})
-                if mob and GetMobRoot(mob) then
-                    EquipWeapon(State.SelectedWeapon)
-                    local mHrp = GetMobRoot(mob)
-                    local cf, aim = GetCombatHoverCF(mHrp, false)
-                    MoveToCombatPos(cf, aim, false)
-                    MagnetEnemies(mHrp, nil, 320)
-                    AttackTarget(mob, false)
-                else
-                    MoveToCombatPos(CFrame.new(-16547, 61, -173), nil, false)
-                end
-
-            elseif qChoice:find("Blue Belt", 1, true) then
-                DojoStatusLbl.Text = L("   الدوجو: الحزام الأزرق (التوجه للمدرب لتسليم فاكهة)...", "   Dojo: Blue Belt (Flying to Trainer for Fruit Turn-In)...")
-                if (hrp.Position - DojoTrainerCF.Position).Magnitude > 14 then
-                    MoveToCombatPos(DojoTrainerCF, nil, false)
-                else
-                    local bp = LocalPlayer:FindFirstChild("Backpack")
-                    local foundFruitTool = nil
-                    for _, cont in ipairs({char, bp}) do
-                        if cont then
-                            for _, t in ipairs(cont:GetChildren()) do
-                                if t:IsA("Tool") and t.Name:lower():find("fruit", 1, true) then
-                                    foundFruitTool = t
-                                    break
-                                end
+        elseif qChoice:find("Blue Belt", 1, true) then
+            DojoStatusLbl.Text = L("   الدوجو: الحزام الأزرق (التوجه للمدرب لتسليم فاكهة)...", "   Dojo: Blue Belt (Flying to Trainer for Fruit Turn-In)...")
+            if (hrp.Position - DojoTrainerCF.Position).Magnitude > 14 then
+                MoveToCombatPos(DojoTrainerCF, nil, false)
+            else
+                local bp = LocalPlayer:FindFirstChild("Backpack")
+                local foundFruitTool = nil
+                for _, cont in ipairs({char, bp}) do
+                    if cont then
+                        for _, t in ipairs(cont:GetChildren()) do
+                            if t:IsA("Tool") and t.Name:lower():find("fruit", 1, true) then
+                                foundFruitTool = t
+                                break
                             end
                         end
                     end
-                    if foundFruitTool then
-                        DojoStatusLbl.Text = L("   الدوجو: تم إيجاد فاكهة [" .. foundFruitTool.Name .. "] — سلمها أو ارمها للمدرب!", "   Dojo: Found [" .. foundFruitTool.Name .. "] — Equipping for Trainer!")
-                        if foundFruitTool.Parent == bp and char:FindFirstChild("Humanoid") then
-                            char.Humanoid:EquipTool(foundFruitTool)
-                        end
-                        pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("DragonDojo", "TurnInFruit") end)
-                    else
-                        DojoStatusLbl.Text = L("   الدوجو: لا توجد فاكهة في حقيبتك! اشترِ فاكهة عشوائية أولاً", "   Dojo: No fruit in inventory! Buy a random fruit first")
-                    end
                 end
-
-            elseif qChoice:find("Purple Belt", 1, true) then
-                DojoStatusLbl.Text = L("   الدوجو: الحزام البنفسجي (صيد 3 Elite Pirates)...", "   Dojo: Purple Belt (Hunting 3 Elite Pirates)...")
-                pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("EliteHunter") end)
-                local elite = FindAnyMobInList({"Diablo", "Deandre", "Urban"})
-                if elite and GetMobRoot(elite) then
-                    EquipWeapon(State.SelectedWeapon)
-                    local cf, aim = GetCombatHoverCF(GetMobRoot(elite), false)
-                    MoveToCombatPos(cf, aim, false)
-                    AttackTarget(elite, false)
-                else
-                    MoveToCombatPos(CFrame.new(-5418, 313, -2823), nil, false)
-                end
-
-            elseif qChoice:find("Yellow Belt", 1, true) or qChoice:find("Red Belt", 1, true) then
-                DojoStatusLbl.Text = L("   الدوجو: صيد وحوش البحر والقرش المرعب...", "   Dojo: Hunting Sea Beasts & Terror Shark...")
-                local target = FindMob("Terrorshark") or FindMob("Shark") or FindMob("Piranha")
-                if target and GetMobRoot(target) then
-                    EquipWeapon(State.SelectedWeapon)
-                    local cf, aim = GetCombatHoverCF(GetMobRoot(target), false)
-                    MoveToCombatPos(cf, aim, false)
-                    AttackTarget(target, false)
-                else
-                    local sb = workspace:FindFirstChild("SeaBeasts") and workspace.SeaBeasts:FindFirstChildWhichIsA("Model")
-                    if sb then
-                        local part = sb.PrimaryPart or sb:FindFirstChildWhichIsA("BasePart")
-                        if part then
-                            EquipWeapon(State.SelectedWeapon)
-                            MoveToCombatPos(part.CFrame + Vector3.new(0, 32, 0), part.Position, false)
-                            AttackTarget(sb, true)
-                        end
+                if foundFruitTool then
+                    DojoStatusLbl.Text = L("   الدوجو: تم إيجاد فاكهة [" .. foundFruitTool.Name .. "] — سلمها أو ارمها للمدرب!", "   Dojo: Found [" .. foundFruitTool.Name .. "] — Equipping for Trainer!")
+                    if foundFruitTool.Parent == bp and char:FindFirstChild("Humanoid") then
+                        char.Humanoid:EquipTool(foundFruitTool)
                     end
-                end
-
-            elseif qChoice:find("Black Belt", 1, true) then
-                DojoStatusLbl.Text = L("   الدوجو: الحزام الأسود (البحث عن Prehistoric / Dragon Egg)...", "   Dojo: Black Belt (Scanning Prehistoric / Dragon Egg)...")
-                local pre = FindPrehistoric()
-                if pre then
-                    local egg = pre:FindFirstChild("DragonEgg", true)
-                    if egg and egg:IsA("BasePart") then
-                        MoveToCombatPos(egg.CFrame + Vector3.new(0, 5, 0), nil, false)
-                        pcall(function() if fireproximityprompt then for _, pr in ipairs(egg:GetDescendants()) do if pr:IsA("ProximityPrompt") then fireproximityprompt(pr) end end end end)
-                    else
-                        MoveToCombatPos(pre:GetModelCFrame() + Vector3.new(0, 40, 0), nil, false)
-                    end
+                    pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("DragonDojo", "TurnInFruit") end)
                 else
-                    DojoStatusLbl.Text = L("   الدوجو: جزيرة البركان غير موجودة بالسيرفر حالياً", "   Dojo: Prehistoric Island not spawned in this server")
+                    DojoStatusLbl.Text = L("   الدوجو: لا توجد فاكهة في حقيبتك! اشترِ فاكهة عشوائية أولاً", "   Dojo: No fruit in inventory! Buy a random fruit first")
                 end
             end
+
+        elseif qChoice:find("Purple Belt", 1, true) then
+            DojoStatusLbl.Text = L("   الدوجو: الحزام البنفسجي (صيد 3 Elite Pirates)...", "   Dojo: Purple Belt (Hunting 3 Elite Pirates)...")
+            pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("EliteHunter") end)
+            local elite = FindAnyMobInList({"Diablo", "Deandre", "Urban"})
+            if elite and GetMobRoot(elite) then
+                EquipWeapon(State.SelectedWeapon)
+                local cf, aim = GetCombatHoverCF(GetMobRoot(elite), false)
+                MoveToCombatPos(cf, aim, false)
+                AttackTarget(elite, false)
+            else
+                MoveToCombatPos(CFrame.new(-5418, 313, -2823), nil, false)
+            end
+
+        elseif qChoice:find("Yellow Belt", 1, true) or qChoice:find("Red Belt", 1, true) then
+            DojoStatusLbl.Text = L("   الدوجو: صيد وحوش البحر والقرش المرعب...", "   Dojo: Hunting Sea Beasts & Terror Shark...")
+            local target = FindMob("Terrorshark") or FindMob("Shark") or FindMob("Piranha")
+            if target and GetMobRoot(target) then
+                EquipWeapon(State.SelectedWeapon)
+                local cf, aim = GetCombatHoverCF(GetMobRoot(target), false)
+                MoveToCombatPos(cf, aim, false)
+                AttackTarget(target, false)
+            else
+                local sb = workspace:FindFirstChild("SeaBeasts") and workspace.SeaBeasts:FindFirstChildWhichIsA("Model")
+                if sb then
+                    local part = sb.PrimaryPart or sb:FindFirstChildWhichIsA("BasePart")
+                    if part then
+                        EquipWeapon(State.SelectedWeapon)
+                        MoveToCombatPos(part.CFrame + Vector3.new(0, 32, 0), part.Position, false)
+                        AttackTarget(sb, true)
+                    end
+                end
+            end
+
+        elseif qChoice:find("Black Belt", 1, true) then
+            DojoStatusLbl.Text = L("   الدوجو: الحزام الأسود (البحث عن Prehistoric / Dragon Egg)...", "   Dojo: Black Belt (Scanning Prehistoric / Dragon Egg)...")
+            local pre = FindPrehistoric()
+            if pre then
+                local egg = pre:FindFirstChild("DragonEgg", true)
+                if egg and egg:IsA("BasePart") then
+                    MoveToCombatPos(egg.CFrame + Vector3.new(0, 5, 0), nil, false)
+                    pcall(function() if fireproximityprompt then for _, pr in ipairs(egg:GetDescendants()) do if pr:IsA("ProximityPrompt") then fireproximityprompt(pr) end end end end)
+                else
+                    MoveToCombatPos(pre:GetModelCFrame() + Vector3.new(0, 40, 0), nil, false)
+                end
+            else
+                DojoStatusLbl.Text = L("   الدوجو: جزيرة البركان غير موجودة بالسيرفر حالياً", "   Dojo: Prehistoric Island not spawned in this server")
+            end
         end
+        task.wait(0.32)
     end
 end)
 
 task.spawn(function()
     local LastRemCall = 0
-    while task.wait(0.32) do
+    while true do
         if not ScreenGui or not ScreenGui.Parent then break end
+        local anyQuestActive = State.AutoRaceV2 or State.AutoRaceV3 or State.AutoKenV2Quest or State.AutoFarmKenDodges
+            or State.AutoBuyLegendarySword or State.AutoSoulGuitar or State.AutoEliteHunter or State.AutoBoneSpin
+            or State.AutoCastleRaid or State.AutoFactoryRaid or State.AutoSaberQuest or State.AutoBuyHakiColor
+            or State.AutoCDKQuest or State.AutoDoughKing or State.AutoKitsuneShrine or State.AutoRainbowHaki or State.AutoTushitaQuest
+        if not anyQuestActive then
+            task.wait(0.95)
+            continue
+        end
+
         local char, hrp = GetCharParts()
-        if not char or not hrp then continue end
+        if not char or not hrp then task.wait(0.35) continue end
 
         if State.AutoRaceV2 then
             if tick() - LastRemCall > 4 then
@@ -2655,6 +2704,7 @@ task.spawn(function()
                 AttackTarget(rip, false)
             end
         end
+        task.wait(0.32)
     end
 end)
 
@@ -2752,8 +2802,16 @@ UI.Toggle(PvPPage, L("تثبيت الكاميرا على اللاعب (AimLock)"
 
 task.spawn(function()
     local LastRandomFruit, LastStoreFruit, LastV3Time, LastV4Time = 0, 0, 0, 0
-    while task.wait(0.38) do
+    while true do
         if not ScreenGui or not ScreenGui.Parent then break end
+        local anyPvpActive = State.FruitESP or State.AutoGrabFruit or State.AutoStoreFruit or State.AutoRandomFruit
+            or State.AutoBuso or State.AutoKen or State.AutoRaceV3Ability or State.AutoRaceV4Ability
+            or State.SpamSkillZ or State.SpamSkillX or State.SpamSkillC or State.SpamSkillV or State.PlayerESP
+        if not anyPvpActive then
+            task.wait(0.95)
+            continue
+        end
+
         local char, hrp = GetCharParts()
 
         if State.FruitESP then RefreshFruitESP() end
@@ -2838,6 +2896,7 @@ task.spawn(function()
                 end
             end
         end
+        task.wait(0.42)
     end
 end)
 
@@ -2897,8 +2956,8 @@ UI.Section(SettingsPage, L("📊 التوزيع اليدوي للنقاط (Auto 
 UI.Dropdown(SettingsPage, L("اختر التطوير اليدوي", "Select Stat"), {"Melee", "Defense", "Sword", "Gun", "Blox Fruit"}, nil, "SelectedStat")
 UI.Toggle(SettingsPage, L("توزيع النقاط تلقائياً حسب اختيارك", "Auto Distribute Selected Stat"), false, nil, "AutoStats")
 
-UI.Section(SettingsPage, L("💾 الحفظ وتخفيف اللاج (Performance & Reset)", "💾 Performance, Save & Reset Everything"))
-UI.Toggle(SettingsPage, L("⚡ تحسين الفريمات ومنع التقطيع (Anti-Lag FPS Boost)", "⚡ Anti-Lag / Reduce Stutter (Safe FPS Boost)"), false, function(v)
+UI.Section(SettingsPage, L("💾 إزالة اللاج والحفظ (Mobile Anti-Lag & Reset)", "💾 Mobile Anti-Lag, Save & Reset"))
+UI.Toggle(SettingsPage, L("⚡ إزالة اللاج وتخفيف التقطيع (Mobile Ultra Anti-Lag)", "⚡ Mobile Ultra Anti-Lag (Remove Stutter)"), false, function(v)
     ApplyAntiLag(v)
 end, "AntiLag")
 UI.Toggle(SettingsPage, L("إزالة الضباب لرؤية واضحة (Remove Fog)", "Remove Fog"), false, function(v)
@@ -2958,8 +3017,8 @@ ResetAllBtn.BackgroundColor3 = Color3.fromRGB(35, 16, 18)
 -- ====================================================================
 UI.Section(CreditsPage, L("👑 معلومات المطور والحقوق الرسمية", "👑 Official Developer & Owner Credits"))
 local DevCard = Instance.new("Frame")
-DevCard.Size, DevCard.BackgroundColor3, DevCard.BackgroundTransparency, DevCard.ZIndex, DevCard.Parent = UDim2.new(1, -6, 0, 86), Color3.fromRGB(12, 12, 16), 0.25, 10, CreditsPage
-Corner(DevCard, 8) Stroke(DevCard, 1.2, Color3.fromRGB(255, 255, 255), 0.45)
+DevCard.Size, DevCard.BackgroundColor3, DevCard.BackgroundTransparency, DevCard.ZIndex, DevCard.Parent = UDim2.new(1, -6, 0, 86), Color3.fromRGB(16, 16, 22), 0.16, 10, CreditsPage
+Corner(DevCard, 8)
 
 local DevTitle = Instance.new("TextLabel")
 DevTitle.Size, DevTitle.Position, DevTitle.BackgroundTransparency, DevTitle.Text, DevTitle.Font, DevTitle.TextSize, DevTitle.TextColor3, DevTitle.TextXAlignment, DevTitle.ZIndex, DevTitle.Parent = UDim2.new(1, -20, 0, 24), UDim2.new(0, 12, 0, 8), 1, "❖  " .. L("تطوير وبرمجة: ", "Developed & Owned by: ") .. Config.OwnerName, Enum.Font.GothamBlack, 13.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 11, DevCard
@@ -2985,7 +3044,7 @@ UI.Button(CreditsPage, L("💬 نسخ رابط سيرفر الديسكورد (Di
 end)
 
 -- ====================================================================
--- Ultra-Light Physics Loop (Zero-Stutter Architecture)
+-- Ultra-Light Physics Loop (Mobile Optimized)
 -- ====================================================================
 table.insert(Connections, Services.RunService.Stepped:Connect(function(_, dt)
     local hasFlight = (HoverTargetCF ~= nil)
@@ -3005,7 +3064,7 @@ table.insert(Connections, Services.RunService.Stepped:Connect(function(_, dt)
     if not char or not hrp then return end
 
     if hasNoClip or hasFlight then
-        for _, part in ipairs(CachedCharParts) do
+        for _, part in ipairs(CachedCollideParts) do
             if part and part.Parent and part.CanCollide then part.CanCollide = false end
         end
     end
@@ -3123,7 +3182,7 @@ table.insert(Connections, Services.UserInputService.JumpRequest:Connect(function
 end))
 
 task.spawn(function()
-    while task.wait(0.45) do
+    while true do
         if not ScreenGui or not ScreenGui.Parent then break end
         if State.AutoStats then
             pcall(function()
@@ -3131,6 +3190,9 @@ task.spawn(function()
                     Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("AddPoint", State.SelectedStat, math.min(LocalPlayer.Data.Points.Value, 10))
                 end
             end)
+            task.wait(0.45)
+        else
+            task.wait(1.0)
         end
     end
 end)
@@ -3152,9 +3214,9 @@ end)
 
 -- Startup Animation
 UI.SelectTab("Home")
-Services.TweenService:Create(MainFrame, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = DefaultSize}):Play()
-task.delay(0.4, function()
+Services.TweenService:Create(MainFrame, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = DefaultSize}):Play()
+task.delay(0.35, function()
     ConfigReady = true
     FixRedScreenAndResetGraphics()
-    Notify("GOJO × SUKUNA V9.4", L("تم حل مشكلة التقطيع وتخفيف اللاج بالكامل!", "Zero-stutter engine & Anti-Lag V9.4 loaded!"), 4)
+    Notify("GOJO × SUKUNA V9.5", L("نسخة الجوال بدون لاج + اختيار أسلوب الفارم جاهزة!", "Mobile Zero-Lag V9.5 & Farm Style selector ready!"), 4)
 end)
