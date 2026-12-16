@@ -1,6 +1,6 @@
 --[[
     ====================================================================
-      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V7.9 FULL)
+      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V8.0 ZERO-LAG)
       Owner & Developer: Mohammed
       Roblox: @Hmodii33  |  TikTok: @im_zinger
       Discord: https://discord.gg/mVVx48aTKb
@@ -8,9 +8,9 @@
 ]]
 
 local Config = {
-    Title = "GOJO × SUKUNA  |  BLOX FRUITS V7.9",
+    Title = "GOJO × SUKUNA  |  BLOX FRUITS V8.0",
     ToggleKey = Enum.KeyCode.RightControl,
-    SaveFileName = "GojoSukuna_BF_V79_Config.json",
+    SaveFileName = "GojoSukuna_BF_V80_Config.json",
     OwnerName = "Mohammed",
     RobloxUser = "Hmodii33",
     TikTokHandle = "@im_zinger",
@@ -34,7 +34,8 @@ local Services = {
     Lighting = game:GetService("Lighting"),
     VirtualUser = game:GetService("VirtualUser"),
     VirtualInputManager = game:GetService("VirtualInputManager"),
-    GuiService = game:GetService("GuiService")
+    GuiService = game:GetService("GuiService"),
+    CollectionService = game:GetService("CollectionService")
 }
 
 local LocalPlayer = Services.Players.LocalPlayer
@@ -99,7 +100,7 @@ do
     HeaderBadge.Size, HeaderBadge.Position, HeaderBadge.BackgroundColor3, HeaderBadge.BackgroundTransparency, HeaderBadge.ZIndex, HeaderBadge.Parent = UDim2.new(0, 260, 0, 26), UDim2.new(0.5, -130, 0, 16), Color3.fromRGB(255, 255, 255), 0.08, 3, Card
     Corner(HeaderBadge, 13)
     local BadgeTxt = Instance.new("TextLabel")
-    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V7.9  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
+    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V8.0  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
 
     local TitleMain = Instance.new("TextLabel")
     TitleMain.Size, TitleMain.Position, TitleMain.BackgroundTransparency, TitleMain.Text, TitleMain.Font, TitleMain.TextSize, TitleMain.TextColor3, TitleMain.ZIndex, TitleMain.Parent = UDim2.new(1, -24, 0, 30), UDim2.new(0, 12, 0, 50), 1, "SELECT HUB LANGUAGE", Enum.Font.GothamBlack, 15.5, Color3.fromRGB(255, 255, 255), 3, Card
@@ -319,7 +320,8 @@ local function FlyToDestination(targetCF, onArrived)
 end
 
 -- ====================================================================
--- Deep Spawned Fruit Detector (Finds all dropped fruits in the map)
+-- ZERO-LAG Event-Driven Cache for Chests & Spawned Fruits
+-- (Eliminates workspace:GetDescendants() loops completely!)
 -- ====================================================================
 local KnownFruitNames = {
     "rocket", "spin", "chop", "blade", "spring", "bomb", "smoke", "spike",
@@ -330,22 +332,25 @@ local KnownFruitNames = {
     "venom", "control", "gas", "spirit", "leopard", "yeti", "kitsune", "dragon"
 }
 
-local function IsSpawnedWorldFruit(obj)
-    if not obj or not obj.Parent then return false, nil end
-    if not (obj:IsA("Tool") or obj:IsA("Model")) then return false, nil end
+local CachedFruits = {} -- [Instance] = BasePart (Handle)
+local CachedChests = {} -- [BasePart] = true
+local ChestBlacklist = {} -- [BasePart] = expireTick
 
-    -- Ignore anything inside a player's character or backpack
+local function CheckAndRegisterFruit(obj)
+    if not obj or not obj.Parent or CachedFruits[obj] then return end
+    if not (obj:IsA("Tool") or obj:IsA("Model")) then return end
+
     local anc = obj.Parent
     while anc and anc ~= workspace do
         if anc:IsA("Backpack") or anc:IsA("StarterGear") or Services.Players:GetPlayerFromCharacter(anc) then
-            return false, nil
+            return
         end
         anc = anc.Parent
     end
 
     local ln = obj.Name:lower()
     if ln:find("tree", 1, true) or ln:find("dealer", 1, true) or ln:find("cousin", 1, true) or ln:find("gacha", 1, true) or ln:find("npc", 1, true) then
-        return false, nil
+        return
     end
 
     local isFruit = false
@@ -359,24 +364,76 @@ local function IsSpawnedWorldFruit(obj)
             end
         end
     end
-
-    if not isFruit then return false, nil end
+    if not isFruit then return end
 
     local handle = obj:FindFirstChild("Handle") or obj:FindFirstChild("Fruit") or obj.PrimaryPart or obj:FindFirstChildWhichIsA("BasePart")
-    if not handle or not handle:IsA("BasePart") then return false, nil end
-    if handle.Transparency >= 1 then return false, nil end
-
-    return true, handle
+    if handle and handle:IsA("BasePart") then
+        CachedFruits[obj] = handle
+    end
 end
 
-local function FindAllSpawnedFruits()
-    local list = {}
-    local seen = {}
+local function CheckAndRegisterChest(obj)
+    if not obj or not obj.Parent then return end
+    if obj:IsA("BasePart") then
+        local ln = obj.Name:lower()
+        if ln:find("chest", 1, true) or (obj.Parent and obj.Parent.Name:lower():find("chest", 1, true)) then
+            CachedChests[obj] = true
+        end
+    elseif obj:IsA("Model") and obj.Name:lower():find("chest", 1, true) then
+        local part = obj.PrimaryPart or obj:FindFirstChildWhichIsA("BasePart")
+        if part then
+            CachedChests[part] = true
+        end
+    end
+end
+
+-- Initial lightweight scan once on startup (throttled so 0 lag spike)
+task.spawn(function()
+    local count = 0
     for _, obj in ipairs(workspace:GetDescendants()) do
-        if not seen[obj] then
-            local ok, handle = IsSpawnedWorldFruit(obj)
-            if ok and handle then
-                seen[obj] = true
+        CheckAndRegisterFruit(obj)
+        CheckAndRegisterChest(obj)
+        count = count + 1
+        if count % 2500 == 0 then
+            task.wait()
+        end
+    end
+    pcall(function()
+        for _, tagged in ipairs(Services.CollectionService:GetTagged("_ChestTagged")) do
+            CheckAndRegisterChest(tagged)
+        end
+    end)
+end)
+
+-- Real-time listener for newly spawned fruits/chests (0 CPU cost)
+table.insert(Connections, workspace.DescendantAdded:Connect(function(obj)
+    CheckAndRegisterFruit(obj)
+    CheckAndRegisterChest(obj)
+end))
+
+table.insert(Connections, workspace.DescendantRemoving:Connect(function(obj)
+    CachedFruits[obj] = nil
+    CachedChests[obj] = nil
+end))
+
+local function GetValidFruitsList()
+    local list = {}
+    for obj, handle in pairs(CachedFruits) do
+        if not obj or not obj.Parent or not handle or not handle.Parent then
+            CachedFruits[obj] = nil
+        else
+            local anc = obj.Parent
+            local owned = false
+            while anc and anc ~= workspace do
+                if anc:IsA("Backpack") or anc:IsA("StarterGear") or Services.Players:GetPlayerFromCharacter(anc) then
+                    owned = true
+                    break
+                end
+                anc = anc.Parent
+            end
+            if owned then
+                CachedFruits[obj] = nil
+            elseif handle.Transparency < 1 then
                 table.insert(list, {Model = obj, Handle = handle, Name = obj.Name})
             end
         end
@@ -385,9 +442,8 @@ local function FindAllSpawnedFruits()
 end
 
 local function FindNearestSpawnedFruit(myPos)
-    local fruits = FindAllSpawnedFruits()
     local best, bestDist = nil, math.huge
-    for _, item in ipairs(fruits) do
+    for _, item in ipairs(GetValidFruitsList()) do
         local d = myPos and (item.Handle.Position - myPos).Magnitude or 0
         if d < bestDist then
             bestDist = d
@@ -397,8 +453,25 @@ local function FindNearestSpawnedFruit(myPos)
     return best, bestDist
 end
 
+local function FindNearestChest(myPos)
+    local best, bestDist = nil, math.huge
+    local now = tick()
+    for part, _ in pairs(CachedChests) do
+        if not part or not part.Parent then
+            CachedChests[part] = nil
+        elseif part.Transparency < 1 and (not ChestBlacklist[part] or now > ChestBlacklist[part]) then
+            local d = (part.Position - myPos).Magnitude
+            if d < bestDist then
+                bestDist = d
+                best = part
+            end
+        end
+    end
+    return best, bestDist
+end
+
 -- ====================================================================
--- GOJO x SUKUNA MONOCHROME HUB V7.9
+-- GOJO x SUKUNA MONOCHROME HUB V8.0
 -- ====================================================================
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name, ScreenGui.ResetOnSpawn, ScreenGui.ZIndexBehavior, ScreenGui.Parent = "GojoSukuna_BF_Hub", false, Enum.ZIndexBehavior.Sibling, SafeParent
@@ -487,10 +560,10 @@ local MiniHitbox = Instance.new("TextButton")
 MiniHitbox.Size, MiniHitbox.BackgroundTransparency, MiniHitbox.Text, MiniHitbox.ZIndex, MiniHitbox.Parent = UDim2.new(1, 0, 1, 0), 1, "", 35, RestoreSquare
 
 task.spawn(function()
-    while task.wait(0.04) do
+    while task.wait(0.05) do
         if not ScreenGui or not ScreenGui.Parent then break end
-        if MainFrame.Visible then StrokeGrad.Rotation = (StrokeGrad.Rotation + 1.6) % 360 end
-        if RestoreSquare.Visible then MiniGrad.Rotation = (MiniGrad.Rotation + 3.0) % 360 end
+        if MainFrame.Visible then StrokeGrad.Rotation = (StrokeGrad.Rotation + 2.0) % 360 end
+        if RestoreSquare.Visible then MiniGrad.Rotation = (MiniGrad.Rotation + 3.5) % 360 end
     end
 end)
 
@@ -1164,7 +1237,7 @@ local function AttackTarget(targetMob, isRangedMode)
 end
 
 task.spawn(function()
-    while task.wait(0.065) do
+    while task.wait(0.08) do
         if not ScreenGui or not ScreenGui.Parent then break end
         if State.FastAttack and IsCombatHoverMode and HoverTargetCF and not IsMasteryFinishing then
             PerformFastHit()
@@ -1405,10 +1478,18 @@ local SetMatToggle = UI.Toggle(FarmingPage, L("🚀 تشغيل تجميع الم
     if v then DisableConflictingFarms("AutoMaterialFarm") UpdateMaterialStatusText() else StopHoverAndTween() end
 end, "AutoMaterialFarm")
 
-UI.Section(FarmingPage, L("💰 تجميع الصناديق (Auto Chests)", "💰 Auto Chests Farm"))
+UI.Section(FarmingPage, L("💰 تجميع الصناديق (Auto Chests - بدون لاق)", "💰 Auto Chests Farm (Zero-Lag)"))
+local ChestStatusLbl = UI.InfoLabel(FarmingPage, L("💰 الصناديق: متوقف", "💰 Chests: Stopped"))
 UI.Toggle(FarmingPage, L("💰 تجميع الصناديق تلقائياً (Auto Chests)", "💰 Auto Collect Chests"), false, function(v)
     State.AutoChests = v
-    if v then DisableConflictingFarms("AutoChests") else StopHoverAndTween() end
+    if v then
+        DisableConflictingFarms("AutoChests")
+        ChestBlacklist = {}
+        Notify(L("الصناديق", "Auto Chests"), L("بدأ تجميع الصناديق بسرعة وبدون لاق!", "Started fast zero-lag chest collection!"), 3)
+    else
+        ChestStatusLbl.Text = L("   💰 الصناديق: متوقف", "   💰 Chests: Stopped")
+        StopHoverAndTween()
+    end
 end, "AutoChests")
 UI.Toggle(FarmingPage, L("🔀 سيرفر هوب تلقائي إذا خلصت الصناديق", "🔀 Auto Server Hop When Chests Empty"), false, function(v) State.AutoChestHop = v end, "AutoChestHop")
 
@@ -1528,7 +1609,7 @@ end, "AutoRaid")
 UI.Toggle(BossRaidPage, L("✨ إيقاظ الفاكهة تلقائياً بعد الرايد (Auto Awaken)", "✨ Auto Awaken Fruit After Raid"), false, function(v) State.AutoAwaken = v end, "AutoAwaken")
 
 UI.Section(BossRaidPage, L("🍏 الفواكه والعظام والأكواد والصيد", "🍏 Fruits, Bones, Codes & Fishing"))
-local FruitStatusLbl = UI.InfoLabel(BossRaidPage, L("🍏 حالة الفواكه: جاري فحص الماب...", "🍏 Fruit Radar: Scanning map..."))
+local FruitStatusLbl = UI.InfoLabel(BossRaidPage, L("🍏 حالة الفواكه: لا توجد فاكهة طايحة في الماب", "🍏 Fruit Radar: No fruits on ground"))
 UI.Toggle(BossRaidPage, L("كشف الفواكه المرسبنة (Fruit ESP)", "Fruit ESP"), false, function(v) State.FruitESP = v end, "FruitESP")
 local SetAutoGrabFruitToggle = UI.Toggle(BossRaidPage, L("🧲 أوتو التقاط الفواكه المرسبنة (Auto Grab Fruit)", "🧲 Auto Grab Spawned Fruits"), false, function(v)
     State.AutoGrabFruit = v
@@ -1752,7 +1833,7 @@ UI.Toggle(PvPPage, L("⚡ سبام مهارة C", "⚡ Spam Skill C"), false, fu
 UI.Toggle(PvPPage, L("⚡ سبام مهارة V", "⚡ Spam Skill V"), false, function(v) State.SpamSkillV = v end, "SpamSkillV")
 
 task.spawn(function()
-    while task.wait(0.2) do
+    while task.wait(0.22) do
         if not ScreenGui or not ScreenGui.Parent then break end
         if State.AutoRaceV3Ability then pcall(function() Services.ReplicatedStorage.Remotes.CommE:FireServer("ActivateAbility") end) end
         if State.AutoRaceV4Ability then
@@ -1865,11 +1946,16 @@ UI.Toggle(SettingsPage, L("⬜ شاشة بيضاء لتوفير المعالج �
 UI.Toggle(SettingsPage, L("🔄 إعادة دخول تلقائية عند الفصل (Auto Rejoin)", "🔄 Auto Rejoin on Disconnect"), true, function(v) State.AutoRejoin = v end, "AutoRejoin")
 UI.Toggle(SettingsPage, L("منع الطرد بسبب الخمول (Anti-AFK)", "Anti-AFK Protection"), true, function(v) State.AntiAFK = v end, "AntiAFK")
 UI.Button(SettingsPage, L("⚡ تحسين الفريمات الأقصى (Ultra FPS Boost)", "⚡ Ultra FPS Boost"), function()
-    for _, v in ipairs(workspace:GetDescendants()) do
-        if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") then v.Enabled = false
-        elseif v:IsA("Decal") or v:IsA("Texture") then v.Transparency = 1 end
-    end
-    Notify("FPS Boost", L("تم تفعيل وضع الفريمات القصوى!", "Ultra FPS Boost enabled!"), 3)
+    task.spawn(function()
+        local i = 0
+        for _, v in ipairs(workspace:GetDescendants()) do
+            if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") then v.Enabled = false
+            elseif v:IsA("Decal") or v:IsA("Texture") then v.Transparency = 1 end
+            i = i + 1
+            if i % 3000 == 0 then task.wait() end
+        end
+        Notify("FPS Boost", L("تم تفعيل وضع الفريمات القصوى!", "Ultra FPS Boost enabled!"), 3)
+    end)
 end)
 UI.Button(SettingsPage, L("🔄 إعادة دخول السيرفر (Rejoin)", "🔄 Rejoin Current Server"), function() Services.TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, LocalPlayer) end)
 UI.Button(SettingsPage, L("❌ إغلاق السكربت بالكامل", "❌ Destroy & Close Script"), DestroyUI)
@@ -2058,9 +2144,10 @@ end
 
 task.spawn(function()
     local lastQuestCheck = 0
-    while task.wait(0.12) do
+    local currentChestTarget, chestTargetStartTick, collectedChestsCount = nil, 0, 0
+    while task.wait(0.15) do
         if not ScreenGui or not ScreenGui.Parent then break end
-        local char, hrp = GetCharParts()
+        local char, hrp, hum = GetCharParts()
         if not char or not hrp then continue end
 
         if State.AutoFarmLevel then
@@ -2229,18 +2316,42 @@ task.spawn(function()
             end
 
         elseif State.AutoChests then
-            local bestChest, bestDist = nil, math.huge
-            for _, obj in ipairs(workspace:GetDescendants()) do
-                if obj:IsA("BasePart") and obj.Name:find("Chest", 1, true) and obj.Transparency < 1 then
-                    local d = (obj.Position - hrp.Position).Magnitude
-                    if d < bestDist then bestDist, bestChest = d, obj end
+            if hum and hum.SeatPart then hum.Sit = false end
+            local chest, dist = FindNearestChest(hrp.Position)
+            if chest then
+                if currentChestTarget ~= chest then
+                    currentChestTarget = chest
+                    chestTargetStartTick = tick()
+                elseif tick() - chestTargetStartTick > 9 then
+                    -- Prevent getting stuck on a bugged/uncollectable chest
+                    ChestBlacklist[chest] = tick() + 30
+                    currentChestTarget = nil
+                    continue
                 end
-            end
-            if bestChest then
-                MoveToCombatPos(bestChest.CFrame, nil, false)
-            elseif State.AutoChestHop then
-                ServerHop(true)
-                task.wait(4)
+
+                ChestStatusLbl.Text = L(
+                    "   💰 التوجه لصندوق (" .. math.floor(dist) .. "m)  |  المجموع: " .. tostring(collectedChestsCount),
+                    "   💰 Flying to Chest (" .. math.floor(dist) .. "m)  |  Collected: " .. tostring(collectedChestsCount)
+                )
+                MoveToCombatPos(chest.CFrame * CFrame.new(0, 1.2, 0), nil, false)
+                if dist <= 45 and firetouchinterest then
+                    pcall(function()
+                        firetouchinterest(hrp, chest, 0)
+                        firetouchinterest(hrp, chest, 1)
+                    end)
+                    if chest.Transparency >= 1 or not chest.Parent then
+                        collectedChestsCount = collectedChestsCount + 1
+                        currentChestTarget = nil
+                    end
+                end
+            else
+                currentChestTarget = nil
+                StopHoverAndTween()
+                ChestStatusLbl.Text = L("   💰 الصناديق: خلصت الصناديق القريبة!", "   💰 Chests: No chests remaining!")
+                if State.AutoChestHop then
+                    ServerHop(true)
+                    task.wait(4)
+                end
             end
         end
     end
@@ -2266,7 +2377,7 @@ task.spawn(function()
     local sea1Idx = 1
     local sea1SpotTick = 0
 
-    while task.wait(0.14) do
+    while task.wait(0.16) do
         if not ScreenGui or not ScreenGui.Parent then break end
         local char, hrp, hum = GetCharParts()
         if not char or not hrp then continue end
@@ -2386,7 +2497,7 @@ task.spawn(function()
             end
         end
 
-        -- Sea Events Combat (Only when toggled ON)
+        -- Sea Events Combat
         if State.AutoSeaBeasts or State.AutoSeaEvents or State.AutoShipRaids or State.AutoLeviathan then
             local seaTarget = nil
             for _, folder in ipairs({workspace:FindFirstChild("SeaBeasts"), workspace:FindFirstChild("Enemies")}) do
@@ -2422,7 +2533,7 @@ task.spawn(function()
         if State.AutoVolcanoEvent then
             local volc = FindPrehistoric()
             if volc then
-                local egg = workspace:FindFirstChild("DragonEgg", true)
+                local egg = volc:FindFirstChild("DragonEgg", true) or workspace:FindFirstChild("DragonEgg", true)
                 if egg and egg:IsA("BasePart") then
                     MoveToCombatPos(egg.CFrame, nil, false)
                     if firetouchinterest then pcall(function() firetouchinterest(hrp, egg, 0) firetouchinterest(hrp, egg, 1) end) end
@@ -2439,7 +2550,8 @@ task.spawn(function()
         end
 
         if State.AutoAzureEmbers or State.AutoKitsuneShrine then
-            local ember = workspace:FindFirstChild("AzureEmber", true) or workspace:FindFirstChild("Ember", true)
+            local kitsune = FindKitsune()
+            local ember = (kitsune and kitsune:FindFirstChild("AzureEmber", true)) or workspace:FindFirstChild("AzureEmber", true)
             if ember and ember:IsA("BasePart") then
                 if State.AutoKitsuneShrine then
                     SecretQuestLiveLbl.Text = L("   🦊 ضريح كيتسوني: تجميع شرارة Azure Ember...", "   🦊 Kitsune Shrine: Collecting Azure Ember...")
@@ -2447,7 +2559,6 @@ task.spawn(function()
                 MoveToCombatPos(ember.CFrame, nil, false)
                 if firetouchinterest then pcall(function() firetouchinterest(hrp, ember, 0) firetouchinterest(hrp, ember, 1) end) end
             elseif State.AutoKitsuneShrine then
-                local kitsune = FindKitsune()
                 if kitsune then
                     SecretQuestLiveLbl.Text = L("   🦊 ضريح كيتسوني: تسليم الشرارات للضريح...", "   🦊 Kitsune Shrine: Offering Embers to Shrine...")
                     local shrine = kitsune:FindFirstChild("Shrine", true) or kitsune:FindFirstChildWhichIsA("BasePart", true)
@@ -2465,18 +2576,6 @@ task.spawn(function()
                 Sea1SecretLbl.Text = L("   ⭐ جاري الانتقال للعالم الأول...", "   ⭐ Traveling to 1st Sea...")
                 pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelMain") end)
             else
-                for _, obj in ipairs(workspace:GetDescendants()) do
-                    if obj:IsA("ProximityPrompt") and obj.Enabled and obj.Parent and obj.Parent:IsA("BasePart") then
-                        if (obj.Parent.Position - hrp.Position).Magnitude <= 120 then
-                            pcall(function() if fireproximityprompt then fireproximityprompt(obj) end end)
-                        end
-                    elseif obj:IsA("ClickDetector") and obj.Parent and obj.Parent:IsA("BasePart") then
-                        if (obj.Parent.Position - hrp.Position).Magnitude <= 120 then
-                            pcall(function() if fireclickdetector then fireclickdetector(obj) end end)
-                        end
-                    end
-                end
-
                 local stop = sea1Route[sea1Idx]
                 local secretMob = FindNearestMob(stop.Mobs, 1600)
                 if secretMob then
@@ -2550,20 +2649,18 @@ task.spawn(function()
                 end
             elseif qChoice:find("Black Belt", 1, true) then
                 DojoStatusLbl.Text = L("   🐉 الدوجو (الحزام الأسود): حدث البركان وجمع 3 عظام ديناصور", "   🐉 Dojo (Black Belt): Prehistoric Event & 3 Dino Bones")
-                local bone = workspace:FindFirstChild("DinoBone", true) or workspace:FindFirstChild("DinosaurBone", true)
+                local volc = FindPrehistoric()
+                local bone = volc and volc:FindFirstChild("DinoBone", true)
                 if bone and bone:IsA("BasePart") then
                     MoveToCombatPos(bone.CFrame, nil, false)
                     if firetouchinterest then pcall(function() firetouchinterest(hrp, bone, 0) firetouchinterest(hrp, bone, 1) end) end
-                else
-                    local volc = FindPrehistoric()
-                    if volc then
-                        local vMob = FindNearestMob(nil, 800)
-                        if vMob then
-                            local mHrp = GetMobRoot(vMob)
-                            EquipWeapon(State.SelectedWeapon, true)
-                            MoveToCombatPos(GetCombatHoverCF(mHrp, false))
-                            AttackTarget(vMob, false)
-                        end
+                elseif volc then
+                    local vMob = FindNearestMob(nil, 800)
+                    if vMob then
+                        local mHrp = GetMobRoot(vMob)
+                        EquipWeapon(State.SelectedWeapon, true)
+                        MoveToCombatPos(GetCombatHoverCF(mHrp, false))
+                        AttackTarget(vMob, false)
                     end
                 end
             else
@@ -2684,7 +2781,7 @@ task.spawn(function()
             pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("Alchemist", "1") Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("Alchemist", "2") end)
             local foundFlower = nil
             for _, fName in ipairs({"Flower1", "Flower2", "Flower3"}) do
-                local f = workspace:FindFirstChild(fName, true)
+                local f = workspace:FindFirstChild(fName)
                 if f and f:IsA("BasePart") and f.Transparency < 1 then foundFlower = f break end
             end
             if foundFlower then
@@ -2710,7 +2807,7 @@ task.spawn(function()
             pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("CitizenQuest", "1") Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("CitizenQuest", "2") end)
             local fruitObj = nil
             for _, fName in ipairs({"Apple", "Banana", "Pineapple"}) do
-                local f = workspace:FindFirstChild(fName, true)
+                local f = workspace:FindFirstChild(fName)
                 if f and f:IsA("BasePart") then fruitObj = f break end
             end
             if fruitObj then
@@ -2760,14 +2857,14 @@ task.spawn(function()
 end)
 
 -- ====================================================================
--- Fast Fruit Grabber & ESP Loop (Dedicated Loop for Instant Response)
+-- Zero-Lag Fruit Grabber & ESP Loop (Uses Event Cache)
 -- ====================================================================
 task.spawn(function()
     local wasChasingFruit = false
-    while task.wait(0.18) do
+    while task.wait(0.35) do
         if not ScreenGui or not ScreenGui.Parent then break end
         local char, hrp, hum = GetCharParts()
-        local allFruits = FindAllSpawnedFruits()
+        local allFruits = GetValidFruitsList()
 
         if #allFruits > 0 then
             local nearest, dist = FindNearestSpawnedFruit(hrp and hrp.Position)
@@ -2781,7 +2878,6 @@ task.spawn(function()
             FruitStatusLbl.Text = L("   🍏 حالة الفواكه: لا توجد فاكهة طايحة في الماب", "   🍏 Fruit Radar: No fruits on ground")
         end
 
-        -- Fruit ESP Highlight + Name Tag
         for _, item in ipairs(allFruits) do
             local obj, handle = item.Model, item.Handle
             if State.FruitESP then
@@ -2804,7 +2900,6 @@ task.spawn(function()
             end
         end
 
-        -- Auto Grab Fruit
         if State.AutoGrabFruit and hrp then
             local nearest, dist = FindNearestSpawnedFruit(hrp.Position)
             if nearest and nearest.Handle and nearest.Handle.Parent then
@@ -2834,7 +2929,7 @@ end)
 -- ====================================================================
 task.spawn(function()
     local isLineCast, castTimestamp, lastSellTime = false, 0, 0
-    while task.wait(0.45) do
+    while task.wait(0.5) do
         if not ScreenGui or not ScreenGui.Parent then break end
         local char, hrp, hum = GetCharParts()
 
@@ -2850,7 +2945,7 @@ task.spawn(function()
                 end
                 if not rod then return end
                 if rod.Parent ~= char then hum:EquipTool(rod) task.wait(0.15) end
-                local bobber = workspace:FindFirstChild("Bobber", true) or rod:FindFirstChild("Bobber", true)
+                local bobber = rod:FindFirstChild("Bobber", true) or workspace:FindFirstChild("Bobber")
                 if not isLineCast or not bobber or (tick() - castTimestamp > 18) then
                     rod:Activate()
                     isLineCast, castTimestamp = true, tick()
@@ -2973,4 +3068,4 @@ end))
 ConfigReady = true
 UI.SelectTab("Home")
 Services.TweenService:Create(MainFrame, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = DefaultSize}):Play()
-Notify("GOJO × SUKUNA V7.9", L("تم تحديث نظام التقاط الفواكه بالكامل! (@Hmodii33)", "Fruit Grabber & Radar Upgraded! (@Hmodii33)"), 4)
+Notify("GOJO × SUKUNA V8.0", L("تم إزالة اللاق بالكامل وإصلاح الأوتو تشست! (@Hmodii33)", "Zero-Lag Engine & Auto Chests Fixed! (@Hmodii33)"), 4)
