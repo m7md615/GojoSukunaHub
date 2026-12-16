@@ -1,7 +1,7 @@
 --[[
     ====================================================================
-      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V9.6)
-      Mobile Ultra-Lite & Zero-Lag + Fixed Overhead Combat Hitbox
+      GOJO × SUKUNA  |  MANGA MONOCHROME HUB (BLOX FRUITS - V10.0 PRO)
+      Auto-Aim Gun Fire + Smart Fruit M1/Skill Engine + Upgraded UI
       Owner & Developer: Mohammed
       Roblox: @Hmodii33  |  TikTok: @im_zinger
       Discord: https://discord.gg/mVVx48aTKb
@@ -9,9 +9,9 @@
 ]]
 
 local Config = {
-    Title = "GOJO × SUKUNA  |  BLOX FRUITS V9.6",
+    Title = "GOJO × SUKUNA  |  V10.0 PRO",
     ToggleKey = Enum.KeyCode.RightControl,
-    SaveFileName = "GojoSukuna_BF_V96_Config.json",
+    SaveFileName = "GojoSukuna_BF_V100_Config.json",
     OwnerName = "Mohammed",
     RobloxUser = "Hmodii33",
     TikTokHandle = "@im_zinger",
@@ -212,7 +212,7 @@ local function Stroke(p, t, col, tr)
 end
 
 -- ====================================================================
--- Language Picker UI (Lightweight for Mobile)
+-- Language Picker UI
 -- ====================================================================
 local SelectedLanguage = nil
 do
@@ -237,10 +237,10 @@ do
     Shade.Size, Shade.BackgroundColor3, Shade.BackgroundTransparency, Shade.BorderSizePixel, Shade.ZIndex, Shade.Parent = UDim2.new(1, 0, 1, 0), Color3.fromRGB(8, 8, 11), 0.38, 0, 2, Card
 
     local HeaderBadge = Instance.new("Frame")
-    HeaderBadge.Size, HeaderBadge.Position, HeaderBadge.BackgroundColor3, HeaderBadge.BackgroundTransparency, HeaderBadge.ZIndex, HeaderBadge.Parent = UDim2.new(0, 260, 0, 26), UDim2.new(0.5, -130, 0, 16), Color3.fromRGB(255, 255, 255), 0.08, 3, Card
+    HeaderBadge.Size, HeaderBadge.Position, HeaderBadge.BackgroundColor3, HeaderBadge.BackgroundTransparency, HeaderBadge.ZIndex, HeaderBadge.Parent = UDim2.new(0, 265, 0, 26), UDim2.new(0.5, -132, 0, 16), Color3.fromRGB(255, 255, 255), 0.08, 3, Card
     Corner(HeaderBadge, 13)
     local BadgeTxt = Instance.new("TextLabel")
-    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA HUB V9.6  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
+    BadgeTxt.Size, BadgeTxt.BackgroundTransparency, BadgeTxt.Text, BadgeTxt.Font, BadgeTxt.TextSize, BadgeTxt.TextColor3, BadgeTxt.ZIndex, BadgeTxt.Parent = UDim2.new(1, 0, 1, 0), 1, "❖  GOJO × SUKUNA V10.0 PRO  ❖", Enum.Font.GothamBlack, 11, Color3.fromRGB(10, 10, 12), 4, HeaderBadge
 
     local TitleMain = Instance.new("TextLabel")
     TitleMain.Size, TitleMain.Position, TitleMain.BackgroundTransparency, TitleMain.Text, TitleMain.Font, TitleMain.TextSize, TitleMain.TextColor3, TitleMain.ZIndex, TitleMain.Parent = UDim2.new(1, -24, 0, 30), UDim2.new(0, 12, 0, 50), 1, "SELECT HUB LANGUAGE", Enum.Font.GothamBlack, 15.5, Color3.fromRGB(255, 255, 255), 3, Card
@@ -288,7 +288,7 @@ local function L(ar, en)
 end
 
 -- ====================================================================
--- Character Cache & Config System (Auto-Loads Saved Config)
+-- Character Cache & Config System
 -- ====================================================================
 local CachedFlightBV = nil
 local CoreCollideNames = {"HumanoidRootPart", "UpperTorso", "LowerTorso", "Torso", "Head"}
@@ -319,7 +319,7 @@ if LocalPlayer.Character then RefreshCharacterCache(LocalPlayer.Character) end
 table.insert(Connections, LocalPlayer.CharacterAdded:Connect(function(c) task.wait(0.2) RefreshCharacterCache(c) end))
 
 local DefaultState = {
-    FlightSpeed = 295, HoverHeight = 8, SafeSkyFlight = true,
+    FlightSpeed = 295, HoverHeight = 13, SafeSkyFlight = true,
     SelectedBgPreset = "Gojo vs Sukuna (Classic)", BgBrightness = 62,
     SelectedWeapon = "Melee",
     AutoFarmLevel = false, StopAt700 = false, AutoNextSea = true, SmartAccountStats = true, AutoBuyAbilities = true,
@@ -514,7 +514,7 @@ local function FlyToDestination(targetCF, onArrived)
 end
 
 -- ====================================================================
--- GOJO x SUKUNA MONOCHROME HUB V9.6 (MOBILE ZERO-LAG)
+-- GOJO x SUKUNA MONOCHROME HUB V10.0 PRO (UPGRADED UI)
 -- ====================================================================
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name, ScreenGui.ResetOnSpawn, ScreenGui.ZIndexBehavior, ScreenGui.Parent = "GojoSukuna_BF_Hub", false, Enum.ZIndexBehavior.Sibling, SafeParent
@@ -526,7 +526,7 @@ local function CopyText(txt)
 end
 
 local NotifHolder = Instance.new("Frame")
-NotifHolder.Size, NotifHolder.Position, NotifHolder.BackgroundTransparency, NotifHolder.ZIndex, NotifHolder.Parent = UDim2.new(0, 305, 1, -24), UDim2.new(1, -320, 0, 14), 1, 80, ScreenGui
+NotifHolder.Size, NotifHolder.Position, NotifHolder.BackgroundTransparency, NotifHolder.ZIndex, NotifHolder.Parent = UDim2.new(0, 310, 1, -24), UDim2.new(1, -325, 0, 14), 1, 80, ScreenGui
 local NotifList = Instance.new("UIListLayout")
 NotifList.VerticalAlignment, NotifList.Padding, NotifList.Parent = Enum.VerticalAlignment.Top, UDim.new(0, 8), NotifHolder
 
@@ -571,7 +571,7 @@ local function Notify(title, msg, dur, imageUrl)
         local hasImg = (imageUrl ~= nil and imageUrl ~= "")
         local Card = Instance.new("Frame")
         Card.Size, Card.BackgroundColor3, Card.BackgroundTransparency, Card.ZIndex, Card.Parent = UDim2.new(1, 0, 0, hasImg and 68 or 56), Color3.fromRGB(10, 10, 14), 0.04, 81, NotifHolder
-        Corner(Card, 10)
+        Corner(Card, 11)
         Stroke(Card, 1.5, Color3.fromRGB(255, 255, 255), 0.15)
 
         local Bar = Instance.new("Frame")
@@ -603,7 +603,7 @@ local function Notify(title, msg, dur, imageUrl)
 end
 
 -- ====================================================================
--- PURE EVENT-DRIVEN FRUIT & CHEST TRACKER (ZERO PERIODIC SCANS)
+-- PURE EVENT-DRIVEN FRUIT & CHEST TRACKER
 -- ====================================================================
 local KnownFruitNames = {
     "rocket", "spin", "chop", "blade", "spring", "bomb", "smoke", "spike",
@@ -796,13 +796,13 @@ local function FindNearestChest(myPos)
 end
 
 -- ====================================================================
--- Main Window & Mobile-Optimized Chrome (Zero Gradient Loop Overhead)
+-- Main Window & Upgraded V10.0 PRO Chrome
 -- ====================================================================
-local DefaultSize, DefaultPos = UDim2.new(0, 695, 0, 445), UDim2.new(0.5, -347, 0.5, -222)
+local DefaultSize, DefaultPos = UDim2.new(0, 715, 0, 460), UDim2.new(0.5, -357, 0.5, -230)
 local MainFrame = Instance.new("Frame")
 MainFrame.Name, MainFrame.Size, MainFrame.Position, MainFrame.BackgroundColor3, MainFrame.BorderSizePixel, MainFrame.ClipsDescendants, MainFrame.Parent = "MainFrame", UDim2.new(0, 0, 0, 0), DefaultPos, Color3.fromRGB(10, 10, 12), 0, true, ScreenGui
-Corner(MainFrame, 12)
-Stroke(MainFrame, 1.8, Color3.fromRGB(255, 255, 255), 0.15)
+Corner(MainFrame, 14)
+Stroke(MainFrame, 2, Color3.fromRGB(255, 255, 255), 0.12)
 
 local initPreset = Config.Presets[State.SelectedBgPreset] or Config.Presets["Gojo vs Sukuna (Classic)"]
 local GojoImg = Instance.new("ImageLabel")
@@ -815,15 +815,24 @@ local SoftShade = Instance.new("Frame")
 SoftShade.Size, SoftShade.BackgroundColor3, SoftShade.BackgroundTransparency, SoftShade.BorderSizePixel, SoftShade.ZIndex, SoftShade.Parent = UDim2.new(1, 0, 1, 0), Color3.fromRGB(8, 8, 10), math.clamp((State.BgBrightness or 62) / 100, 0.15, 0.92), 0, 2, MainFrame
 
 local TopBar = Instance.new("Frame")
-TopBar.Size, TopBar.BackgroundColor3, TopBar.BackgroundTransparency, TopBar.BorderSizePixel, TopBar.ZIndex, TopBar.Parent = UDim2.new(1, 0, 0, 42), Color3.fromRGB(10, 10, 12), 0.22, 0, 6, MainFrame
+TopBar.Size, TopBar.BackgroundColor3, TopBar.BackgroundTransparency, TopBar.BorderSizePixel, TopBar.ZIndex, TopBar.Parent = UDim2.new(1, 0, 0, 44), Color3.fromRGB(10, 10, 12), 0.16, 0, 6, MainFrame
+
+local TopLine = Instance.new("Frame")
+TopLine.Size, TopLine.Position, TopLine.BackgroundColor3, TopLine.BackgroundTransparency, TopLine.BorderSizePixel, TopLine.ZIndex, TopLine.Parent = UDim2.new(1, 0, 0, 1), UDim2.new(0, 0, 1, -1), Color3.fromRGB(255, 255, 255), 0.82, 0, 7, TopBar
 
 local TitleLbl = Instance.new("TextLabel")
-TitleLbl.Size, TitleLbl.Position, TitleLbl.BackgroundTransparency, TitleLbl.Text, TitleLbl.Font, TitleLbl.TextSize, TitleLbl.TextColor3, TitleLbl.TextXAlignment, TitleLbl.ZIndex, TitleLbl.Parent = UDim2.new(0, 460, 1, 0), UDim2.new(0, 14, 0, 0), 1, "❖  " .. Config.Title .. "  •  BY @" .. Config.RobloxUser, Enum.Font.GothamBlack, 12.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 7, TopBar
+TitleLbl.Size, TitleLbl.Position, TitleLbl.BackgroundTransparency, TitleLbl.Text, TitleLbl.Font, TitleLbl.TextSize, TitleLbl.TextColor3, TitleLbl.TextXAlignment, TitleLbl.ZIndex, TitleLbl.Parent = UDim2.new(0, 310, 1, 0), UDim2.new(0, 14, 0, 0), 1, "❖  " .. Config.Title .. "  •  @" .. Config.RobloxUser, Enum.Font.GothamBlack, 12.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 7, TopBar
+
+local LiveStatusBadge = Instance.new("Frame")
+LiveStatusBadge.Size, LiveStatusBadge.Position, LiveStatusBadge.BackgroundColor3, LiveStatusBadge.BackgroundTransparency, LiveStatusBadge.ZIndex, LiveStatusBadge.Parent = UDim2.new(0, 225, 0, 24), UDim2.new(0, 325, 0.5, -12), Color3.fromRGB(255, 255, 255), 0.88, 7, TopBar
+Corner(LiveStatusBadge, 12)
+local LiveStatusTxt = Instance.new("TextLabel")
+LiveStatusTxt.Size, LiveStatusTxt.BackgroundTransparency, LiveStatusTxt.Text, LiveStatusTxt.Font, LiveStatusTxt.TextSize, LiveStatusTxt.TextColor3, LiveStatusTxt.ZIndex, LiveStatusTxt.Parent = UDim2.new(1, -12, 1, 0), 1, "● READY  |  STYLE: MELEE", Enum.Font.GothamBold, 10, Color3.fromRGB(245, 245, 250), 8, LiveStatusBadge
 
 local function MakeTopBtn(text, offsetX, textSize)
     local b = Instance.new("TextButton")
     b.Size, b.Position, b.BackgroundColor3, b.Text, b.Font, b.TextSize, b.TextColor3, b.AutoButtonColor, b.ZIndex, b.Parent = UDim2.new(0, 30, 0, 26), UDim2.new(1, offsetX, 0.5, -13), Color3.fromRGB(24, 24, 30), text, Enum.Font.GothamBold, textSize or 14, Color3.fromRGB(255, 255, 255), false, 7, TopBar
-    Corner(b, 6)
+    Corner(b, 7)
     return b
 end
 
@@ -912,10 +921,10 @@ table.insert(Connections, Services.UserInputService.InputBegan:Connect(function(
 end))
 
 -- ====================================================================
--- Ultra-Light Mobile UI Library (Zero UIStroke Overdraw in Lists)
+-- Upgraded UI Library (Clean Cards, Left Accent Bars, Fast Scrolling)
 -- ====================================================================
 local Sidebar = Instance.new("ScrollingFrame")
-Sidebar.Size, Sidebar.Position, Sidebar.BackgroundColor3, Sidebar.BackgroundTransparency, Sidebar.BorderSizePixel, Sidebar.ScrollBarThickness, Sidebar.CanvasSize, Sidebar.ZIndex, Sidebar.Parent = UDim2.new(0, 156, 1, -42), UDim2.new(0, 0, 0, 42), Color3.fromRGB(10, 10, 12), 0.25, 0, 2, UDim2.new(0, 0, 0, 0), 8, MainFrame
+Sidebar.Size, Sidebar.Position, Sidebar.BackgroundColor3, Sidebar.BackgroundTransparency, Sidebar.BorderSizePixel, Sidebar.ScrollBarThickness, Sidebar.CanvasSize, Sidebar.ZIndex, Sidebar.Parent = UDim2.new(0, 162, 1, -44), UDim2.new(0, 0, 0, 44), Color3.fromRGB(10, 10, 12), 0.22, 0, 2, UDim2.new(0, 0, 0, 0), 8, MainFrame
 local SideList = Instance.new("UIListLayout")
 SideList.Padding, SideList.HorizontalAlignment, SideList.SortOrder, SideList.Parent = UDim.new(0, 6), Enum.HorizontalAlignment.Center, Enum.SortOrder.LayoutOrder, Sidebar
 local SidePad = Instance.new("UIPadding")
@@ -924,15 +933,18 @@ SideList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
     Sidebar.CanvasSize = UDim2.new(0, 0, 0, SideList.AbsoluteContentSize.Y + 16)
 end)
 
+local SideLine = Instance.new("Frame")
+SideLine.Size, SideLine.Position, SideLine.BackgroundColor3, SideLine.BackgroundTransparency, SideLine.BorderSizePixel, SideLine.ZIndex, SideLine.Parent = UDim2.new(0, 1, 1, -44), UDim2.new(0, 162, 0, 44), Color3.fromRGB(255, 255, 255), 0.85, 0, 8, MainFrame
+
 local ContentHolder = Instance.new("Frame")
-ContentHolder.Size, ContentHolder.Position, ContentHolder.BackgroundTransparency, ContentHolder.ZIndex, ContentHolder.Parent = UDim2.new(1, -158, 1, -42), UDim2.new(0, 158, 0, 42), 1, 8, MainFrame
+ContentHolder.Size, ContentHolder.Position, ContentHolder.BackgroundTransparency, ContentHolder.ZIndex, ContentHolder.Parent = UDim2.new(1, -164, 1, -44), UDim2.new(0, 164, 0, 44), 1, 8, MainFrame
 
 local UI = {Tabs = {}, Pages = {}}
 function UI.SelectTab(name)
     for tName, btn in pairs(UI.Tabs) do
         local on = (tName == name)
-        btn.BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(20, 20, 25)
-        btn.BackgroundTransparency = on and 0.04 or 0.18
+        btn.BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(20, 20, 26)
+        btn.BackgroundTransparency = on and 0.03 or 0.18
         btn.TextColor3 = on and Color3.fromRGB(10, 10, 12) or Color3.fromRGB(245, 245, 248)
         UI.Pages[tName].Visible = on
     end
@@ -940,14 +952,14 @@ end
 
 function UI.CreateTab(id, displayLabel, icon, order)
     local Btn = Instance.new("TextButton")
-    Btn.Size, Btn.BackgroundColor3, Btn.BackgroundTransparency, Btn.Text, Btn.Font, Btn.TextSize, Btn.TextColor3, Btn.LayoutOrder, Btn.AutoButtonColor, Btn.ZIndex, Btn.Parent = UDim2.new(0, 138, 0, 34), Color3.fromRGB(20, 20, 25), 0.18, icon .. "  " .. displayLabel, Enum.Font.GothamBold, 11.5, Color3.fromRGB(245, 245, 248), order, false, 10, Sidebar
-    Corner(Btn, 8)
+    Btn.Size, Btn.BackgroundColor3, Btn.BackgroundTransparency, Btn.Text, Btn.Font, Btn.TextSize, Btn.TextColor3, Btn.LayoutOrder, Btn.AutoButtonColor, Btn.ZIndex, Btn.Parent = UDim2.new(0, 144, 0, 35), Color3.fromRGB(20, 20, 26), 0.18, icon .. "  " .. displayLabel, Enum.Font.GothamBold, 11.5, Color3.fromRGB(245, 245, 248), order, false, 10, Sidebar
+    Corner(Btn, 9)
     local Page = Instance.new("ScrollingFrame")
     Page.Size, Page.Position, Page.BackgroundTransparency, Page.ScrollBarThickness, Page.CanvasSize, Page.Visible, Page.ZIndex, Page.Parent = UDim2.new(1, -16, 1, -14), UDim2.new(0, 8, 0, 7), 1, 3, UDim2.new(0, 0, 0, 0), false, 9, ContentHolder
     local Layout = Instance.new("UIListLayout")
     Layout.Padding, Layout.SortOrder, Layout.Parent = UDim.new(0, 7), Enum.SortOrder.LayoutOrder, Page
     Layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-        Page.CanvasSize = UDim2.new(0, 0, 0, Layout.AbsoluteContentSize.Y + 12)
+        Page.CanvasSize = UDim2.new(0, 0, 0, Layout.AbsoluteContentSize.Y + 14)
     end)
     Btn.MouseButton1Click:Connect(function() UI.SelectTab(id) end)
     UI.Tabs[id], UI.Pages[id] = Btn, Page
@@ -955,22 +967,29 @@ function UI.CreateTab(id, displayLabel, icon, order)
 end
 
 function UI.Section(page, text)
+    local Wrap = Instance.new("Frame")
+    Wrap.Size, Wrap.BackgroundTransparency, Wrap.ZIndex, Wrap.Parent = UDim2.new(1, -6, 0, 24), 1, 10, page
+    local Pill = Instance.new("Frame")
+    Pill.Size, Pill.Position, Pill.BackgroundColor3, Pill.BorderSizePixel, Pill.ZIndex, Pill.Parent = UDim2.new(0, 3, 0, 14), UDim2.new(0, 4, 0.5, -7), Color3.fromRGB(255, 255, 255), 0, 11, Wrap
+    Corner(Pill, 2)
     local S = Instance.new("TextLabel")
-    S.Size, S.BackgroundTransparency, S.Text, S.Font, S.TextSize, S.TextColor3, S.TextXAlignment, S.ZIndex, S.Parent = UDim2.new(1, -6, 0, 22), 1, "  ◈ " .. text, Enum.Font.GothamBlack, 11, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 10, page
+    S.Size, S.Position, S.BackgroundTransparency, S.Text, S.Font, S.TextSize, S.TextColor3, S.TextXAlignment, S.ZIndex, S.Parent = UDim2.new(1, -14, 1, 0), UDim2.new(0, 13, 0, 0), 1, text, Enum.Font.GothamBlack, 11.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 11, Wrap
     return S
 end
 
 function UI.InfoLabel(page, text, height)
     local L = Instance.new("TextLabel")
-    L.Size, L.BackgroundColor3, L.BackgroundTransparency, L.Text, L.Font, L.TextSize, L.TextColor3, L.TextXAlignment, L.TextWrapped, L.ZIndex, L.Parent = UDim2.new(1, -6, 0, height or 28), Color3.fromRGB(16, 16, 22), 0.16, "   " .. text, Enum.Font.GothamBold, 11, Color3.fromRGB(225, 225, 232), Enum.TextXAlignment.Left, true, 10, page
-    Corner(L, 6)
+    L.Size, L.BackgroundColor3, L.BackgroundTransparency, L.Text, L.Font, L.TextSize, L.TextColor3, L.TextXAlignment, L.TextWrapped, L.ZIndex, L.Parent = UDim2.new(1, -6, 0, height or 29), Color3.fromRGB(16, 16, 22), 0.14, "   " .. text, Enum.Font.GothamBold, 11, Color3.fromRGB(230, 230, 238), Enum.TextXAlignment.Left, true, 10, page
+    Corner(L, 8)
     return L
 end
 
 function UI.Button(page, text, callback)
     local B = Instance.new("TextButton")
-    B.Size, B.BackgroundColor3, B.BackgroundTransparency, B.Text, B.Font, B.TextSize, B.TextColor3, B.TextXAlignment, B.AutoButtonColor, B.ZIndex, B.Parent = UDim2.new(1, -6, 0, 35), Color3.fromRGB(20, 20, 26), 0.15, "   " .. text, Enum.Font.GothamBold, 11, Color3.fromRGB(245, 245, 248), Enum.TextXAlignment.Left, false, 10, page
-    Corner(B, 7)
+    B.Size, B.BackgroundColor3, B.BackgroundTransparency, B.Text, B.Font, B.TextSize, B.TextColor3, B.TextXAlignment, B.AutoButtonColor, B.ZIndex, B.Parent = UDim2.new(1, -6, 0, 36), Color3.fromRGB(22, 22, 28), 0.13, "   " .. text, Enum.Font.GothamBold, 11.2, Color3.fromRGB(248, 248, 252), Enum.TextXAlignment.Left, false, 10, page
+    Corner(B, 8)
+    local Arrow = Instance.new("TextLabel")
+    Arrow.Size, Arrow.Position, Arrow.BackgroundTransparency, Arrow.Text, Arrow.Font, Arrow.TextSize, Arrow.TextColor3, Arrow.ZIndex, Arrow.Parent = UDim2.new(0, 24, 1, 0), UDim2.new(1, -28, 0, 0), 1, "›", Enum.Font.GothamBlack, 15, Color3.fromRGB(190, 190, 200), 11, B
     B.MouseButton1Click:Connect(function() if callback then callback() end end)
     return B
 end
@@ -978,21 +997,26 @@ end
 function UI.Toggle(page, text, defaultVal, callback, stateKey)
     local on = (stateKey and State[stateKey] ~= nil) and State[stateKey] or (defaultVal or false)
     local Row = Instance.new("TextButton")
-    Row.Size, Row.BackgroundColor3, Row.BackgroundTransparency, Row.Text, Row.AutoButtonColor, Row.ZIndex, Row.Parent = UDim2.new(1, -6, 0, 35), Color3.fromRGB(20, 20, 26), 0.15, "", false, 10, page
-    Corner(Row, 7)
+    Row.Size, Row.BackgroundColor3, Row.BackgroundTransparency, Row.Text, Row.AutoButtonColor, Row.ZIndex, Row.Parent = UDim2.new(1, -6, 0, 36), Color3.fromRGB(20, 20, 26), 0.14, "", false, 10, page
+    Corner(Row, 8)
+    local Accent = Instance.new("Frame")
+    Accent.Size, Accent.Position, Accent.BackgroundColor3, Accent.BackgroundTransparency, Accent.BorderSizePixel, Accent.ZIndex, Accent.Parent = UDim2.new(0, 3, 1, -12), UDim2.new(0, 0, 0, 6), Color3.fromRGB(255, 255, 255), on and 0 or 1, 0, 11, Row
+    Corner(Accent, 2)
     local Lbl = Instance.new("TextLabel")
-    Lbl.Size, Lbl.Position, Lbl.BackgroundTransparency, Lbl.Text, Lbl.Font, Lbl.TextSize, Lbl.TextColor3, Lbl.TextXAlignment, Lbl.ZIndex, Lbl.Parent = UDim2.new(1, -62, 1, 0), UDim2.new(0, 11, 0, 0), 1, text, Enum.Font.GothamBold, 11, Color3.fromRGB(245, 245, 248), Enum.TextXAlignment.Left, 11, Row
+    Lbl.Size, Lbl.Position, Lbl.BackgroundTransparency, Lbl.Text, Lbl.Font, Lbl.TextSize, Lbl.TextColor3, Lbl.TextXAlignment, Lbl.ZIndex, Lbl.Parent = UDim2.new(1, -64, 1, 0), UDim2.new(0, 12, 0, 0), 1, text, Enum.Font.GothamBold, 11.2, on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(225, 225, 232), Enum.TextXAlignment.Left, 11, Row
     local Bg = Instance.new("Frame")
-    Bg.Size, Bg.Position, Bg.BackgroundColor3, Bg.ZIndex, Bg.Parent = UDim2.new(0, 38, 0, 18), UDim2.new(1, -48, 0.5, -9), on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(42, 42, 50), 11, Row
-    Corner(Bg, 9)
+    Bg.Size, Bg.Position, Bg.BackgroundColor3, Bg.ZIndex, Bg.Parent = UDim2.new(0, 40, 0, 20), UDim2.new(1, -50, 0.5, -10), on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(40, 40, 48), 11, Row
+    Corner(Bg, 10)
     local Knob = Instance.new("Frame")
-    Knob.Size, Knob.Position, Knob.BackgroundColor3, Knob.ZIndex, Knob.Parent = UDim2.new(0, 12, 0, 12), on and UDim2.new(1, -15, 0.5, -6) or UDim2.new(0, 3, 0.5, -6), on and Color3.fromRGB(10, 10, 12) or Color3.fromRGB(230, 230, 235), 12, Bg
-    Corner(Knob, 6)
+    Knob.Size, Knob.Position, Knob.BackgroundColor3, Knob.ZIndex, Knob.Parent = UDim2.new(0, 14, 0, 14), on and UDim2.new(1, -17, 0.5, -7) or UDim2.new(0, 3, 0.5, -7), on and Color3.fromRGB(10, 10, 12) or Color3.fromRGB(230, 230, 235), 12, Bg
+    Corner(Knob, 7)
     local function Set(val, skipSave)
         on = val
         if stateKey then State[stateKey] = on end
-        Bg.BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(42, 42, 50)
-        Knob.Position = on and UDim2.new(1, -15, 0.5, -6) or UDim2.new(0, 3, 0.5, -6)
+        Accent.BackgroundTransparency = on and 0 or 1
+        Lbl.TextColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(225, 225, 232)
+        Bg.BackgroundColor3 = on and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(40, 40, 48)
+        Knob.Position = on and UDim2.new(1, -17, 0.5, -7) or UDim2.new(0, 3, 0.5, -7)
         Knob.BackgroundColor3 = on and Color3.fromRGB(10, 10, 12) or Color3.fromRGB(230, 230, 235)
         if callback then callback(on) end
         if not skipSave then SaveConfig() end
@@ -1010,12 +1034,12 @@ end
 function UI.Slider(page, text, minV, maxV, defV, callback, stateKey)
     local val = math.clamp(math.floor((stateKey and State[stateKey] ~= nil) and State[stateKey] or (defV or minV)), minV, maxV)
     local Box = Instance.new("Frame")
-    Box.Size, Box.BackgroundColor3, Box.BackgroundTransparency, Box.ZIndex, Box.Parent = UDim2.new(1, -6, 0, 46), Color3.fromRGB(20, 20, 26), 0.15, 10, page
-    Corner(Box, 7)
+    Box.Size, Box.BackgroundColor3, Box.BackgroundTransparency, Box.ZIndex, Box.Parent = UDim2.new(1, -6, 0, 48), Color3.fromRGB(20, 20, 26), 0.14, 10, page
+    Corner(Box, 8)
     local T = Instance.new("TextLabel")
-    T.Size, T.Position, T.BackgroundTransparency, T.Text, T.Font, T.TextSize, T.TextColor3, T.TextXAlignment, T.ZIndex, T.Parent = UDim2.new(1, -22, 0, 20), UDim2.new(0, 11, 0, 4), 1, text .. ": " .. tostring(val), Enum.Font.GothamBold, 11, Color3.fromRGB(245, 245, 248), Enum.TextXAlignment.Left, 11, Box
+    T.Size, T.Position, T.BackgroundTransparency, T.Text, T.Font, T.TextSize, T.TextColor3, T.TextXAlignment, T.ZIndex, T.Parent = UDim2.new(1, -22, 0, 20), UDim2.new(0, 12, 0, 5), 1, text .. ":  " .. tostring(val), Enum.Font.GothamBold, 11.2, Color3.fromRGB(248, 248, 252), Enum.TextXAlignment.Left, 11, Box
     local Track = Instance.new("TextButton")
-    Track.Size, Track.Position, Track.BackgroundColor3, Track.Text, Track.AutoButtonColor, Track.ZIndex, Track.Parent = UDim2.new(1, -22, 0, 8), UDim2.new(0, 11, 0, 28), Color3.fromRGB(42, 42, 50), "", false, 11, Box
+    Track.Size, Track.Position, Track.BackgroundColor3, Track.Text, Track.AutoButtonColor, Track.ZIndex, Track.Parent = UDim2.new(1, -24, 0, 8), UDim2.new(0, 12, 0, 30), Color3.fromRGB(40, 40, 48), "", false, 11, Box
     Corner(Track, 4)
     local Fill = Instance.new("Frame")
     Fill.Size, Fill.BackgroundColor3, Fill.BorderSizePixel, Fill.ZIndex, Fill.Parent = UDim2.new(math.clamp((val - minV) / (maxV - minV), 0, 1), 0, 1, 0), Color3.fromRGB(255, 255, 255), 0, 12, Track
@@ -1024,7 +1048,7 @@ function UI.Slider(page, text, minV, maxV, defV, callback, stateKey)
     local function SetValue(newVal, skipSave)
         val = math.clamp(math.floor(newVal), minV, maxV)
         Fill.Size = UDim2.new(math.clamp((val - minV) / (maxV - minV), 0, 1), 0, 1, 0)
-        T.Text = text .. ": " .. tostring(val)
+        T.Text = text .. ":  " .. tostring(val)
         if stateKey then State[stateKey] = val end
         if callback then callback(val) end
         if not skipSave then SaveConfig() end
@@ -1043,13 +1067,13 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
         for _, item in ipairs(list) do if item == State[stateKey] then current = item break end end
     end
     local Box = Instance.new("Frame")
-    Box.Size, Box.BackgroundColor3, Box.BackgroundTransparency, Box.ClipsDescendants, Box.ZIndex, Box.Parent = UDim2.new(1, -6, 0, 35), Color3.fromRGB(20, 20, 26), 0.15, true, 10, page
-    Corner(Box, 7)
+    Box.Size, Box.BackgroundColor3, Box.BackgroundTransparency, Box.ClipsDescendants, Box.ZIndex, Box.Parent = UDim2.new(1, -6, 0, 36), Color3.fromRGB(20, 20, 26), 0.14, true, 10, page
+    Corner(Box, 8)
     local Head = Instance.new("TextButton")
-    Head.Size, Head.BackgroundTransparency, Head.Text, Head.Font, Head.TextSize, Head.TextColor3, Head.TextXAlignment, Head.ZIndex, Head.Parent = UDim2.new(1, 0, 0, 35), 1, "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  ▼", Enum.Font.GothamBold, 11, Color3.fromRGB(245, 245, 248), Enum.TextXAlignment.Left, 11, Box
+    Head.Size, Head.BackgroundTransparency, Head.Text, Head.Font, Head.TextSize, Head.TextColor3, Head.TextXAlignment, Head.ZIndex, Head.Parent = UDim2.new(1, 0, 0, 36), 1, "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  ▼", Enum.Font.GothamBold, 11.2, Color3.fromRGB(248, 248, 252), Enum.TextXAlignment.Left, 11, Box
     local Scroll = Instance.new("ScrollingFrame")
-    Scroll.Size, Scroll.Position, Scroll.BackgroundColor3, Scroll.ScrollBarThickness, Scroll.CanvasSize, Scroll.ZIndex, Scroll.Parent = UDim2.new(1, -12, 0, 115), UDim2.new(0, 6, 0, 37), Color3.fromRGB(12, 12, 16), 2, UDim2.new(0, 0, 0, 0), 11, Box
-    Corner(Scroll, 6)
+    Scroll.Size, Scroll.Position, Scroll.BackgroundColor3, Scroll.ScrollBarThickness, Scroll.CanvasSize, Scroll.ZIndex, Scroll.Parent = UDim2.new(1, -12, 0, 120), UDim2.new(0, 6, 0, 38), Color3.fromRGB(12, 12, 16), 2, UDim2.new(0, 0, 0, 0), 11, Box
+    Corner(Scroll, 7)
     local Lst = Instance.new("UIListLayout") Lst.Padding, Lst.Parent = UDim.new(0, 3), Scroll
     Lst:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
         Scroll.CanvasSize = UDim2.new(0, 0, 0, Lst.AbsoluteContentSize.Y + 6)
@@ -1057,7 +1081,7 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
     local function SelectItem(item, skipSave)
         current, open = item, false
         Head.Text = "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  ▼"
-        Box.Size = UDim2.new(1, -6, 0, 35)
+        Box.Size = UDim2.new(1, -6, 0, 36)
         if stateKey then State[stateKey] = item end
         if callback then callback(item) end
         if not skipSave then SaveConfig() end
@@ -1072,8 +1096,8 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
         Head.Text = "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  " .. (open and "▲" or "▼")
         for _, item in ipairs(newList) do
             local Opt = Instance.new("TextButton")
-            Opt.Size, Opt.BackgroundColor3, Opt.Text, Opt.Font, Opt.TextSize, Opt.TextColor3, Opt.TextXAlignment, Opt.ZIndex, Opt.Parent = UDim2.new(1, -6, 0, 25), Color3.fromRGB(26, 26, 32), "  " .. tostring(item), Enum.Font.GothamMedium, 11, Color3.fromRGB(235, 235, 240), Enum.TextXAlignment.Left, 12, Scroll
-            Corner(Opt, 5)
+            Opt.Size, Opt.BackgroundColor3, Opt.Text, Opt.Font, Opt.TextSize, Opt.TextColor3, Opt.TextXAlignment, Opt.ZIndex, Opt.Parent = UDim2.new(1, -6, 0, 26), Color3.fromRGB(26, 26, 33), "  " .. tostring(item), Enum.Font.GothamMedium, 11, Color3.fromRGB(238, 238, 244), Enum.TextXAlignment.Left, 12, Scroll
+            Corner(Opt, 6)
             Opt.MouseButton1Click:Connect(function() SelectItem(item, false) end)
         end
     end
@@ -1081,7 +1105,7 @@ function UI.Dropdown(page, labelText, list, callback, stateKey)
     Head.MouseButton1Click:Connect(function()
         open = not open
         Head.Text = "   " .. labelText .. ":  [ " .. tostring(current) .. " ]  " .. (open and "▲" or "▼")
-        Box.Size = open and UDim2.new(1, -6, 0, 156) or UDim2.new(1, -6, 0, 35)
+        Box.Size = open and UDim2.new(1, -6, 0, 162) or UDim2.new(1, -6, 0, 36)
     end)
     if stateKey then ConfigControls[stateKey] = function(v) SelectItem(v, true) end end
     return Refresh
@@ -1100,11 +1124,37 @@ local SettingsPage = UI.CreateTab("Settings", L("الإعدادات", "Settings"
 local CreditsPage  = UI.CreateTab("Credits", L("الحقوق", "Credits"), "👑", 8)
 
 -- ====================================================================
--- Weapons, Race & Full Moon Helpers
+-- Weapons, Fruit M1 Detection, Race & Full Moon Helpers
 -- ====================================================================
 local IgnoredTools = {["pilot helmet"] = true, ["awakening"] = true, ["last resort"] = true, ["agility"] = true, ["water body"] = true, ["heavenly blood"] = true, ["energy core"] = true, ["heightened senses"] = true, ["fishing rod"] = true, ["basic rod"] = true, ["gold rod"] = true, ["shark rod"] = true, ["shell rod"] = true}
 local MeleeKeywords = {"combat", "dark step", "electric", "water kung fu", "dragon breath", "superhuman", "death step", "sharkman", "electric claw", "dragon talon", "godhuman", "sanguine"}
-local GunKeywords = {"gun", "rifle", "kabucha", "guitar", "bazooka", "cannon", "bow", "slingshot", "flintlock", "musket", "bizarre", "serpent bow", "acidum"}
+local GunKeywords = {"gun", "rifle", "kabucha", "guitar", "bazooka", "cannon", "bow", "slingshot", "flintlock", "musket", "bizarre", "serpent bow", "acidum", "skull guitar", "dual flintlock"}
+
+-- Fruits that feature an M1 basic attack (clicking deals direct melee/ranged damage)
+local M1FruitKeywords = {
+    "kitsune", "t-rex", "trex", "leopard", "dough", "buddha", "light", "ice",
+    "gas", "dragon", "yeti", "mammoth", "blade", "chop", "ghost", "rubber", "creation", "eagle", "falcon"
+}
+
+local function DoesFruitHaveM1(tool)
+    if not tool then return false end
+    local ln = tool.Name:lower()
+    for _, kw in ipairs(M1FruitKeywords) do
+        if ln:find(kw, 1, true) then
+            return true
+        end
+    end
+    -- Check if the fruit tool contains an M1 / LeftClick / Slash script inside it
+    for _, desc in ipairs(tool:GetDescendants()) do
+        if desc:IsA("LocalScript") or desc:IsA("Script") or desc:IsA("ModuleScript") then
+            local dn = desc.Name:lower()
+            if dn:find("m1", 1, true) or dn:find("basic", 1, true) or dn:find("click", 1, true) or dn:find("slash", 1, true) then
+                return true
+            end
+        end
+    end
+    return false
+end
 
 local AutoToolChoiceLabel = L("تلقائي حسب النوع", "Auto By Category")
 local EquippedChoiceLabel = L("Equipped (اللي بيدك)", "Equipped (Current)")
@@ -1292,8 +1342,8 @@ local function FindFrozenDim() return FindIslandObj("FrozenDimension", "Frozen D
 -- [ 1. HOME TAB ]
 -- ====================================================================
 local ProfileCard = Instance.new("Frame")
-ProfileCard.Size, ProfileCard.BackgroundColor3, ProfileCard.BackgroundTransparency, ProfileCard.ZIndex, ProfileCard.Parent = UDim2.new(1, -6, 0, 74), Color3.fromRGB(16, 16, 22), 0.2, 10, HomePage
-Corner(ProfileCard, 8)
+ProfileCard.Size, ProfileCard.BackgroundColor3, ProfileCard.BackgroundTransparency, ProfileCard.ZIndex, ProfileCard.Parent = UDim2.new(1, -6, 0, 74), Color3.fromRGB(16, 16, 22), 0.16, 10, HomePage
+Corner(ProfileCard, 10)
 local Avatar = Instance.new("ImageLabel")
 Avatar.Size, Avatar.Position, Avatar.BackgroundColor3, Avatar.Image, Avatar.ZIndex, Avatar.Parent = UDim2.new(0, 52, 0, 52), UDim2.new(0, 11, 0.5, -26), Color3.fromRGB(22, 22, 26), "rbxthumb://type=AvatarHeadShot&id=" .. LocalPlayer.UserId .. "&w=150&h=150", 11, ProfileCard
 Corner(Avatar, 26)
@@ -1304,10 +1354,45 @@ DataLbl.Size, DataLbl.Position, DataLbl.BackgroundTransparency, DataLbl.Text, Da
 local PerfLbl = Instance.new("TextLabel")
 PerfLbl.Size, PerfLbl.Position, PerfLbl.BackgroundTransparency, PerfLbl.Text, PerfLbl.Font, PerfLbl.TextSize, PerfLbl.TextColor3, PerfLbl.TextXAlignment, PerfLbl.ZIndex, PerfLbl.Parent = UDim2.new(1, -78, 0, 16), UDim2.new(0, 72, 0, 50), 1, "FPS: 60 • Ping: 50ms", Enum.Font.Gotham, 10, Color3.fromRGB(175, 175, 185), Enum.TextXAlignment.Left, 11, ProfileCard
 
+-- Quick Action Strip
+local QuickBar = Instance.new("Frame")
+QuickBar.Size, QuickBar.BackgroundTransparency, QuickBar.ZIndex, QuickBar.Parent = UDim2.new(1, -6, 0, 34), 1, 10, HomePage
+local QuickGrid = Instance.new("UIGridLayout")
+QuickGrid.CellSize, QuickGrid.CellPadding, QuickGrid.FillDirectionMaxCells, QuickGrid.Parent = UDim2.new(0.324, 0, 1, 0), UDim2.new(0.014, 0, 0, 0), 3, QuickBar
+
+local function MakeQuickBtn(txt, cb, isPrimary)
+    local b = Instance.new("TextButton")
+    b.BackgroundColor3 = isPrimary and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(22, 22, 28)
+    b.BackgroundTransparency = isPrimary and 0.05 or 0.14
+    b.Text = txt
+    b.Font = Enum.Font.GothamBlack
+    b.TextSize = 10.5
+    b.TextColor3 = isPrimary and Color3.fromRGB(10, 10, 12) or Color3.fromRGB(245, 245, 250)
+    b.AutoButtonColor = false
+    b.ZIndex = 11
+    b.Parent = QuickBar
+    Corner(b, 8)
+    b.MouseButton1Click:Connect(cb)
+end
+
+MakeQuickBtn(L("🛑 إيقاف الطيران/الفارم", "🛑 Stop All Farms"), function()
+    for k, v in pairs(State) do
+        if type(v) == "boolean" and (k:find("Auto") or k:find("Spam")) and k ~= "AutoRejoin" and k ~= "AntiAFK" and k ~= "AutoBuso" and k ~= "AutoNextSea" and k ~= "SmartAccountStats" and k ~= "AutoBuyAbilities" then
+            State[k] = false
+            if ConfigControls[k] then ConfigControls[k](false) end
+        end
+    end
+    StopHoverAndTween()
+    Notify("Stopped", L("تم إيقاف جميع عمليات الفارم والطيران!", "All active farms & flight stopped!"), 3)
+end, true)
+
+MakeQuickBtn(L("🔀 سيرفر جديد (Hop)", "🔀 Server Hop"), function() ServerHop(false) end, false)
+MakeQuickBtn(L("🌿 سيرفر فاضي (Low)", "🌿 Low Server"), function() ServerHop(true) end, false)
+
 UI.Section(HomePage, L("🌕 متتبع الفل مون ومؤقت الليلة (Full Moon 0/5 → 5/5)", "🌕 Full Moon Tracker & Night Timer (0/5 → 5/5)"))
 local FullMoonCard = Instance.new("Frame")
-FullMoonCard.Size, FullMoonCard.BackgroundColor3, FullMoonCard.BackgroundTransparency, FullMoonCard.ZIndex, FullMoonCard.Parent = UDim2.new(1, -6, 0, 88), Color3.fromRGB(16, 16, 22), 0.16, 10, HomePage
-Corner(FullMoonCard, 8)
+FullMoonCard.Size, FullMoonCard.BackgroundColor3, FullMoonCard.BackgroundTransparency, FullMoonCard.ZIndex, FullMoonCard.Parent = UDim2.new(1, -6, 0, 88), Color3.fromRGB(16, 16, 22), 0.14, 10, HomePage
+Corner(FullMoonCard, 10)
 
 local FMStageLbl = Instance.new("TextLabel")
 FMStageLbl.Size, FMStageLbl.Position, FMStageLbl.BackgroundTransparency, FMStageLbl.Text, FMStageLbl.Font, FMStageLbl.TextSize, FMStageLbl.TextColor3, FMStageLbl.TextXAlignment, FMStageLbl.ZIndex, FMStageLbl.Parent = UDim2.new(1, -20, 0, 20), UDim2.new(0, 10, 0, 6), 1, L("🌕 الفل مون:  [ 0 / 5 ]  ○○○○○  —  جاري الفحص...", "🌕 Full Moon:  [ 0 / 5 ]  ○○○○○  —  Scanning..."), Enum.Font.GothamBlack, 11.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 11, FullMoonCard
@@ -1335,12 +1420,16 @@ local RadarLbl4 = UI.InfoLabel(HomePage, L("🍏 فواكه بالأرض: جار
 task.spawn(function()
     local FullMoonAlerted = false
     local seaName = (game.PlaceId == 2753915549 and "1st Sea") or (game.PlaceId == 4442272183 and "2nd Sea") or "3rd Sea"
-    while task.wait(1.2) do
+    while task.wait(1.1) do
         if not ScreenGui or not ScreenGui.Parent then break end
+        local ping = 0
+        pcall(function() ping = math.floor(game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValue()) end)
+        local fps = math.clamp(math.floor(1 / math.max(Services.RunService.RenderStepped:Wait(), 0.008)), 1, 240)
+        local activeStyle = tostring(State.SelectedWeapon or "Melee"):upper()
+        local isFarmingNow = (State.AutoFarmLevel or State.AutoMastery or State.AutoMaterialFarm or State.AutoFarmNearest or State.AutoFarmBoss or State.AutoAllBosses or State.AutoRaid)
+        LiveStatusTxt.Text = (isFarmingNow and "● FARMING" or "● READY") .. "  |  " .. activeStyle .. "  |  " .. fps .. " FPS"
+
         if MainFrame.Visible and UI.Pages["Home"].Visible then
-            local ping = 0
-            pcall(function() ping = math.floor(game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValue()) end)
-            local fps = math.clamp(math.floor(1 / math.max(Services.RunService.RenderStepped:Wait(), 0.008)), 1, 240)
             PerfLbl.Text = "FPS: " .. fps .. "  •  Ping: " .. ping .. "ms  •  " .. seaName
             pcall(function()
                 local d = LocalPlayer:FindFirstChild("Data")
@@ -1386,10 +1475,6 @@ task.spawn(function()
     end
 end)
 
-UI.Section(HomePage, L("🌐 التنقل السريع بين السيرفرات", "🌐 Quick Server Navigation"))
-UI.Button(HomePage, L("🔀 الانتقال لسيرفر جديد (Server Hop للبحث عن فل مون)", "🔀 Server Hop (Search for Full Moon)"), function() ServerHop(false) end)
-UI.Button(HomePage, L("🌿 الانتقال لسيرفر فاضي / قليل اللاعبين (Low Player Server)", "🌿 Join Low Player Server"), function() ServerHop(true) end)
-
 UI.Section(HomePage, L("🎨 تخصيص خلفية غوجو وسكونا", "🎨 Gojo & Sukuna Background Customization"))
 UI.Dropdown(HomePage, L("اختر صورة الخلفية", "Select Background Preset"), {"Gojo vs Sukuna (Classic)", "Domain Expansion Edition", "Gojo & Sukuna Alt"}, function(presetName)
     local p = Config.Presets[presetName]
@@ -1403,7 +1488,7 @@ end, "SelectedBgPreset")
 UI.Slider(HomePage, L("وضوح صورة الخلفية (%)", "Background Shade Opacity (%)"), 20, 100, 62, function(val) SoftShade.BackgroundTransparency = math.clamp(val / 100, 0.15, 0.92) end, "BgBrightness")
 
 -- ====================================================================
--- Silent Fast Attack & Combat Engine (Fixed Overhead Hit & Range)
+-- Auto-Aim Gun Fire & Smart Fruit M1 / Skill Combat Engine
 -- ====================================================================
 local function GetMobRoot(mob)
     if not mob then return nil end
@@ -1415,8 +1500,8 @@ local function GetMobRoot(mob)
 end
 
 local function GetCombatHoverCF(targetHrp, isRangedMode)
-    local h = math.clamp(State.HoverHeight or 8, 5, 20)
-    local offsetY = isRangedMode and (h + 4) or h
+    local h = math.clamp(State.HoverHeight or 13, 5, 18)
+    local offsetY = isRangedMode and (h + 2) or h
     local pos = targetHrp.Position + Vector3.new(0, offsetY, 0)
     return CFrame.new(pos, targetHrp.Position), targetHrp.Position
 end
@@ -1433,9 +1518,25 @@ local function InitNetRemotes()
     return (CachedRegAttack ~= nil and CachedRegHit ~= nil)
 end
 
-local LastActivateTime, LastSkillTime, SkillIndex = 0, 0, 1
+local LastActivateTime, LastMouseClickTime, LastSkillTime, SkillIndex = 0, 0, 0, 1
 local SkillKeysOrder = {Enum.KeyCode.Z, Enum.KeyCode.X, Enum.KeyCode.C, Enum.KeyCode.V}
 local HitOthersBuffer = {}
+
+local function SendRealScreenClick()
+    if tick() - LastMouseClickTime < 0.15 then return end
+    LastMouseClickTime = tick()
+    pcall(function()
+        local cam = workspace.CurrentCamera
+        local cx = cam and (cam.ViewportSize.X * 0.5) or 500
+        local cy = cam and (cam.ViewportSize.Y * 0.5) or 350
+        Services.VirtualInputManager:SendMouseButtonEvent(cx, cy, 0, true, game, 1)
+        task.delay(0.03, function()
+            pcall(function()
+                Services.VirtualInputManager:SendMouseButtonEvent(cx, cy, 0, false, game, 1)
+            end)
+        end)
+    end)
+end
 
 local function PerformFastHit()
     if not IsCombatHoverMode and not HoverTargetCF then return end
@@ -1446,6 +1547,11 @@ local function PerformFastHit()
     local tip = equipped.ToolTip or ""
     if tip == "Gun" then return end
     if IsMasteryFinishing and tip == "Blox Fruit" then return end
+
+    -- If using a Blox Fruit that has NO M1, skip melee hit spam and rely on Fruit Skills
+    if tip == "Blox Fruit" and not DoesFruitHaveM1(equipped) then
+        return
+    end
 
     table.clear(HitOthersBuffer)
     local primaryPart, myPos = nil, hrp.Position
@@ -1477,6 +1583,9 @@ local function PerformFastHit()
     if tick() - LastActivateTime >= 0.14 then
         LastActivateTime = tick()
         pcall(function() equipped:Activate() end)
+        if tip == "Blox Fruit" then
+            SendRealScreenClick()
+        end
     end
 
     pcall(function()
@@ -1488,16 +1597,22 @@ local function PerformFastHit()
 end
 
 local function UseFruitSkills(aimPos)
-    if tick() - LastSkillTime < 0.24 then return end
+    if tick() - LastSkillTime < 0.22 then return end
     LastSkillTime = tick()
     if aimPos and workspace.CurrentCamera then
-        pcall(function() workspace.CurrentCamera.CFrame = CFrame.lookAt(workspace.CurrentCamera.CFrame.Position, aimPos) end)
+        pcall(function()
+            workspace.CurrentCamera.CFrame = CFrame.lookAt(workspace.CurrentCamera.CFrame.Position, aimPos)
+        end)
     end
     local key = SkillKeysOrder[SkillIndex]
     SkillIndex = (SkillIndex % #SkillKeysOrder) + 1
     pcall(function()
         Services.VirtualInputManager:SendKeyEvent(true, key, false, game)
-        task.delay(0.05, function() pcall(function() Services.VirtualInputManager:SendKeyEvent(false, key, false, game) end) end)
+        task.delay(0.05, function()
+            pcall(function()
+                Services.VirtualInputManager:SendKeyEvent(false, key, false, game)
+            end)
+        end)
     end)
 end
 
@@ -1511,23 +1626,65 @@ local function AttackTarget(targetMob, isRangedMode)
 
     CurrentAimTargetPos = mHrp.Position
 
-    if isFruit or isGun then
+    if isGun then
+        -- Aim Camera & Character directly at target mob + fire automatically
         local aimPos = mHrp.Position
         LockCameraToTarget = true
         if workspace.CurrentCamera then
-            pcall(function() workspace.CurrentCamera.CFrame = CFrame.lookAt(workspace.CurrentCamera.CFrame.Position, aimPos) end)
-        end
-        if isFruit and State.AutoFruitSkills then
-            UseFruitSkills(aimPos)
+            pcall(function()
+                workspace.CurrentCamera.CFrame = CFrame.lookAt(workspace.CurrentCamera.CFrame.Position, aimPos)
+            end)
         end
         if tool and tick() - LastActivateTime >= 0.14 then
             LastActivateTime = tick()
             pcall(function() tool:Activate() end)
         end
+        SendRealScreenClick()
+        return
     end
 
+    if isFruit then
+        local aimPos = mHrp.Position
+        local hasM1 = DoesFruitHaveM1(tool)
+        LockCameraToTarget = true
+        if workspace.CurrentCamera then
+            pcall(function()
+                workspace.CurrentCamera.CFrame = CFrame.lookAt(workspace.CurrentCamera.CFrame.Position, aimPos)
+            end)
+        end
+
+        if hasM1 then
+            -- Fruit HAS M1: Execute rapid M1 hits + optional skills
+            if State.FastAttack then
+                PerformFastHit()
+            else
+                if tool and tick() - LastActivateTime >= 0.15 then
+                    LastActivateTime = tick()
+                    pcall(function() tool:Activate() end)
+                end
+                SendRealScreenClick()
+            end
+            if State.AutoFruitSkills then
+                UseFruitSkills(aimPos)
+            end
+        else
+            -- Fruit has NO M1: Always fire Z/X/C/V skills rapidly to farm & level it up
+            UseFruitSkills(aimPos)
+            if tool and tick() - LastActivateTime >= 0.16 then
+                LastActivateTime = tick()
+                pcall(function() tool:Activate() end)
+            end
+            SendRealScreenClick()
+        end
+        return
+    end
+
+    -- Standard Melee / Sword Attack
     if State.FastAttack then
         PerformFastHit()
+    elseif tool and tick() - LastActivateTime >= 0.16 then
+        LastActivateTime = tick()
+        pcall(function() tool:Activate() end)
     end
 end
 
@@ -1746,11 +1903,23 @@ local function FindAnyMobInList(namesList)
 end
 
 -- ====================================================================
--- [ 2. MAIN FARM TAB (Farming Style Selector at the Top!) ]
+-- [ 2. MAIN FARM TAB (Smart Weapon + Auto Gun Fire + Fruit M1/Skills) ]
 -- ====================================================================
-UI.Section(FarmingPage, L("🗡️ اختيار أسلوب التلفيل (Select Farming Style / Weapon)", "🗡️ Select Farming Style / Weapon"))
+UI.Section(FarmingPage, L("🗡️ اختيار أسلوب التلفيل (Auto Gun Shoot + Smart Fruit M1/Skills)", "🗡️ Select Farming Style (Auto Gun + Smart Fruit M1/Skills)"))
+local FarmWeaponInfoLbl = UI.InfoLabel(FarmingPage, L("الوضع الذكي: Gun يطلق تلقائياً • Fruit يستعمل M1 أو القدرات تلقائياً", "Smart Engine: Gun auto-fires • Fruit uses M1 or Skills automatically"))
 UI.Dropdown(FarmingPage, L("أسلوب / سلاح التلفيل", "Farm Style / Weapon"), {"Melee", "Sword", "Blox Fruit", "Gun", EquippedChoiceLabel}, function(choice)
-    Notify(L("أسلوب الفارم", "Farm Style"), L("تم التحديد: " .. tostring(choice), "Selected: " .. tostring(choice)), 2)
+    local t = EquipWeapon(choice, true)
+    if t and (choice == "Blox Fruit" or (t.ToolTip == "Blox Fruit")) then
+        local m1Msg = DoesFruitHaveM1(t)
+            and L("✅ هذه الفاكهة فيها M1 — سيتم الضرب بالـ M1 + القدرات!", "✅ M1 Detected on " .. t.Name .. " — Using M1 + Skills!")
+            or L("⚡ هذه الفاكهة بدون M1 — سيتم إطلاق القدرات (Z/X/C/V) تلقائياً!", "⚡ No M1 on " .. t.Name .. " — Auto-casting Z/X/C/V skills!")
+        FarmWeaponInfoLbl.Text = "   " .. m1Msg
+    elseif choice == "Gun" or (t and t.ToolTip == "Gun") then
+        FarmWeaponInfoLbl.Text = L("   🔫 وضع المسدس: تصويب وإطلاق نار تلقائي على البوتات!", "   🔫 Gun Mode: Auto-aim & continuous fire on mobs!")
+    else
+        FarmWeaponInfoLbl.Text = L("   ⚔️ أسلوب القتال المختار: " .. tostring(choice), "   ⚔️ Selected Combat Style: " .. tostring(choice))
+    end
+    Notify(L("أسلوب الفارم", "Farm Style"), L("تم التحديد: " .. tostring(choice), "Selected: " .. tostring(choice)), 2.5)
 end, "SelectedWeapon")
 
 UI.Section(FarmingPage, L("⚔️ التلفيل الذكي الكامل (0 -> 3000 Max)", "⚔️ Smart Auto Leveling (0 -> 3000 Max)"))
@@ -1929,9 +2098,9 @@ task.spawn(function()
                 end
                 local mob = FindAnyMobInList(data.Mobs)
                 if mob and GetMobRoot(mob) then
-                    EquipWeapon(State.SelectedWeapon)
+                    local tool = EquipWeapon(State.SelectedWeapon)
                     local mHrp = GetMobRoot(mob)
-                    local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit")
+                    local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit" or (tool and (tool.ToolTip == "Gun" or tool.ToolTip == "Blox Fruit")))
                     local cf, aim = GetCombatHoverCF(mHrp, isRanged)
                     MoveToCombatPos(cf, aim, isRanged)
                     MagnetEnemies(mHrp, nil, 320)
@@ -1993,9 +2162,9 @@ task.spawn(function()
             else
                 local mob = FindMob(mobName)
                 if mob and GetMobRoot(mob) then
-                    EquipWeapon(State.SelectedWeapon)
+                    local tool = EquipWeapon(State.SelectedWeapon)
                     local mHrp = GetMobRoot(mob)
-                    local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit")
+                    local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit" or (tool and (tool.ToolTip == "Gun" or tool.ToolTip == "Blox Fruit")))
                     local cf, aim = GetCombatHoverCF(mHrp, isRanged)
                     MoveToCombatPos(cf, aim, isRanged)
                     MagnetEnemies(mHrp, mobName, 320)
@@ -2009,9 +2178,9 @@ task.spawn(function()
         elseif State.AutoFarmNearest then
             local mob = FindMob(nil)
             if mob and GetMobRoot(mob) then
-                EquipWeapon(State.SelectedWeapon)
+                local tool = EquipWeapon(State.SelectedWeapon)
                 local mHrp = GetMobRoot(mob)
-                local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit")
+                local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit" or (tool and (tool.ToolTip == "Gun" or tool.ToolTip == "Blox Fruit")))
                 local cf, aim = GetCombatHoverCF(mHrp, isRanged)
                 MoveToCombatPos(cf, aim, isRanged)
                 MagnetEnemies(mHrp, nil, 320)
@@ -2020,7 +2189,7 @@ task.spawn(function()
                 ActiveMagnetTarget = nil
             end
         end
-        task.wait(0.18)
+        task.wait(0.16)
     end
 end)
 
@@ -2102,7 +2271,7 @@ task.spawn(function()
                 local rock = pre:FindFirstChild("LavaRock", true) or pre:FindFirstChild("VolcanoCore", true)
                 if rock and rock:IsA("BasePart") then
                     EquipWeapon(State.SelectedWeapon)
-                    MoveToCombatPos(rock.CFrame + Vector3.new(0, 8, 0), rock.Position, false)
+                    MoveToCombatPos(rock.CFrame + Vector3.new(0, 10, 0), rock.Position, false)
                     PerformFastHit()
                 else
                     local mob = FindMob("Lava") or FindMob("Magma")
@@ -2196,18 +2365,20 @@ task.spawn(function()
                 end
             end
             if targetBoss and GetMobRoot(targetBoss) then
-                EquipWeapon(State.SelectedWeapon)
-                local cf, aim = GetCombatHoverCF(GetMobRoot(targetBoss), false)
-                MoveToCombatPos(cf, aim, false)
-                AttackTarget(targetBoss, false)
+                local tool = EquipWeapon(State.SelectedWeapon)
+                local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit" or (tool and (tool.ToolTip == "Gun" or tool.ToolTip == "Blox Fruit")))
+                local cf, aim = GetCombatHoverCF(GetMobRoot(targetBoss), isRanged)
+                MoveToCombatPos(cf, aim, isRanged)
+                AttackTarget(targetBoss, isRanged)
             end
         elseif State.AutoFarmBoss and State.SelectedBoss and State.SelectedBoss ~= L("لا يوجد بوس حي حالياً", "No Active Bosses") then
             local b = FindMob(State.SelectedBoss)
             if b and GetMobRoot(b) then
-                EquipWeapon(State.SelectedWeapon)
-                local cf, aim = GetCombatHoverCF(GetMobRoot(b), false)
-                MoveToCombatPos(cf, aim, false)
-                AttackTarget(b, false)
+                local tool = EquipWeapon(State.SelectedWeapon)
+                local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit" or (tool and (tool.ToolTip == "Gun" or tool.ToolTip == "Blox Fruit")))
+                local cf, aim = GetCombatHoverCF(GetMobRoot(b), isRanged)
+                MoveToCombatPos(cf, aim, isRanged)
+                AttackTarget(b, isRanged)
             end
         elseif State.AutoRaid then
             local target = nil
@@ -2217,12 +2388,13 @@ task.spawn(function()
                 end
             end
             if target and GetMobRoot(target) then
-                EquipWeapon(State.SelectedWeapon)
+                local tool = EquipWeapon(State.SelectedWeapon)
+                local isRanged = (State.SelectedWeapon == "Gun" or State.SelectedWeapon == "Blox Fruit" or (tool and (tool.ToolTip == "Gun" or tool.ToolTip == "Blox Fruit")))
                 local mHrp = GetMobRoot(target)
-                local cf, aim = GetCombatHoverCF(mHrp, false)
-                MoveToCombatPos(cf, aim, false)
+                local cf, aim = GetCombatHoverCF(mHrp, isRanged)
+                MoveToCombatPos(cf, aim, isRanged)
                 MagnetEnemies(mHrp, nil, 320)
-                AttackTarget(target, false)
+                AttackTarget(target, isRanged)
             else
                 ActiveMagnetTarget = nil
                 local map = workspace:FindFirstChild("Map")
@@ -2242,7 +2414,7 @@ task.spawn(function()
             LastAwakenCheck = tick()
             pcall(function() Services.ReplicatedStorage.Remotes.CommF_:InvokeServer("Awakener", "Awaken") end)
         end
-        task.wait(0.24)
+        task.wait(0.22)
     end
 end)
 
@@ -2916,7 +3088,7 @@ end)
 -- ====================================================================
 UI.Section(SettingsPage, L("🛡️ إعدادات الطيران والحماية الآمنة", "🛡️ Safe Flight & Protection Settings"))
 UI.Slider(SettingsPage, L("سرعة الطيران الآمنة (Flight Speed)", "Safe Flight Speed"), 150, 360, 295, nil, "FlightSpeed")
-UI.Slider(SettingsPage, L("ارتفاع الهجوم فوق الوحش (Hover Height)", "Combat Hover Height"), 5, 20, 8, nil, "HoverHeight")
+UI.Slider(SettingsPage, L("ارتفاع الهجوم فوق الوحش (Hover Height)", "Combat Hover Height"), 5, 18, 13, nil, "HoverHeight")
 UI.Toggle(SettingsPage, L("طيران السماء الآمن (Anti-Cheat Sky Flight)", "Safe Sky Flight (Anti-Cheat Bypass)"), true, nil, "SafeSkyFlight")
 UI.Toggle(SettingsPage, L("منع التجميد والدوخة (Anti-Stun / No Ragdoll)", "Anti-Stun / No Ragdoll"), false, nil, "AntiStun")
 UI.Toggle(SettingsPage, L("المشي على الماء (Walk on Water)", "Walk on Water"), false, function(v)
@@ -3027,8 +3199,8 @@ ResetAllBtn.BackgroundColor3 = Color3.fromRGB(35, 16, 18)
 -- ====================================================================
 UI.Section(CreditsPage, L("👑 معلومات المطور والحقوق الرسمية", "👑 Official Developer & Owner Credits"))
 local DevCard = Instance.new("Frame")
-DevCard.Size, DevCard.BackgroundColor3, DevCard.BackgroundTransparency, DevCard.ZIndex, DevCard.Parent = UDim2.new(1, -6, 0, 86), Color3.fromRGB(16, 16, 22), 0.16, 10, CreditsPage
-Corner(DevCard, 8)
+DevCard.Size, DevCard.BackgroundColor3, DevCard.BackgroundTransparency, DevCard.ZIndex, DevCard.Parent = UDim2.new(1, -6, 0, 86), Color3.fromRGB(16, 16, 22), 0.14, 10, CreditsPage
+Corner(DevCard, 10)
 
 local DevTitle = Instance.new("TextLabel")
 DevTitle.Size, DevTitle.Position, DevTitle.BackgroundTransparency, DevTitle.Text, DevTitle.Font, DevTitle.TextSize, DevTitle.TextColor3, DevTitle.TextXAlignment, DevTitle.ZIndex, DevTitle.Parent = UDim2.new(1, -20, 0, 24), UDim2.new(0, 12, 0, 8), 1, "❖  " .. L("تطوير وبرمجة: ", "Developed & Owned by: ") .. Config.OwnerName, Enum.Font.GothamBlack, 13.5, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left, 11, DevCard
@@ -3054,7 +3226,7 @@ UI.Button(CreditsPage, L("💬 نسخ رابط سيرفر الديسكورد (Di
 end)
 
 -- ====================================================================
--- Ultra-Light Physics Loop (Mobile Optimized + Downward Combat Aim)
+-- Ultra-Light Physics Loop (Safe Overhead Aim + Boat Speed)
 -- ====================================================================
 table.insert(Connections, Services.RunService.Stepped:Connect(function(_, dt)
     local hasFlight = (HoverTargetCF ~= nil)
@@ -3232,5 +3404,5 @@ Services.TweenService:Create(MainFrame, TweenInfo.new(0.28, Enum.EasingStyle.Bac
 task.delay(0.35, function()
     ConfigReady = true
     FixRedScreenAndResetGraphics()
-    Notify("GOJO × SUKUNA V9.6", L("تم إصلاح التدميج من الأعلى + نسخة الجوال الخفيفة جاهزة!", "Fixed overhead damage & Mobile Zero-Lag V9.6 ready!"), 4)
+    Notify("GOJO × SUKUNA V10.0 PRO", L("تم التحديث: إطلاق Gun تلقائي + ذكاء M1/قدرات الفواكه + واجهة مطورة!", "Upgraded: Auto Gun Fire + Smart Fruit M1/Skills + Pro UI!"), 4.5)
 end)
