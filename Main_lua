@@ -221,22 +221,31 @@ local ConfigReady, HasSavedConfig, SaveQueued = false, false, false
 local ConfigControls = {}
 local TransientKeys = {SelectedBoss = true, SelectedPlayer = true, SelectedIsland = true, Spectating = true, WhiteScreen = true, AutoRaid = true}
 
-local function SaveConfig()
+local function WriteConfigNow()
+    pcall(function()
+        if writefile then
+            local data = {}
+            for k, v in pairs(State) do
+                if not TransientKeys[k] and (type(v) == "boolean" or type(v) == "number" or type(v) == "string") then
+                    data[k] = v
+                end
+            end
+            writefile(Config.SaveFileName, Services.HttpService:JSONEncode(data))
+        end
+    end)
+end
+
+local function SaveConfig(immediate)
+    if immediate then
+        SaveQueued = false
+        WriteConfigNow()
+        return
+    end
     if not ConfigReady or SaveQueued then return end
     SaveQueued = true
     task.delay(0.25, function()
         SaveQueued = false
-        pcall(function()
-            if writefile then
-                local data = {}
-                for k, v in pairs(State) do
-                    if not TransientKeys[k] and (type(v) == "boolean" or type(v) == "number" or type(v) == "string") then
-                        data[k] = v
-                    end
-                end
-                writefile(Config.SaveFileName, Services.HttpService:JSONEncode(data))
-            end
-        end)
+        WriteConfigNow()
     end)
 end
 
@@ -257,10 +266,74 @@ end)
 -- ====================================================================
 -- Fast Flags (FFlags) & Graphics Engine
 -- ====================================================================
+local OriginalFFlags = {}
+local DefaultFFlagFallbacks = {
+    TaskSchedulerTargetFps = "60",
+    DebugForceFutureIsBrightPhase3 = "True",
+    RenderLowQuality = "False",
+    DisablePostFx = "False",
+    FFlagEnableVSync = "True",
+    DFIntTextureQualityOverride = "3",
+    DFFlagTextureQualityOverrideEnabled = "False",
+    FIntRenderShadowIntensity = "1",
+    DFFlagDebugPauseVoxelizer = "False",
+    FFlagDisableParticleEmitters = "False",
+    DFIntS2PhysicsSenderRate = "60",
+    DFIntInterpolationDtLimitMs = "50",
+    FFlagFixParticleAttachmentCulling = "False"
+}
+
 local function SafeSetFFlag(flagName, value)
+    if OriginalFFlags[flagName] == nil and getfflag then
+        local ok, cur = pcall(function() return getfflag(flagName) end)
+        if ok and cur ~= nil then
+            OriginalFFlags[flagName] = tostring(cur)
+        end
+    end
     if setfflag then
         pcall(function() setfflag(flagName, tostring(value)) end)
     end
+end
+
+local function RestoreSingleFFlag(flagName)
+    local targetVal = OriginalFFlags[flagName] or DefaultFFlagFallbacks[flagName]
+    if targetVal ~= nil and setfflag then
+        pcall(function() setfflag(flagName, tostring(targetVal)) end)
+    end
+end
+
+local function RestoreWorkspaceParticles()
+    task.spawn(function()
+        local c = 0
+        for _, v in ipairs(workspace:GetDescendants()) do
+            if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") or v:IsA("Sparkles") then
+                v.Enabled = true
+            end
+            c = c + 1
+            if c % 3500 == 0 then task.wait() end
+        end
+    end)
+end
+
+local function ResetAllFFlags()
+    for flagName, _ in pairs(DefaultFFlagFallbacks) do
+        RestoreSingleFFlag(flagName)
+    end
+    for flagName, _ in pairs(OriginalFFlags) do
+        RestoreSingleFFlag(flagName)
+    end
+    pcall(function()
+        settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
+        settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Automatic
+        Services.Lighting.GlobalShadows = true
+        Services.Lighting.ShadowSoftness = 0.2
+        for _, eff in ipairs(Services.Lighting:GetChildren()) do
+            if eff:IsA("PostEffect") then
+                eff.Enabled = true
+            end
+        end
+    end)
+    RestoreWorkspaceParticles()
 end
 
 local function ApplyFFlags()
@@ -2533,24 +2606,78 @@ UI.Section(QualityPage, L("🚀 الفاست فلاقات الحقيقية (Real
 UI.InfoLabel(QualityPage, L("تعمل على محرك روبلوكس مباشرة لتقليل اللاج ورفع FPS لأقصى حد", "Modifies Roblox engine flags directly to maximize FPS & reduce lag"), 28)
 
 local SetFFlagFPS = UI.Toggle(QualityPage, L("فاست فلاق فتح الفريمات (Unlock 999 FPS + Low Quality)", "FFlag: Unlock 999 FPS & Low Render Mode"), false, function(v)
-    if v then ApplyFFlags() end
+    if v then
+        ApplyFFlags()
+    else
+        RestoreSingleFFlag("TaskSchedulerTargetFps")
+        RestoreSingleFFlag("DebugForceFutureIsBrightPhase3")
+        RestoreSingleFFlag("RenderLowQuality")
+        RestoreSingleFFlag("DisablePostFx")
+        RestoreSingleFFlag("FFlagEnableVSync")
+        pcall(function()
+            settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
+            Services.Lighting.GlobalShadows = true
+            for _, eff in ipairs(Services.Lighting:GetChildren()) do
+                if eff:IsA("PostEffect") then eff.Enabled = true end
+            end
+        end)
+    end
 end, "FFlagFPSBoost")
 
 local SetFFlagTextures = UI.Toggle(QualityPage, L("فاست فلاق تقليل دقة الخامات (Low Texture Quality = 1)", "FFlag: Force Low Texture Quality (Level 1)"), false, function(v)
-    if v then ApplyFFlags() end
+    if v then
+        ApplyFFlags()
+    else
+        RestoreSingleFFlag("DFIntTextureQualityOverride")
+        RestoreSingleFFlag("DFFlagTextureQualityOverrideEnabled")
+        pcall(function()
+            settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Automatic
+        end)
+    end
 end, "FFlagLowRender")
 
 local SetFFlagShadows = UI.Toggle(QualityPage, L("فاست فلاق إزالة الظلال بالكامل (Disable All Shadows)", "FFlag: Disable Global & Voxel Shadows"), false, function(v)
-    if v then ApplyFFlags() end
+    if v then
+        ApplyFFlags()
+    else
+        RestoreSingleFFlag("FIntRenderShadowIntensity")
+        RestoreSingleFFlag("DFFlagDebugPauseVoxelizer")
+        pcall(function()
+            Services.Lighting.GlobalShadows = true
+            Services.Lighting.ShadowSoftness = 0.2
+        end)
+    end
 end, "FFlagNoShadows")
 
 local SetFFlagParticles = UI.Toggle(QualityPage, L("فاست فلاق إيقاف الجزيئات والدخان (Disable Particles)", "FFlag: Disable Particle Emitters & Trails"), false, function(v)
-    if v then ApplyFFlags() end
+    if v then
+        ApplyFFlags()
+    else
+        RestoreSingleFFlag("FFlagDisableParticleEmitters")
+        RestoreWorkspaceParticles()
+    end
 end, "FFlagDisableParticles")
 
 local SetFFlagPhysics = UI.Toggle(QualityPage, L("فاست فلاق تسريع الفيزياء والشبكة (Fast Physics & Net)", "FFlag: Fast Physics Sender & Network Cull"), false, function(v)
-    if v then ApplyFFlags() end
+    if v then
+        ApplyFFlags()
+    else
+        RestoreSingleFFlag("DFIntS2PhysicsSenderRate")
+        RestoreSingleFFlag("DFIntInterpolationDtLimitMs")
+        RestoreSingleFFlag("FFlagFixParticleAttachmentCulling")
+    end
 end, "FFlagFastPhysics")
+
+UI.Button(QualityPage, L("🛑 إطفاء جميع الفاست فلاقات (Turn Off All FFlags)", "🛑 Turn Off & Reset All Fast Flags"), function()
+    SetFFlagFPS(false)
+    SetFFlagTextures(false)
+    SetFFlagShadows(false)
+    SetFFlagParticles(false)
+    SetFFlagPhysics(false)
+    ResetAllFFlags()
+    SaveConfig(true)
+    Notify("Fast Flags Off", L("تم إطفاء جميع الفاست فلاقات وحفظ الإعداد بنجاح!", "All Fast Flags turned off & saved!"), 4)
+end)
 
 UI.Section(QualityPage, L("🎛️ أوضاع جودة الفيديو الجاهزة (One-Click Presets)", "🎛️ One-Click Video Quality Presets"))
 UI.Button(QualityPage, L("🥔 وضع البطاطس الخارق (Ultra FPS / تفعيل كل الفاست فلاقات)", "🥔 Ultra FPS / Potato Mode (Enable All FFlags)"), function()
@@ -2560,6 +2687,7 @@ UI.Button(QualityPage, L("🥔 وضع البطاطس الخارق (Ultra FPS / �
     SetFFlagParticles(true)
     SetFFlagPhysics(true)
     ApplyFFlags()
+    SaveConfig(true)
     Notify("Ultra FPS Mode", L("تم تفعيل جميع الفاست فلاقات ووضع البطاطس بنجاح!", "All FFlags & Ultra FPS Mode activated!"), 4)
 end)
 
@@ -2573,6 +2701,7 @@ UI.Button(QualityPage, L("⚖️ وضع اللعب المتوازن (Balanced Qu
         settings().Rendering.QualityLevel = Enum.QualityLevel.Level04
         Services.Lighting.GlobalShadows = false
     end)
+    SaveConfig(true)
     Notify("Balanced Mode", L("تم ضبط الجودة المتوازنة!", "Balanced Video Quality applied!"), 3)
 end)
 
@@ -2582,19 +2711,8 @@ UI.Button(QualityPage, L("✨ استعادة الجرافيكس الأصلي ا�
     SetFFlagShadows(false)
     SetFFlagParticles(false)
     SetFFlagPhysics(false)
-    SafeSetFFlag("TaskSchedulerTargetFps", "60")
-    SafeSetFFlag("RenderLowQuality", "False")
-    SafeSetFFlag("DisablePostFx", "False")
-    SafeSetFFlag("DFIntTextureQualityOverride", "3")
-    SafeSetFFlag("FIntRenderShadowIntensity", "1")
-    SafeSetFFlag("FFlagDisableParticleEmitters", "False")
-    pcall(function()
-        settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
-        Services.Lighting.GlobalShadows = true
-        for _, eff in ipairs(Services.Lighting:GetChildren()) do
-            if eff:IsA("PostEffect") then eff.Enabled = true end
-        end
-    end)
+    ResetAllFFlags()
+    SaveConfig(true)
     Notify("High Quality", L("تمت استعادة الجرافيكس الأصلي بنجاح!", "Original graphics restored!"), 3)
 end)
 
@@ -2844,13 +2962,14 @@ UI.Toggle(SettingsPage, L("توزيع النقاط تلقائياً حسب اخ�
 UI.Section(SettingsPage, L("💾 الحفظ والاستقرار (Save & Recovery)", "💾 Save Config & Recovery"))
 UI.Toggle(SettingsPage, L("دخول تلقائي عند فصل السيرفر (Auto Rejoin)", "Auto Rejoin on Disconnect"), true, nil, "AutoRejoin")
 UI.Toggle(SettingsPage, L("منع الطرد بسبب الخمول (Anti-AFK)", "Anti-AFK Protection"), true, nil, "AntiAFK")
-UI.Button(SettingsPage, L("💾 حفظ الإعدادات الآن (Save Config)", "💾 Save Config Now"), function() SaveConfig() Notify("Saved!", L("تم حفظ جميع إعداداتك بنجاح!", "All settings saved!"), 2.5) end)
+UI.Button(SettingsPage, L("💾 حفظ الإعدادات الآن (Save Config)", "💾 Save Config Now"), function() SaveConfig(true) Notify("Saved!", L("تم حفظ جميع إعداداتك بنجاح!", "All settings saved!"), 2.5) end)
 UI.Button(SettingsPage, L("♻️ استعادة الإعدادات الافتراضية (Reset)", "♻️ Reset to Default Settings"), function()
     for k, def in pairs(DefaultState) do
         State[k] = def
         if ConfigControls[k] then ConfigControls[k](def) end
     end
-    SaveConfig()
+    ResetAllFFlags()
+    SaveConfig(true)
     Notify("Reset!", L("تمت استعادة الإعدادات الافتراضية!", "Settings reset to defaults!"), 3)
 end)
 
